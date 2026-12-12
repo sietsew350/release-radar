@@ -1,6 +1,6 @@
 // Release Radar service worker: app shell offline, data always fresh when online.
-const VERSION = "rr-v3";
-const SHELL = ["./", "index.html", "manifest.webmanifest?v=2", "icons/icon-192.png?v=2", "icons/apple-touch-icon.png?v=2"];
+const VERSION = "rr-v4";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/rr-192.png", "icons/rr-180.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
