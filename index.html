@@ -104,6 +104,7 @@ body:not([data-view=nieuw]) main>section h2:first-of-type{font-size:clamp(30px,6
 .kstats b{display:block;font:400 24px/1.1 "Alfa Slab One",Georgia,serif;color:var(--ink);margin-bottom:2px}
 .kempty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--mut);font-size:15px}
 .ksub{margin-top:34px}
+.push{margin:28px 0 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}.push h3{margin:0 0 6px;font-size:16px}.push p{margin:6px 0;font-size:14px;line-height:1.45}.push ol{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.5}.push code{font-size:13px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px}.push textarea{width:100%;height:84px;margin:8px 0;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;color:#222;resize:none}.push .pb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.push .pb button,.push .pb a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}.push .pb .pri{background:#1d1208;color:#fff;border-color:#1d1208}
 .appv{margin-top:22px;text-align:center;opacity:.7}
 html{overscroll-behavior-y:none}
 .ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:30;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:24px;background:#1d1208;color:#fff;font:600 13px Inter,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;transform:translate(-50%,-80px);opacity:0;pointer-events:none}
@@ -133,6 +134,7 @@ html{overscroll-behavior-y:none}
 <section class="band" id="nieuw" data-v="nieuw"><div class="wrap">
   <h2>Nieuwste drops</h2>
   <div class="grid" id="newest"></div>
+  <div class="push" id="push"></div>
   <p class="small appv" id="appv"></p>
 </div></section>
 <section class="band" style="padding-top:0" id="kalender" data-v="kalender"><div class="wrap">
@@ -166,7 +168,7 @@ html{overscroll-behavior-y:none}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"#";
 let fav={};try{fav=JSON.parse(localStorage.getItem("rr-fav")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("rr-fav",JSON.stringify(fav));localStorage.setItem("rr-got",JSON.stringify(got));localStorage.setItem("rr-drunk",JSON.stringify(drunk))}catch(e){}};
+const save=()=>{try{localStorage.setItem("rr-fav",JSON.stringify(fav));localStorage.setItem("rr-got",JSON.stringify(got));localStorage.setItem("rr-drunk",JSON.stringify(drunk))}catch(e){}if(typeof pushState==="function")pushState()};
 let drunk={};try{drunk=JSON.parse(localStorage.getItem("rr-drunk")||"{}")}catch(e){}
 let got={};try{got=JSON.parse(localStorage.getItem("rr-got")||"{}")}catch(e){}
 let Q="",S="new";
@@ -268,7 +270,7 @@ b.innerHTML=`<b>${nr+nc}</b>${parts.join(" en ")} sinds je vorige bezoek`;b.hidd
 const setFilter=f=>{F=f;P=1;Q="";const q=document.getElementById("q");if(q)q.value="";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()};
 const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 const setTab=t=>document.querySelectorAll("#tabbar button").forEach(x=>x.setAttribute("aria-current",x.dataset.tab===t));
-const APP_VERSION=15;
+const APP_VERSION=16;
 document.getElementById("appv").textContent="Appversie "+APP_VERSION;
 fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async j=>{if(!j||j.v===APP_VERSION)return;const k="rr-upd-"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
 try{const ks=await caches.keys();await Promise.all(ks.map(x=>caches.delete(x)));const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}
@@ -283,10 +285,35 @@ document.getElementById("newbtn").addEventListener("click",()=>{const nr=D.relea
 document.getElementById("tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.tab;
 if(document.body.dataset.view===t)scrollTo({top:0,behavior:smooth()});else goView(t)});
 setView(location.hash.slice(1));
+
+const pushState=()=>{try{if(!("caches" in window))return;const nm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\b(19|20)\d\d\b/g," ").replace(/[^a-z0-9]+/g," ").trim();let cb=[];try{cb=JSON.parse(localStorage.getItem("rr-beers")||"[]")}catch(e){}
+const ids=Object.keys(fav).filter(k=>fav[k]),names=ids.map(id=>{const r=(D&&D.releases.find(x=>x.id===id))||cb.find(x=>x.id===id);return r?nm(r.b+" "+r.n):""}).filter(Boolean);
+caches.open("rr-state").then(c=>c.put("state",new Response(JSON.stringify({fav:ids,names}),{headers:{"Content-Type":"application/json"}}))).catch(()=>{})}catch(e){}};
+const PUSHNEW="https://github.com/sietsew350/release-radar/settings/secrets/actions/new";
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const renderPush=async()=>{const el=document.getElementById("push");if(!el)return;
+const sup="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const home=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(!sup||!home){el.innerHTML=`<h3>Meldingen</h3><p>Meldingen werken alleen vanuit de app op je beginscherm (iOS 16.4 of nieuwer). Open de Release Radar via het icoon op je beginscherm om ze aan te zetten.</p>`;return}
+let sub=null;try{const r=await navigator.serviceWorker.ready;sub=await r.pushManager.getSubscription()}catch(e){}
+const code=localStorage.getItem("rr-pushcode");
+if(sub&&code){el.innerHTML=`<h3>Nog één stap</h3><p>Je iPhone is klaar voor meldingen. Zet deze code nu bij GitHub, zodat GitHub ze kan versturen:</p><textarea readonly id="pcode" aria-label="Code voor GitHub">${esc(code)}</textarea><ol><li>Tik op <b>Kopieer code</b>.</li><li>Tik op <b>Open GitHub</b> en log in als dat gevraagd wordt.</li><li>Vul bij <b>Name</b> in: <code>PUSH_CONFIG</code></li><li>Plak de code bij <b>Secret</b> en tik op <b>Add secret</b>.</li><li>Kom terug en tik op <b>Klaar</b>.</li></ol><p class="small">Deze code is privé: deel ze met niemand anders en plak ze nergens anders.</p><div class="pb"><button type="button" class="pri" data-p="copy">Kopieer code</button><a href="${PUSHNEW}" target="_blank" rel="noopener">Open GitHub</a><button type="button" data-p="done">Klaar</button></div>`;return}
+if(sub&&Notification.permission==="granted"){el.innerHTML=`<h3>Meldingen staan aan ✓</h3><p>Je krijgt een melding bij nieuwe releases en drops, wanneer een bier van je verlanglijst te koop is, en rond 9 uur op de dag van een festival of drop.</p><div class="pb"><button type="button" data-p="redo">Opnieuw instellen</button></div>`;return}
+el.innerHTML=`<h3>Meldingen</h3><p>Krijg een melding bij nieuwe releases en drops, wanneer een bier van je verlanglijst te koop is, en rond 9 uur op de dag van een festival of drop.</p>${Notification.permission==="denied"?`<p class="small">Meldingen zijn geblokkeerd. Zet ze aan via Instellingen › Meldingen › Release Radar en kom dan terug.</p>`:""}<div class="pb"><button type="button" class="pri" data-p="on">Zet meldingen aan</button></div>`};
+const enablePush=async()=>{const perm=await Notification.requestPermission();if(perm!=="granted"){renderPush();return}
+const kp=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign"]);const raw=await crypto.subtle.exportKey("raw",kp.publicKey),jwk=await crypto.subtle.exportKey("jwk",kp.privateKey);
+const r=await navigator.serviceWorker.ready;const old=await r.pushManager.getSubscription();if(old)await old.unsubscribe();
+const sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:new Uint8Array(raw)});
+localStorage.setItem("rr-pushcode",JSON.stringify({v:1,subject:"https://sietsew350.github.io/release-radar/",pub:b64u(raw),priv:jwk.d,subs:[sub.toJSON()]}));pushState();renderPush()};
+document.getElementById("push").addEventListener("click",async e=>{const b=e.target.closest("[data-p]");if(!b)return;const a=b.dataset.p;
+if(a==="on"||a==="redo"){if(a==="redo"&&!confirm("Meldingen opnieuw instellen? Je krijgt een nieuwe code die je opnieuw bij GitHub moet zetten."))return;b.disabled=true;b.textContent="Even geduld…";try{await enablePush()}catch(err){b.disabled=false;b.textContent="Zet meldingen aan";alert("Meldingen aanzetten lukte niet: "+(err&&err.message||err))}}
+else if(a==="copy"){const t=document.getElementById("pcode");try{await navigator.clipboard.writeText(t.value);b.textContent="Gekopieerd ✓"}catch(err){t.focus();t.select();b.textContent="Selecteer en kopieer"}}
+else if(a==="done"){if(!confirm("Heb je de code als PUSH_CONFIG bij GitHub bewaard?"))return;localStorage.removeItem("rr-pushcode");renderPush()}});
+renderPush();
 const loadData=()=>fetch("data/releases.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;NEWID.clear();D.releases.sort((a,b)=>a.date<b.date?1:-1);
 const d=new Date(D.updated+"T12:00:00");document.getElementById("upd").textContent="Bijgewerkt op "+d.toLocaleDateString("nl-BE",{day:"numeric",month:"long",year:"numeric"});
 if(Array.isArray(SEEN)){const s=new Set(SEEN);D.releases.forEach(r=>{if(!s.has(r.id))NEWID.add(r.id)});D.calendar.forEach(c=>{if(!s.has("c:"+c.id))NEWID.add("c:"+c.id)})}else markSeen();
-showNew();renderNew();renderCal();render();renderKelder();draw()});
+showNew();renderNew();renderCal();render();renderKelder();draw();pushState()});
 loadData().catch(()=>{document.getElementById("upd").textContent="De gegevens konden niet geladen worden. Trek de pagina naar beneden om opnieuw te proberen."});
 {const el=document.getElementById("ptr"),tx=document.getElementById("ptrt"),TH=80;let y0=null,dy=0,busy=false;
 const pos=(d,anim)=>{el.classList.toggle("anim",!!anim);el.style.transform=`translate(-50%,${Math.min(d,TH+20)-80}px)`;el.style.opacity=Math.min(1,d/40);el.querySelector("svg").style.rotate=busy?"":(d*3)+"deg"};

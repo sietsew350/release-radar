@@ -23,3 +23,12 @@ Nieuwe en komende speciaalbier-releases, met Belgische webshops, als webapp voor
 ## Een nieuwe versie uitbrengen
 
 Verhoog bij elke wijziging aan de app het nummer in `version.json` én `APP_VERSION` in `index.html` (en `VERSION` in `sw.js`). De app vergelijkt bij het openen zijn eigen nummer met `version.json` en laadt zichzelf opnieuw als er een nieuwere versie is.
+
+## Meldingen
+
+- In de app, onderaan **Nieuw**: tik op **Zet meldingen aan** (alleen vanuit de app op je beginscherm).
+- De app maakt een code. Bewaar die in GitHub als geheim `PUSH_CONFIG` (Settings › Secrets and variables › Actions).
+- `.github/workflows/meldingen.yml` stuurt dan meldingen:
+  - na elke update van `data/releases.json`: nieuwe releases en drops, en bieren van je verlanglijst die te koop zijn;
+  - elke ochtend rond 9 uur: festivals en drops van die dag.
+- Testmelding: wijzig `push/ping.txt` en push.

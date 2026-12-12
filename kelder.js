@@ -39,6 +39,26 @@
 <rect x="${x - w * .34}" y="${bt - bh + 8}" width="${w * .08}" height="${bh * .8}" rx="2" fill="#fff" opacity=".25"/></svg>`;
   };
 
+  // ---------- cijfers ----------
+  const TAGSTYLE = {zuur: "Zuur", donker: "Donker", smaak: "Speciale smaak"};
+  const styleOf = b => RR.ok(b.style) ? String(b.style).split(/\s+-\s+/)[0].trim() : ((b.t || []).map(t => TAGSTYLE[t]).find(Boolean) || "Onbekend");
+  const tally = (list, key, w) => { const m = new Map(); list.forEach(b => { const k = key(b); if (k) m.set(k, (m.get(k) || 0) + w(b)) }); return [...m.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)) };
+  const bars = (title, rows, unit) => { if (!rows.length) return ""; const max = rows[0][1]; return `<div class="st-card"><h3>${title}</h3>${rows.map(([k, v]) => `<div class="st-row"><span class="st-k">${esc(k)}</span><span class="st-bar"><i style="width:${Math.max(4, Math.round(v / max * 100))}%"></i></span><b>${v}${unit || ""}</b></div>`).join("")}</div>` };
+  const stats = dr => {
+    if (!dr.length) return `<p class="cel-empty">Nog geen cijfers. Zodra je bieren als <b>gedronken</b> aanduidt of je <b>Untappd</b>-check-ins importeert, zie je hier je overzicht.</p>`;
+    const c = b => drunk[b.id].c || 1, rated = dr.filter(b => drunk[b.id].s), avg = rated.length ? rated.reduce((t, b) => t + num(drunk[b.id].s), 0) / rated.length : null;
+    const abvs = dr.map(b => num(b.abv)).filter(x => !isNaN(x) && x > 0), brw = new Set(dr.map(b => norm(b.b)).filter(Boolean));
+    const fmt = x => x.toFixed(1).replace(".", ",");
+    let h = `<div class="cel-stats st4"><div><b>${dr.length}</b>verschillende bieren</div><div><b>${dr.reduce((t, b) => t + c(b), 0)}</b>keer gedronken</div><div><b>${brw.size}</b>brouwerijen</div><div><b>${avg === null ? "–" : "★ " + fmt(avg)}</b>gemiddelde score</div></div>`;
+    h += bars("Favoriete stijlen", tally(dr, styleOf, c).slice(0, 6));
+    h += bars("Meest gedronken brouwerijen", tally(dr, b => b.b || "", c).slice(0, 6));
+    const top = rated.slice().sort((a, b) => num(drunk[b.id].s) - num(drunk[a.id].s) || c(b) - c(a)).slice(0, 5);
+    if (top.length) h += `<div class="st-card"><h3>Hoogst gescoord</h3>${top.map(b => `<button class="st-top" data-a="det" data-id="${esc(b.id)}"><span><b>${esc(b.n)}</b><small>${esc(b.b || "")}</small></span><em>★ ${fmt(num(drunk[b.id].s))}</em></button>`).join("")}</div>`;
+    h += bars("Per jaar (laatst gedronken)", tally(dr, b => String(drunk[b.id].d || "").slice(0, 4), () => 1).filter(([k]) => /^\d{4}$/.test(k)).sort((a, b) => a[0] < b[0] ? 1 : -1).slice(0, 6));
+    if (abvs.length) h += `<p class="st-note">Gemiddeld alcoholpercentage: <b>${fmt(abvs.reduce((t, x) => t + x, 0) / abvs.length)}%</b> · sterkste: <b>${fmt(Math.max(...abvs))}%</b></p>`;
+    return h;
+  };
+
   // ---------- weergave ----------
   const pills = b => { const o = []; if (RR.ok(b.style)) o.push(esc(b.style)); if (RR.ok(b.abv)) o.push(esc(b.abv)); if (RR.ok(b.vol)) o.push(esc(b.vol)); if (RR.ok(b.price)) o.push(esc(b.price)); const d = drunk[b.id]; if (d) o.push(`<span class="ok">Gedronken${d.s ? " · ★ " + esc(d.s) : ""}</span>`); return `<div class="pills">${o.map(x => x.startsWith("<span") ? x : `<span>${x}</span>`).join("")}</div>` };
 
@@ -47,7 +67,7 @@
     const bottles = huis.reduce((t, b) => t + cnt(b.id), 0), val = huis.reduce((t, b) => t + (isNaN(num(b.price)) ? 0 : num(b.price) * cnt(b.id)), 0);
     let h = `<div class="cel-wrap"><div class="cel-h"><h2>Mijn kelder</h2><button class="cel-add" data-a="add">+ Bier toevoegen</button></div>
 <div class="cel-stats"><div><b>${bottles}</b>${bottles === 1 ? "fles" : "flessen"} in huis</div><div><b>${dr.length}</b>ooit gedronken</div><div><b>€${Math.round(val)}</b>geschatte waarde</div></div>
-<div class="seg" role="group" aria-label="Kelder">${[["huis", "In huis", huis.length], ["proef", "Proefrek", dr.length], ["wens", "Verlanglijst", wish.length]].map(([k, l, n]) => `<button data-tab="${k}" aria-pressed="${TAB === k}">${l} (${n})</button>`).join("")}</div>`;
+<div class="seg" role="group" aria-label="Kelder">${[["huis", "In huis", huis.length], ["proef", "Proefrek", dr.length], ["wens", "Lijst", wish.length], ["cijfers", "Cijfers", null]].map(([k, l, n]) => `<button data-tab="${k}" aria-pressed="${TAB === k}">${l}${n === null ? "" : ` <small>${n}</small>`}</button>`).join("")}</div>`;
     if (TAB === "huis") {
       if (!huis.length) h += `<p class="cel-empty">Je rekken zijn nog leeg. Tik bij een bier op <b>Gekocht</b>, of voeg er een toe met <b>+ Bier toevoegen</b>.</p>`;
       else {
@@ -64,6 +84,8 @@
       h += `<input class="cel-q" type="search" id="capq" placeholder="Zoek in je proefrek" value="${esc(CAPQ)}" aria-label="Zoek in je proefrek">`;
       if (!dr.length) h += `<p class="cel-empty">Nog niets in je proefrek. Tik bij een bier op <b>Gedronken?</b>, voeg er een toe, of importeer je <b>Untappd</b>-check-ins via <b>+ Bier toevoegen</b>.</p>`;
       else h += `<div class="caps">${list.slice(0, CAPN).map(b => `<button class="capb" data-a="det" data-id="${esc(b.id)}">${RR.seal(b.b || b.n).replace('class="cap"', "")}<span>${esc(b.n)}</span>${drunk[b.id].s ? `<small>★ ${esc(drunk[b.id].s)}</small>` : ""}</button>`).join("")}</div>${list.length > CAPN ? `<button class="cel-btn more" data-a="more">Toon meer (${list.length - CAPN})</button>` : ""}`;
+    } else if (TAB === "cijfers") {
+      h += stats(dr);
     } else {
       h += wish.length ? `<div class="list">${wish.filter(b => b.rel).map(b => RR.row(RR.D.releases.find(r => r.id === b.id))).join("")}</div>` : `<p class="cel-empty">Nog niets op je verlanglijst. Tik bij een bier op <b>Op mijn lijst zetten</b>.</p>`;
     }

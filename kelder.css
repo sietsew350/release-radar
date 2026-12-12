@@ -16,7 +16,7 @@ body[data-view=kelder] .tabbar button[aria-current=true]{color:#fbe3b8}
 .cel-stats div{background:rgba(255,236,200,.06);border:1px solid rgba(255,220,170,.14);border-radius:14px;padding:10px 12px;font-size:12px;color:#c9ad8b}
 .cel-stats b{display:block;font:400 22px/1.1 "Alfa Slab One",Georgia,serif;color:#fbe3b8}
 .seg{display:flex;gap:4px;padding:4px;border-radius:24px;background:rgba(0,0,0,.35);border:1px solid rgba(255,220,170,.12);margin:4px 0 16px}
-.seg button{flex:1;min-height:40px;border:0;border-radius:20px;background:none;color:#c9ad8b;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.seg button{flex:1;min-height:40px;border:0;border-radius:20px;background:none;color:#c9ad8b;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;padding:0 6px}.seg button small{font-size:11px;opacity:.75;margin-left:2px}
 .seg button[aria-pressed=true]{background:#fbe3b8;color:#1d1208}
 .cel-empty{border:1px dashed rgba(255,220,170,.25);border-radius:16px;padding:22px;color:#c9ad8b;font-size:15px;text-align:center}
 .cel-empty b{color:#fbe3b8}
@@ -93,3 +93,14 @@ body[data-view=kelder] .tabbar button[aria-current=true]{color:#fbe3b8}
 .msg{margin:10px 0 0;font-size:14px;color:#6b5a48}
 .det2 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px;font-size:15px}.det2 dt{color:#6b5a48}.det2 dd{margin:0}
 .danger{background:none!important;border:1px solid #e9b9c2!important;color:#c81e3a!important}
+
+.cel-stats.st4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.st-card{background:rgba(255,236,200,.05);border:1px solid rgba(255,220,170,.12);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.st-card h3{margin:0 0 10px;font:600 14px Inter,sans-serif;color:#fbe3b8}
+.st-row{display:grid;grid-template-columns:minmax(0,9.5em) 1fr auto;gap:10px;align-items:center;font-size:13px;color:#e8d3b4;margin:6px 0}
+.st-k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-bar{height:10px;border-radius:5px;background:rgba(0,0,0,.35);overflow:hidden}.st-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#c8742c,#f0b45a)}
+.st-row b{font-variant-numeric:tabular-nums;color:#fbe3b8;min-width:1.5em;text-align:right}
+.st-top{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border:0;border-top:1px solid rgba(255,220,170,.1);background:none;color:#e8d3b4;font:inherit;text-align:left;cursor:pointer}
+.st-top:first-of-type{border-top:0}.st-top span{display:flex;flex-direction:column;min-width:0}.st-top b{font-weight:600;overflow-wrap:anywhere}.st-top small{color:#c9ad8b;font-size:12px}.st-top em{font-style:normal;color:#f0b45a;font-weight:700;white-space:nowrap}
+.st-note{font-size:13px;color:#c9ad8b;margin:4px 0 16px}.st-note b{color:#fbe3b8}
