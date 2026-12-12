@@ -1,6 +1,6 @@
 // Release Radar service worker: app shell offline, data always fresh when online.
-const VERSION = "rr-v4";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/rr-192.png", "icons/rr-180.png"];
+const VERSION = "rr-v5";
+const SHELL = ["./", "index.html"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -21,6 +21,8 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (url.origin !== location.origin && !isFont) return;
+  // leave icons and manifest to the browser (iOS fetches them for the home screen)
+  if (/\/icons\/|\.webmanifest$/.test(url.pathname)) return;
 
   if (isFont) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
