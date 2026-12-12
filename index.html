@@ -59,6 +59,7 @@ a{color:inherit}
 .keep{font-size:14px!important;color:var(--mut)}.chk{font-size:12px!important;color:var(--mut)}
 .cd{font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap;background:var(--ink);color:#fff;font-weight:600}.cd.soon{background:var(--red)}
 .ag{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px 96px}.ag button{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);font:600 13px Inter,sans-serif;color:var(--ink);cursor:pointer}.ag a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);text-decoration:none;font-size:13px;font-weight:600}
+.ag a.so{width:40px;padding:0;justify-content:center;color:var(--ink)}
 @media(max-width:600px){.ag{margin-left:0}}
 .pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:16px}
 .pager button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
@@ -168,7 +169,7 @@ let fav={};try{fav=JSON.parse(localStorage.getItem("rr-fav")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("rr-fav",JSON.stringify(fav));localStorage.setItem("rr-got",JSON.stringify(got));localStorage.setItem("rr-drunk",JSON.stringify(drunk))}catch(e){}};
 let drunk={};try{drunk=JSON.parse(localStorage.getItem("rr-drunk")||"{}")}catch(e){}
 let got={};try{got=JSON.parse(localStorage.getItem("rr-got")||"{}")}catch(e){}
-let Q="",S="new",DL=null;
+let Q="",S="new";
 const num=v=>{const m=String(v||"").replace(",",".").match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN};
 const dfmt=s=>{try{return new Date(s+"T12:00:00").toLocaleDateString("nl-BE",{day:"numeric",month:"short"})}catch(e){return s}};
 const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
@@ -219,9 +220,11 @@ let h="";if(pages>1){h+=`<button data-p="${P-1}" ${P===1?"disabled":""} aria-lab
 const renderNew=()=>{newest.innerHTML=D.releases.filter(r=>!/doorlopend|jaarlijks/i.test(r.dateLabel)).slice(0,NEW).map(card).join("")};
 const cd=e=>{if(!e.date)return"";const n=daysTo(e.date);if(n<0)return"";const t=n===0?"vandaag":n===1?"morgen":`nog ${n} d`;return `<span class="cd${n<=7?" soon":""}">${e.kind==="deadline"?"tot ":""}${t}</span>`};
 const gcal=e=>{const a=e.date.replace(/-/g,""),b=new Date(e.date+"T12:00:00");b.setDate(b.getDate()+1);const z=b.toISOString().slice(0,10).replace(/-/g,"");return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent((e.kind==="deadline"?"Laatste kans: ":"Bierdrop: ")+e.title)+"&dates="+a+"/"+z+"&details="+encodeURIComponent(e.note+(e.url?"\n"+e.url:""))};
-const ics=e=>{const a=e.date.replace(/-/g,""),b=new Date(e.date+"T12:00:00");b.setDate(b.getDate()+1);const z=b.toISOString().slice(0,10).replace(/-/g,""),x=s=>String(s).replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n");
-return (["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Release Radar//NL","BEGIN:VEVENT","UID:"+e.id+"@release-radar","DTSTAMP:20261201T000000Z","DTSTART;VALUE=DATE:"+a,"DTEND;VALUE=DATE:"+z,"SUMMARY:"+x((e.kind==="deadline"?"Laatste kans: ":"Bierdrop: ")+e.title),"DESCRIPTION:"+x(e.note),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+x(e.title),"TRIGGER:-P1DT0H0M0S","END:VALARM","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+x(e.title),"TRIGGER:PT9H","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n"))};
-const renderCal=()=>{document.getElementById("cal").innerHTML=D.calendar.slice().sort((a,b)=>a.sort<b.sort?-1:1).map(e=>`<details class="ev"><summary><span class="when">${esc(e.when)}</span><span class="t">${esc(e.title)}${NEWID.has("c:"+e.id)?`<span class="nw">Nieuw</span>`:""}</span>${cd(e)||`<span class="st ${esc(e.status)}">${esc(e.status)}</span>`}</summary><p>${esc(e.brewery)}. ${esc(e.note)}${e.url?` <a href="${esc(safeUrl(e.url))}">Meer info</a>`:""}</p>${e.date?`<div class="ag"><a href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Google Agenda</a><button type="button" class="icsb" data-id="${esc(e.id)}" ${DL?"":"hidden"}>+ Agenda (iPhone/Outlook)</button></div>`:""}</details>`).join("")};
+const SOC=[["het anker",{fb:"https://www.facebook.com/hetanker",ig:"https://www.instagram.com/hetanker/"}],["bernardus",{ig:"https://www.instagram.com/stbernardus/"}],["duvel",{ig:"https://www.instagram.com/duvel_belgium/"}],["belgian beer weekend",{fb:"https://www.facebook.com/BelgianBeerWeekendGrandPlaceBrussels",ig:"https://www.instagram.com/belgianbeerweekend/"}]];
+const soc=e=>{const t=(e.brewery+" "+e.title).toLowerCase();const m=SOC.find(([k])=>t.includes(k));return m?m[1]:null};
+const IFB='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg>',IIG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
+const socLinks=e=>{const o=soc(e);if(!o)return"";return(o.fb?`<a class="so" href="${esc(o.fb)}" target="_blank" rel="noopener" aria-label="Facebook van ${esc(e.brewery)}">${IFB}</a>`:"")+(o.ig?`<a class="so" href="${esc(o.ig)}" target="_blank" rel="noopener" aria-label="Instagram van ${esc(e.brewery)}">${IIG}</a>`:"")};
+const renderCal=()=>{document.getElementById("cal").innerHTML=D.calendar.slice().sort((a,b)=>a.sort<b.sort?-1:1).map(e=>`<details class="ev"><summary><span class="when">${esc(e.when)}</span><span class="t">${esc(e.title)}${NEWID.has("c:"+e.id)?`<span class="nw">Nieuw</span>`:""}</span>${cd(e)||`<span class="st ${esc(e.status)}">${esc(e.status)}</span>`}</summary><p>${esc(e.brewery)}. ${esc(e.note)}${e.url?` <a href="${esc(safeUrl(e.url))}">Meer info</a>`:""}</p>${(e.date||soc(e))?`<div class="ag">${e.date?`<a href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Google Agenda</a>`:""}${socLinks(e)}</div>`:""}</details>`).join("")};
 const cols=["#4a2a12","#5c3315","#2c3a20","#3d2110","#7a4512","#2f4a22","#4a2a12","#54401c","#2e1a0c"];
 const go=id=>{if(document.body.dataset.view!=="alle")goView("alle");F="all";Q="";S="new";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));const ix=D.releases.findIndex(r=>r.id===id);P=Math.floor(ix/PER)+1;render();const el=grid.querySelector("#r-"+CSS.escape(id));if(el){el.open=true;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),1800)}};
 const draw=()=>{if(!D||!shelf.clientWidth||!shelf.clientHeight)return;const top=D.releases.slice(0,9),W=shelf.clientWidth,H=shelf.clientHeight,n=top.length,gap=W/n,bw=Math.min(56,gap*.62),sy=H-30;
@@ -254,10 +257,6 @@ const ro=new ResizeObserver(draw);ro.observe(shelf);
 document.getElementById("q").addEventListener("input",e=>{Q=e.target.value.trim().toLowerCase();P=1;render()});
 document.getElementById("sort").addEventListener("change",e=>{S=e.target.value;P=1;render()});
 document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".got:not(.drk)");if(!b)return;const id=b.dataset.id;got[id]=!got[id];if(!got[id])delete got[id];save();if(F==="kelder")render();if(D)renderKelder();document.querySelectorAll(`.got[data-id="${CSS.escape(id)}"]`).forEach(x=>{x.setAttribute("aria-pressed",!!got[id]);x.textContent=got[id]?"In mijn kelder":"Gekocht"})});
-(async()=>{try{if(window.claude&&claude.use){DL=await claude.use("downloads")}}catch(e){}
-if(!DL)DL={save:async({filename,data})=>{const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(data);a.download=filename;document.body.appendChild(a);a.click();a.remove()}};
-document.querySelectorAll(".icsb").forEach(b=>b.hidden=false)})();
-document.getElementById("cal").addEventListener("click",async e=>{const b=e.target.closest(".icsb");if(!b||!DL)return;const ev=D.calendar.find(x=>x.id===b.dataset.id);if(!ev)return;try{await DL.save({filename:"bierdrop-"+ev.id+".ics",data:ics(ev)});b.textContent="Toegevoegd"}catch(err){b.textContent="Niet gelukt, probeer opnieuw"}});
 pager.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;P=+b.dataset.p;render();document.getElementById("alle").scrollIntoView({block:"start"})});
 document.querySelector(".filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!D)return;F=b.dataset.f;P=1;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".fav");if(!b)return;const id=b.dataset.id;fav[id]=!fav[id];if(!fav[id])delete fav[id];save();if(F==="lijst")render();if(D)renderKelder();document.querySelectorAll(`.fav[data-id="${CSS.escape(id)}"]`).forEach(x=>{x.setAttribute("aria-pressed",!!fav[id]);x.textContent=fav[id]?"Op mijn lijst":"Op mijn lijst zetten"})});
@@ -269,7 +268,7 @@ b.innerHTML=`<b>${nr+nc}</b>${parts.join(" en ")} sinds je vorige bezoek`;b.hidd
 const setFilter=f=>{F=f;P=1;Q="";const q=document.getElementById("q");if(q)q.value="";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()};
 const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 const setTab=t=>document.querySelectorAll("#tabbar button").forEach(x=>x.setAttribute("aria-current",x.dataset.tab===t));
-const APP_VERSION=13;
+const APP_VERSION=14;
 document.getElementById("appv").textContent="Appversie "+APP_VERSION;
 fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async j=>{if(!j||j.v===APP_VERSION)return;const k="rr-upd-"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
 try{const ks=await caches.keys();await Promise.all(ks.map(x=>caches.delete(x)));const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}
