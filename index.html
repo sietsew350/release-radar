@@ -94,17 +94,23 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offs
 .newbtn[hidden]{display:none}.newbtn b{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--amber);color:#fff;font-size:13px}
 .filters button[data-f=nieuw]{border-color:var(--amber);color:var(--amber)}.filters button[data-f=nieuw][aria-pressed=true]{background:var(--amber);color:#fff}
 .ev .nw{margin-left:6px;vertical-align:1px}
-section[id],#alle{scroll-margin-top:max(8px,env(safe-area-inset-top))}
-.tabbar{display:none}
+body[data-view=nieuw] [data-v]:not([data-v=nieuw]),body[data-view=kalender] [data-v]:not([data-v=kalender]),body[data-view=alle] [data-v]:not([data-v=alle]),body[data-view=kelder] [data-v]:not([data-v=kelder]){display:none!important}
+body:not([data-view=nieuw]) main>section{padding-top:max(clamp(26px,4vw,52px),calc(env(safe-area-inset-top) + 18px))!important}
+body:not([data-view=nieuw]) main>section h2:first-of-type{font-size:clamp(30px,6vw,40px)}
+.kstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.kstats div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12px;color:var(--mut)}
+.kstats b{display:block;font:400 24px/1.1 "Alfa Slab One",Georgia,serif;color:var(--ink);margin-bottom:2px}
+.kempty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--mut);font-size:15px}
+.ksub{margin-top:34px}
 html{overscroll-behavior-y:none}
 .ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:30;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:24px;background:#1d1208;color:#fff;font:600 13px Inter,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;transform:translate(-50%,-80px);opacity:0;pointer-events:none}
 .ptr svg{width:30px;height:30px;flex:none}
 .ptr.anim{transition:transform .25s,opacity .25s}
 .ptr.spin svg{animation:ptrspin .9s linear infinite}
 @keyframes ptrspin{to{transform:rotate(360deg)}}
-@media(max-width:900px){
+@media all{
  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
- .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 4px env(safe-area-inset-bottom)}
+ .tabbar{padding-inline:max(4px,calc(50% - 300px))!important;display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 4px env(safe-area-inset-bottom)}
  .tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:0;background:none;color:var(--mut);font:600 11px Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
  .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  .tabbar button[aria-current=true]{color:var(--ink)}.tabbar button[aria-current=true] svg{stroke:var(--amber)}
@@ -112,25 +118,25 @@ html{overscroll-behavior-y:none}
 }
 </style>
 </head>
-<body>
+<body data-view="nieuw">
 <div class="ptr" id="ptr" aria-live="polite"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#eea232"/><circle cx="22" cy="22" r="14" fill="#2b1d12"/><circle cx="22" cy="22" r="11" fill="none" stroke="#e7c983" stroke-width="1.2" stroke-dasharray="2 2.4"/><path d="M22 4v6" stroke="#2b1d12" stroke-width="3" stroke-linecap="round"/></svg><span id="ptrt">Trek om te verversen</span></div>
-<header class="band top"><div class="wrap">
+<header class="band top" data-v="nieuw"><div class="wrap">
   <h1>Release Radar</h1>
   <div class="upd" id="upd">Laden…</div>
   <button class="newbtn" id="newbtn" type="button" hidden></button>
   <div class="shelf" id="shelf"></div>
 </div></header>
 <main>
-<section class="band" id="nieuw"><div class="wrap">
+<section class="band" id="nieuw" data-v="nieuw"><div class="wrap">
   <h2>Nieuwste drops</h2>
   <div class="grid" id="newest"></div>
 </div></section>
-<section class="band" style="padding-top:0" id="kalender"><div class="wrap">
+<section class="band" style="padding-top:0" id="kalender" data-v="kalender"><div class="wrap">
   <h2>Te verwachten</h2>
   <div class="cal" id="cal"></div>
   <p class="small" style="margin-top:8px">Tik op een drop voor meer uitleg. "Verwacht" is een schatting op basis van vorige jaren; "bevestigd" is aangekondigd door de brouwerij.</p>
 </div></section>
-<section class="band" style="padding-top:0" id="alle"><div class="wrap">
+<section class="band" style="padding-top:0" id="alle" data-v="alle"><div class="wrap">
   <h2>Alle releases</h2>
   <div class="filters" role="group" aria-label="Filter releases">
     <button data-f="all" aria-pressed="true">Alles</button>
@@ -142,12 +148,19 @@ html{overscroll-behavior-y:none}
     <button data-f="donker" aria-pressed="false">Donker en stout</button>
     <button data-f="ltd" aria-pressed="false">Limited</button>
     <button data-f="lijst" aria-pressed="false">Mijn lijst</button>
-    <button data-f="kelder" aria-pressed="false">Mijn kelder</button>
   </div>
   <div class="tools"><input id="q" type="search" placeholder="Zoek bier of brouwerij" aria-label="Zoek bier of brouwerij"><select id="sort" aria-label="Sorteer"><option value="new">Nieuwste eerst</option><option value="price">Prijs: laag naar hoog</option><option value="abv">Alcohol: hoog naar laag</option><option value="ut">Untappd-score</option></select></div>
   <p class="count" id="count"></p>
   <div class="list" id="grid"></div>
   <nav class="pager" id="pager" aria-label="Pagina's"></nav>
+</div></section>
+<section class="band" id="kelder" data-v="kelder"><div class="wrap">
+  <h2>Mijn kelder</h2>
+  <div class="kstats" id="kstats"></div>
+  <div id="kgrid"></div>
+  <h2 class="ksub">Mijn verlanglijst</h2>
+  <p class="count">Bieren op je lijst die je nog niet kocht.</p>
+  <div id="wgrid"></div>
 </div></section>
 </main>
 <nav class="tabbar" id="tabbar" aria-label="Snel naar"><button type="button" data-tab="nieuw" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Nieuw<span class="bd" id="tabbd" hidden></span></button><button type="button" data-tab="kalender" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Kalender</button><button type="button" data-tab="alle" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/></svg>Alles</button><button type="button" data-tab="kelder" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5h4v4.2c0 .9 2.5 2.1 2.5 4.8V20a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 20v-8.5c0-2.7 2.5-3.9 2.5-4.8z"/><path d="M7.5 13h9"/></svg>Mijn kelder</button></nav>
@@ -212,8 +225,8 @@ const ics=e=>{const a=e.date.replace(/-/g,""),b=new Date(e.date+"T12:00:00");b.s
 return (["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Release Radar//NL","BEGIN:VEVENT","UID:"+e.id+"@release-radar","DTSTAMP:20261201T000000Z","DTSTART;VALUE=DATE:"+a,"DTEND;VALUE=DATE:"+z,"SUMMARY:"+x((e.kind==="deadline"?"Laatste kans: ":"Bierdrop: ")+e.title),"DESCRIPTION:"+x(e.note),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+x(e.title),"TRIGGER:-P1DT0H0M0S","END:VALARM","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+x(e.title),"TRIGGER:PT9H","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n"))};
 const renderCal=()=>{document.getElementById("cal").innerHTML=D.calendar.slice().sort((a,b)=>a.sort<b.sort?-1:1).map(e=>`<details class="ev"><summary><span class="when">${esc(e.when)}</span><span class="t">${esc(e.title)}${NEWID.has("c:"+e.id)?`<span class="nw">Nieuw</span>`:""}</span>${cd(e)||`<span class="st ${esc(e.status)}">${esc(e.status)}</span>`}</summary><p>${esc(e.brewery)}. ${esc(e.note)}${e.url?` <a href="${esc(safeUrl(e.url))}">Meer info</a>`:""}</p>${e.date?`<div class="ag"><a href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Google Agenda</a><button type="button" class="icsb" data-id="${esc(e.id)}" ${DL?"":"hidden"}>+ Agenda (iPhone/Outlook)</button></div>`:""}</details>`).join("")};
 const cols=["#4a2a12","#5c3315","#2c3a20","#3d2110","#7a4512","#2f4a22","#4a2a12","#54401c","#2e1a0c"];
-const go=id=>{F="all";Q="";S="new";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));const ix=D.releases.findIndex(r=>r.id===id);P=Math.floor(ix/PER)+1;render();const el=grid.querySelector("#r-"+CSS.escape(id));if(el){el.open=true;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),1800)}};
-const draw=()=>{if(!D)return;const top=D.releases.slice(0,9),W=shelf.clientWidth,H=shelf.clientHeight,n=top.length,gap=W/n,bw=Math.min(56,gap*.62),sy=H-30;
+const go=id=>{if(document.body.dataset.view!=="alle")goView("alle");F="all";Q="";S="new";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));const ix=D.releases.findIndex(r=>r.id===id);P=Math.floor(ix/PER)+1;render();const el=grid.querySelector("#r-"+CSS.escape(id));if(el){el.open=true;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),1800)}};
+const draw=()=>{if(!D||!shelf.clientWidth||!shelf.clientHeight)return;const top=D.releases.slice(0,9),W=shelf.clientWidth,H=shelf.clientHeight,n=top.length,gap=W/n,bw=Math.min(56,gap*.62),sy=H-30;
 let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>
 <radialGradient id="glow" cx="50%" cy="85%" r="65%"><stop offset="0" stop-color="#fff4d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
 <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#fff" stop-opacity=".22"/><stop offset=".32" stop-color="#fff" stop-opacity=".05"/><stop offset=".7" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
@@ -242,14 +255,14 @@ shelf.innerHTML=s+"</svg>"};
 const ro=new ResizeObserver(draw);ro.observe(shelf);
 document.getElementById("q").addEventListener("input",e=>{Q=e.target.value.trim().toLowerCase();P=1;render()});
 document.getElementById("sort").addEventListener("change",e=>{S=e.target.value;P=1;render()});
-document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".got");if(!b)return;const id=b.dataset.id;got[id]=!got[id];if(!got[id])delete got[id];save();if(F==="kelder")render();document.querySelectorAll(`.got[data-id="${CSS.escape(id)}"]`).forEach(x=>{x.setAttribute("aria-pressed",!!got[id]);x.textContent=got[id]?"In mijn kelder":"Gekocht"})});
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".got");if(!b)return;const id=b.dataset.id;got[id]=!got[id];if(!got[id])delete got[id];save();if(F==="kelder")render();if(D)renderKelder();document.querySelectorAll(`.got[data-id="${CSS.escape(id)}"]`).forEach(x=>{x.setAttribute("aria-pressed",!!got[id]);x.textContent=got[id]?"In mijn kelder":"Gekocht"})});
 (async()=>{try{if(window.claude&&claude.use){DL=await claude.use("downloads")}}catch(e){}
 if(!DL)DL={save:async({filename,data})=>{const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(data);a.download=filename;document.body.appendChild(a);a.click();a.remove()}};
 document.querySelectorAll(".icsb").forEach(b=>b.hidden=false)})();
 document.getElementById("cal").addEventListener("click",async e=>{const b=e.target.closest(".icsb");if(!b||!DL)return;const ev=D.calendar.find(x=>x.id===b.dataset.id);if(!ev)return;try{await DL.save({filename:"bierdrop-"+ev.id+".ics",data:ics(ev)});b.textContent="Toegevoegd"}catch(err){b.textContent="Niet gelukt, probeer opnieuw"}});
 pager.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;P=+b.dataset.p;render();document.getElementById("alle").scrollIntoView({block:"start"})});
 document.querySelector(".filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!D)return;F=b.dataset.f;P=1;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
-document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".fav");if(!b)return;const id=b.dataset.id;fav[id]=!fav[id];if(!fav[id])delete fav[id];save();if(F==="lijst")render();document.querySelectorAll(`.fav[data-id="${CSS.escape(id)}"]`).forEach(x=>{x.setAttribute("aria-pressed",!!fav[id]);x.textContent=fav[id]?"Op mijn lijst":"Op mijn lijst zetten"})});
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".fav");if(!b)return;const id=b.dataset.id;fav[id]=!fav[id];if(!fav[id])delete fav[id];save();if(F==="lijst")render();if(D)renderKelder();document.querySelectorAll(`.fav[data-id="${CSS.escape(id)}"]`).forEach(x=>{x.setAttribute("aria-pressed",!!fav[id]);x.textContent=fav[id]?"Op mijn lijst":"Op mijn lijst zetten"})});
 const showNew=()=>{const nr=D.releases.filter(r=>NEWID.has(r.id)).length,nc=D.calendar.filter(c=>NEWID.has("c:"+c.id)).length,b=document.getElementById("newbtn"),bd=document.getElementById("tabbd");
 document.querySelector('.filters button[data-f="nieuw"]').hidden=!nr;
 if(!nr&&!nc){b.hidden=true;bd.hidden=true;return}
@@ -258,19 +271,23 @@ b.innerHTML=`<b>${nr+nc}</b>${parts.join(" en ")} sinds je vorige bezoek`;b.hidd
 const setFilter=f=>{F=f;P=1;Q="";const q=document.getElementById("q");if(q)q.value="";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()};
 const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 const setTab=t=>document.querySelectorAll("#tabbar button").forEach(x=>x.setAttribute("aria-current",x.dataset.tab===t));
-document.getElementById("newbtn").addEventListener("click",()=>{const nr=D.releases.some(r=>NEWID.has(r.id));if(nr){setFilter("nieuw");document.getElementById("alle").scrollIntoView({behavior:smooth()});setTab("alle")}else{document.getElementById("kalender").scrollIntoView({behavior:smooth()});setTab("kalender")}});
+const VIEWS=["nieuw","kalender","alle","kelder"];
+const renderKelder=()=>{const kel=D.releases.filter(r=>got[r.id]),wish=D.releases.filter(r=>fav[r.id]&&!got[r.id]);
+const val=kel.reduce((t,r)=>t+(isNaN(num(r.price))?0:num(r.price)),0),ltd=kel.filter(r=>(r.t||[]).includes("ltd")).length;
+document.getElementById("kstats").innerHTML=`<div><b>${kel.length}</b>${kel.length===1?"fles":"flessen"}</div><div><b>€${Math.round(val)}</b>geschatte waarde</div><div><b>${ltd}</b>limited</div>`;
+document.getElementById("kgrid").innerHTML=kel.length?`<div class="list">${kel.map(row).join("")}</div>`:'<p class="kempty">Je kelder is nog leeg. Tik bij een bier op <b>Gekocht</b> om het hier te bewaren.</p>';
+document.getElementById("wgrid").innerHTML=wish.length?`<div class="list">${wish.map(row).join("")}</div>`:'<p class="kempty">Nog niets op je verlanglijst. Tik bij een bier op <b>Op mijn lijst zetten</b>.</p>'};
+const setView=v=>{if(!VIEWS.includes(v))v="nieuw";document.body.dataset.view=v;setTab(v);if(D){if(v==="kelder")renderKelder();if(v==="nieuw")draw()}scrollTo(0,0)};
+addEventListener("hashchange",()=>setView(location.hash.slice(1)));
+const goView=v=>{if(location.hash==="#"+v)setView(v);else location.hash="#"+v};
+document.getElementById("newbtn").addEventListener("click",()=>{const nr=D.releases.some(r=>NEWID.has(r.id));if(nr){setFilter("nieuw");goView("alle")}else goView("kalender")});
 document.getElementById("tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.tab;
-if(t==="nieuw"){scrollTo({top:0,behavior:smooth()})}
-else if(t==="kalender"){document.getElementById("kalender").scrollIntoView({behavior:smooth()})}
-else{if(D)setFilter(t==="kelder"?"kelder":(F==="kelder"?"all":F));document.getElementById("alle").scrollIntoView({behavior:smooth()})}
-setTab(t)});
-const tabFromScroll=()=>{const y=innerHeight*.35,top=id=>document.getElementById(id).getBoundingClientRect().top;
-const t=top("alle")<y?(F==="kelder"?"kelder":"alle"):top("kalender")<y?"kalender":"nieuw";setTab(t)};
-let tsc=0;addEventListener("scroll",()=>{cancelAnimationFrame(tsc);tsc=requestAnimationFrame(tabFromScroll)},{passive:true});
+if(document.body.dataset.view===t)scrollTo({top:0,behavior:smooth()});else goView(t)});
+setView(location.hash.slice(1));
 const loadData=()=>fetch("data/releases.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;NEWID.clear();D.releases.sort((a,b)=>a.date<b.date?1:-1);
 const d=new Date(D.updated+"T12:00:00");document.getElementById("upd").textContent="Bijgewerkt op "+d.toLocaleDateString("nl-BE",{day:"numeric",month:"long",year:"numeric"});
 if(Array.isArray(SEEN)){const s=new Set(SEEN);D.releases.forEach(r=>{if(!s.has(r.id))NEWID.add(r.id)});D.calendar.forEach(c=>{if(!s.has("c:"+c.id))NEWID.add("c:"+c.id)})}else markSeen();
-showNew();renderNew();renderCal();render();draw()});
+showNew();renderNew();renderCal();render();renderKelder();draw()});
 loadData().catch(()=>{document.getElementById("upd").textContent="De gegevens konden niet geladen worden. Trek de pagina naar beneden om opnieuw te proberen."});
 {const el=document.getElementById("ptr"),tx=document.getElementById("ptrt"),TH=80;let y0=null,dy=0,busy=false;
 const pos=(d,anim)=>{el.classList.toggle("anim",!!anim);el.style.transform=`translate(-50%,${Math.min(d,TH+20)-80}px)`;el.style.opacity=Math.min(1,d/40);el.querySelector("svg").style.rotate=busy?"":(d*3)+"deg"};
