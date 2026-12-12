@@ -12,11 +12,8 @@ Nieuwe en komende speciaalbier-releases, met Belgische webshops, als webapp voor
 
 - `index.html`: de app.
 - `data/releases.json`: de releases en de kalender. Deze worden wekelijks bijgewerkt.
-- `manifest.webmanifest`, `icons/`: naam en icoon op het beginscherm.
+- `manifest.webmanifest`, `icons/`: naam en icoon op het beginscherm. Het icoon voor iOS staat ook rechtstreeks in `index.html` (als data-URI): iOS haalde het losse bestand niet op.
 - `sw.js`: service worker voor offline gebruik (de gegevens worden altijd vers geladen als er internet is).
 
 "Mijn lijst" en "Mijn kelder" worden lokaal op je toestel bewaard.
 
-## Probleem met het icoon?
-
-Open `icontest.html` in Safari en kies Deel → Zet op beginscherm. Een eenvoudige testpagina met alleen het icoon, zonder manifest of service worker.
