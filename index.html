@@ -96,6 +96,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offs
 .ev .nw{margin-left:6px;vertical-align:1px}
 section[id],#alle{scroll-margin-top:max(8px,env(safe-area-inset-top))}
 .tabbar{display:none}
+html{overscroll-behavior-y:none}
+.ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:30;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:24px;background:#1d1208;color:#fff;font:600 13px Inter,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;transform:translate(-50%,-80px);opacity:0;pointer-events:none}
+.ptr svg{width:30px;height:30px;flex:none}
+.ptr.anim{transition:transform .25s,opacity .25s}
+.ptr.spin svg{animation:ptrspin .9s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
 @media(max-width:900px){
  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 4px env(safe-area-inset-bottom)}
@@ -107,6 +113,7 @@ section[id],#alle{scroll-margin-top:max(8px,env(safe-area-inset-top))}
 </style>
 </head>
 <body>
+<div class="ptr" id="ptr" aria-live="polite"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#eea232"/><circle cx="22" cy="22" r="14" fill="#2b1d12"/><circle cx="22" cy="22" r="11" fill="none" stroke="#e7c983" stroke-width="1.2" stroke-dasharray="2 2.4"/><path d="M22 4v6" stroke="#2b1d12" stroke-width="3" stroke-linecap="round"/></svg><span id="ptrt">Trek om te verversen</span></div>
 <header class="band top"><div class="wrap">
   <h1>Release Radar</h1>
   <div class="upd" id="upd">Laden…</div>
@@ -260,10 +267,20 @@ setTab(t)});
 const tabFromScroll=()=>{const y=innerHeight*.35,top=id=>document.getElementById(id).getBoundingClientRect().top;
 const t=top("alle")<y?(F==="kelder"?"kelder":"alle"):top("kalender")<y?"kalender":"nieuw";setTab(t)};
 let tsc=0;addEventListener("scroll",()=>{cancelAnimationFrame(tsc);tsc=requestAnimationFrame(tabFromScroll)},{passive:true});
-fetch("data/releases.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;D.releases.sort((a,b)=>a.date<b.date?1:-1);
+const loadData=()=>fetch("data/releases.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;NEWID.clear();D.releases.sort((a,b)=>a.date<b.date?1:-1);
 const d=new Date(D.updated+"T12:00:00");document.getElementById("upd").textContent="Bijgewerkt op "+d.toLocaleDateString("nl-BE",{day:"numeric",month:"long",year:"numeric"});
 if(Array.isArray(SEEN)){const s=new Set(SEEN);D.releases.forEach(r=>{if(!s.has(r.id))NEWID.add(r.id)});D.calendar.forEach(c=>{if(!s.has("c:"+c.id))NEWID.add("c:"+c.id)})}else markSeen();
-showNew();renderNew();renderCal();render();draw()}).catch(()=>{document.getElementById("upd").textContent="De gegevens konden niet geladen worden. Herlaad de pagina."});
+showNew();renderNew();renderCal();render();draw()});
+loadData().catch(()=>{document.getElementById("upd").textContent="De gegevens konden niet geladen worden. Trek de pagina naar beneden om opnieuw te proberen."});
+{const el=document.getElementById("ptr"),tx=document.getElementById("ptrt"),TH=80;let y0=null,dy=0,busy=false;
+const pos=(d,anim)=>{el.classList.toggle("anim",!!anim);el.style.transform=`translate(-50%,${Math.min(d,TH+20)-80}px)`;el.style.opacity=Math.min(1,d/40);el.querySelector("svg").style.rotate=busy?"":(d*3)+"deg"};
+const hide=()=>{pos(0,true);setTimeout(()=>el.classList.remove("spin"),250)};
+addEventListener("touchstart",e=>{if(busy||scrollY>0||e.touches.length>1||e.target.closest(".tabbar"))return;y0=e.touches[0].clientY;dy=0},{passive:true});
+addEventListener("touchmove",e=>{if(y0===null)return;dy=(e.touches[0].clientY-y0)*.5;if(dy<=0||scrollY>0){if(dy<=0){y0=null;pos(0)}return}e.preventDefault();tx.textContent=dy>TH?"Laat los om te verversen":"Trek om te verversen";pos(dy)},{passive:false});
+addEventListener("touchend",async()=>{if(y0===null)return;y0=null;if(dy<=TH){hide();return}
+busy=true;el.classList.add("spin");tx.textContent="Verversen…";pos(TH,true);
+try{await loadData();if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});tx.textContent="Bijgewerkt"}catch(err){tx.textContent="Geen verbinding"}
+el.classList.remove("spin");setTimeout(()=>{busy=false;hide()},900)},{passive:true});}
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
