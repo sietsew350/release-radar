@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-12",
  "calendar": [
   {
    "id": "k-wvl",
@@ -53,12 +53,13 @@
   },
   {
    "id": "k-horal",
-   "when": "Mei 2027",
-   "sort": "2027-05-08",
-   "title": "HORAL Oude Geuze Megablend 2027",
+   "when": "Mei 2028",
+   "sort": "2028-05-06",
+   "title": "HORAL Oude Geuze Megablend 2028",
    "brewery": "HORAL",
    "status": "verwacht",
-   "note": "De editie 2026 kwam uit op 8 mei 2026 via de webshop van Lindemans."
+   "note": "De Megablend verschijnt rond Toer de Geuze. De editie 2026 kwam uit op 8 mei 2026; de volgende Toer de Geuze is pas in 2028, dus in 2027 wordt er waarschijnlijk geen Megablend verwacht.",
+   "url": "https://toerdegeuze.be/en/"
   },
   {
    "id": "k-mag",
@@ -105,6 +106,50 @@
    "status": "jaarlijks",
    "note": "Elk jaar op 12 december viert de brouwerij Abt 12 Day (in 2025 met een quiz). Een programma voor 2026 is op 9 december nog niet aangekondigd.",
    "url": "https://www.sintbernardus.be/en/update-en"
+  },
+  {
+   "id": "k-ober26",
+   "when": "12–13 dec 2026",
+   "sort": "2026-12-12",
+   "title": "Kerstbierfestival Essen",
+   "brewery": "O.B.E.R. (Heuvelhal, Essen)",
+   "status": "bevestigd",
+   "note": "Zo'n 200 Belgische kerst- en winterbieren, waarvan 20 van het vat, in proefglazen van 15 cl. De voorverkoop is snel uitverkocht; zaterdagavond kan je volgens de organisatie vanaf 18 u nog aan de kassa betalen.",
+   "url": "https://en.kerstbierfestival.be/",
+   "date": "2026-12-13",
+   "kind": "deadline"
+  },
+  {
+   "id": "k-horalfest27",
+   "when": "2027 (datum nog onbekend)",
+   "sort": "2027-06-01",
+   "title": "Nieuw lambiekfestival van HORAL in Brussel",
+   "brewery": "HORAL",
+   "status": "verwacht",
+   "note": "Volgens berichten in de pers start HORAL vanaf 2027 een tweejaarlijks lambiekfestival in het centrum van Brussel, in de jaren zonder Toer de Geuze. Nog geen datum of officiële bevestiging gevonden.",
+   "url": "https://horal.be/"
+  },
+  {
+   "id": "k-bbw27",
+   "when": "3–5 sep 2027",
+   "sort": "2027-09-03",
+   "title": "Belgian Beer Weekend",
+   "brewery": "Grote Markt, Brussel",
+   "status": "bevestigd",
+   "note": "Kleine en grote brouwerijen schenken op de Grote Markt, zoals elk jaar in het eerste weekend van september. Toegang gratis, proeven betalend.",
+   "url": "https://www.belgianbeerweekend.be/",
+   "date": "2027-09-03",
+   "kind": "drop"
+  },
+  {
+   "id": "k-bbf27",
+   "when": "Sep 2027",
+   "sort": "2027-09-11",
+   "title": "Brugs Bierfestival",
+   "brewery": "Brugs Bierfestival (BMCC, Brugge)",
+   "status": "verwacht",
+   "note": "Verhuisde van februari naar september; de editie 2026 was op 12 en 13 september. De datum voor 2027 is nog niet officieel, agenda's noemen 11–12 of 12–13 september.",
+   "url": "https://www.beleven.org/feest/bierfestival_brugge"
   }
  ],
  "releases": [
