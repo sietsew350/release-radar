@@ -17,3 +17,7 @@ Nieuwe en komende speciaalbier-releases, met Belgische webshops, als webapp voor
 
 "Mijn lijst" en "Mijn kelder" worden lokaal op je toestel bewaard.
 
+
+## Een nieuwe versie uitbrengen
+
+Verhoog bij elke wijziging aan de app het nummer in `version.json` én `APP_VERSION` in `index.html` (en `VERSION` in `sw.js`). De app vergelijkt bij het openen zijn eigen nummer met `version.json` en laadt zichzelf opnieuw als er een nieuwere versie is.

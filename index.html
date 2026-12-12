@@ -102,6 +102,7 @@ body:not([data-view=nieuw]) main>section h2:first-of-type{font-size:clamp(30px,6
 .kstats b{display:block;font:400 24px/1.1 "Alfa Slab One",Georgia,serif;color:var(--ink);margin-bottom:2px}
 .kempty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--mut);font-size:15px}
 .ksub{margin-top:34px}
+.appv{margin-top:22px;text-align:center;opacity:.7}
 html{overscroll-behavior-y:none}
 .ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:30;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:24px;background:#1d1208;color:#fff;font:600 13px Inter,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;transform:translate(-50%,-80px);opacity:0;pointer-events:none}
 .ptr svg{width:30px;height:30px;flex:none}
@@ -130,6 +131,7 @@ html{overscroll-behavior-y:none}
 <section class="band" id="nieuw" data-v="nieuw"><div class="wrap">
   <h2>Nieuwste drops</h2>
   <div class="grid" id="newest"></div>
+  <p class="small appv" id="appv"></p>
 </div></section>
 <section class="band" style="padding-top:0" id="kalender" data-v="kalender"><div class="wrap">
   <h2>Te verwachten</h2>
@@ -271,6 +273,11 @@ b.innerHTML=`<b>${nr+nc}</b>${parts.join(" en ")} sinds je vorige bezoek`;b.hidd
 const setFilter=f=>{F=f;P=1;Q="";const q=document.getElementById("q");if(q)q.value="";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()};
 const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 const setTab=t=>document.querySelectorAll("#tabbar button").forEach(x=>x.setAttribute("aria-current",x.dataset.tab===t));
+const APP_VERSION=11;
+document.getElementById("appv").textContent="Appversie "+APP_VERSION;
+fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async j=>{if(!j||j.v===APP_VERSION)return;const k="rr-upd-"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
+try{const ks=await caches.keys();await Promise.all(ks.map(x=>caches.delete(x)));const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}
+location.reload()}).catch(()=>{});
 const VIEWS=["nieuw","kalender","alle","kelder"];
 const renderKelder=()=>{const kel=D.releases.filter(r=>got[r.id]),wish=D.releases.filter(r=>fav[r.id]&&!got[r.id]);
 const val=kel.reduce((t,r)=>t+(isNaN(num(r.price))?0:num(r.price)),0),ltd=kel.filter(r=>(r.t||[]).includes("ltd")).length;
