@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eea232">
+<meta name="description" content="Nieuwe en komende speciaalbier-releases, met Belgische webshops.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Release Radar">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Release Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: een kelderboek van een verzamelaar, rustig en precies
+   IDEA: de bierkelder: rekken met flessen, een krijtbord met de volgende drops
+   PICTURE: flessen op een plank in kaarslicht, klikbaar
+   COLOUR and TYPE: kelderbruin bijna-zwart, amber als licht, kriekrood voor urgentie; Alfa Slab One + Inter
+   LAYOUT: titel + schap, 3 nieuwste als kaarten, compacte verwachtingslijst, uitklapbare rijen met pagina's */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#fbf1e2;--card:#ffffff;--line:#ead8bf;--ink:#1d1208;--mut:#6b5a48;--amber:#b86f0e;--red:#c81e3a;--ok:#1d6b3a;--chalk:#2b1d12}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(22px,3.4vw,30px);margin-bottom:14px}
+a{color:inherit}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{padding-top:max(clamp(26px,4vw,52px),calc(env(safe-area-inset-top) + 14px));background:radial-gradient(120% 90% at 50% 100%,#f6bb52 0%,#eea232 45%,#d98a1f 100%);color:#1d1208;border-bottom:1px solid #b9761a}.top h1{color:#1d1208}.top .upd{color:#3b2a18}
+.upd{color:var(--mut);font-size:13px;margin-top:6px}
+.shelf{margin-top:18px;position:relative;height:220px}.shelf svg{position:absolute;inset:0;width:100%;height:100%}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:24px}
+.ev{border-bottom:1px dashed var(--line)}
+.ev summary{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;padding:6px 0;cursor:pointer;list-style:none}
+.ev summary::-webkit-details-marker{display:none}
+.when{font:600 13px/1.25 Inter,system-ui,sans-serif;color:var(--amber)}
+.ev .t{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev p{margin:0 0 10px 96px;font-size:13px;color:var(--mut)}
+.st{font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap;border:1px solid var(--line)}
+.st.bevestigd{background:var(--ok);color:#fff;border-color:transparent}.st.verwacht{color:var(--mut)}.st.jaarlijks{color:var(--amber)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.it{border-bottom:1px solid var(--line);scroll-margin-top:20px}.it:last-child{border-bottom:0}
+.it>summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:60px;padding:8px 14px;cursor:pointer;list-style:none}
+.it>summary::-webkit-details-marker{display:none}
+.it[open]>summary{background:var(--bg2)}.it.hl>summary{box-shadow:inset 4px 0 0 var(--amber)}
+.cap{width:44px;height:44px;display:block}
+.nm{font-weight:600;font-size:15px;line-height:1.25}.sub{font-size:13px;color:var(--mut)}
+.kc{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.kc span{font-size:11.5px;line-height:1;padding:4px 7px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);color:var(--ink);white-space:nowrap}.kc .lt{border-color:#e9b9c2;color:var(--red);background:#fdf1f3}
+.rt{text-align:right;font-size:13px;white-space:nowrap}.rt b{display:block;font-size:14px}
+.det{padding:4px 14px 16px 70px;display:flex;flex-direction:column;gap:9px}
+.det p{margin:0;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px}.tools input,.tools select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:15px Inter,sans-serif;background:#fff;color:var(--ink)}.tools input{flex:1 1 220px}.tools select{flex:0 1 220px}
+.got{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}.got[aria-pressed=true]{border-color:var(--ok);color:var(--ok);background:#eef6f0}
+.kc .gk{border-color:#b9dcc4;color:var(--ok);background:#eef6f0}
+.shops{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}.shops a{font-weight:500}
+.keep{font-size:14px!important;color:var(--mut)}.chk{font-size:12px!important;color:var(--mut)}
+.cd{font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap;background:var(--ink);color:#fff;font-weight:600}.cd.soon{background:var(--red)}
+.ag{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px 96px}.ag button{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);font:600 13px Inter,sans-serif;color:var(--ink);cursor:pointer}.ag a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);text-decoration:none;font-size:13px;font-weight:600}
+@media(max-width:600px){.ag{margin-left:0}}
+.pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:16px}
+.pager button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.pager button[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.pager button:disabled{opacity:.4;cursor:default}
+.count{font-size:13px;color:var(--mut);margin:-6px 0 12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.filters button{min-height:44px;padding:0 15px;border-radius:22px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:9px;scroll-margin-top:20px}
+.card.hl{box-shadow:0 0 0 2px var(--amber)}
+.hd{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}.hd .dt{white-space:nowrap;color:var(--amber)}
+.card h3{margin:0;font-size:18px;line-height:1.25}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}
+.specs div{font-size:12px;color:var(--mut)}.specs b{display:block;font-size:15px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stock{align-self:flex-start;font-size:13px;padding:3px 10px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.stock.ok,.stock-t.ok{color:var(--ok)}.stock.warn,.stock-t.warn{color:var(--red)}.stock-t{display:block;color:var(--mut);font-size:12px}
+.card p{margin:0;font-size:15px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.alt{font-size:14px}.alt a{font-weight:600}
+.small{font-size:13px;color:var(--mut)}
+.loc{margin:0;padding:9px 11px;border-radius:9px;background:var(--bg2);font-size:13px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto;padding-top:4px}
+.fav{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.fav[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.empty{color:var(--mut)}
+@media(max-width:600px){.det{padding-left:14px}.rt span{display:none}.ev p{margin-left:0}.shelf{height:190px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.card{transition:box-shadow .3s}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Release Radar</h1>
+  <div class="upd" id="upd">Laden…</div>
+  <div class="shelf" id="shelf"></div>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+  <h2>Nieuwste drops</h2>
+  <div class="grid" id="newest"></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Te verwachten</h2>
+  <div class="cal" id="cal"></div>
+  <p class="small" style="margin-top:8px">Tik op een drop voor meer uitleg. "Verwacht" is een schatting op basis van vorige jaren; "bevestigd" is aangekondigd door de brouwerij.</p>
+</div></section>
+<section class="band" style="padding-top:0" id="alle"><div class="wrap">
+  <h2>Alle releases</h2>
+  <div class="filters" role="group" aria-label="Filter releases">
+    <button data-f="all" aria-pressed="true">Alles</button>
+    <button data-f="online" aria-pressed="false">Online te koop</button>
+    <button data-f="dh" aria-pressed="false">Drankenhandel</button>
+    <button data-f="smaak" aria-pressed="false">Tripel, blond, IPA</button>
+    <button data-f="zuur" aria-pressed="false">Geuze en zuur</button>
+    <button data-f="donker" aria-pressed="false">Donker en stout</button>
+    <button data-f="ltd" aria-pressed="false">Limited</button>
+    <button data-f="lijst" aria-pressed="false">Mijn lijst</button>
+    <button data-f="kelder" aria-pressed="false">Mijn kelder</button>
+  </div>
+  <div class="tools"><input id="q" type="search" placeholder="Zoek bier of brouwerij" aria-label="Zoek bier of brouwerij"><select id="sort" aria-label="Sorteer"><option value="new">Nieuwste eerst</option><option value="price">Prijs: laag naar hoog</option><option value="abv">Alcohol: hoog naar laag</option><option value="ut">Untappd-score</option></select></div>
+  <p class="count" id="count"></p>
+  <div class="list" id="grid"></div>
+  <nav class="pager" id="pager" aria-label="Pagina's"></nav>
+</div></section>
+</main>
+<script>
+{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"#";
+let fav={};try{fav=JSON.parse(localStorage.getItem("rr-fav")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("rr-fav",JSON.stringify(fav));localStorage.setItem("rr-got",JSON.stringify(got))}catch(e){}};
+let got={};try{got=JSON.parse(localStorage.getItem("rr-got")||"{}")}catch(e){}
+let Q="",S="new",DL=null;
+const num=v=>{const m=String(v||"").replace(",",".").match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN};
+const dfmt=s=>{try{return new Date(s+"T12:00:00").toLocaleDateString("nl-BE",{day:"numeric",month:"short"})}catch(e){return s}};
+const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+const daysTo=s=>Math.round((new Date(s+"T00:00:00")-today())/864e5);
+let D=null,F="all",P=1;const PER=8,NEW=3;
+const grid=document.getElementById("grid"),newest=document.getElementById("newest"),pager=document.getElementById("pager"),shelf=document.getElementById("shelf");
+const isOnline=r=>!!(r.shop||r.alt);
+const pass=r=>(!Q||(r.n+" "+r.b+" "+(r.d||"")).toLowerCase().includes(Q))&&(F==="all"||(F==="online"&&isOnline(r))||(F==="dh"&&!isOnline(r))||(F==="lijst"&&fav[r.id])||(F==="kelder"&&got[r.id])||((r.t||[]).includes(F)));
+const stockCls=s=>/voorraad|online|beperkt/i.test(s)?(/laatste/i.test(s)?"warn":"ok"):(/laatste|uitverkocht/i.test(s)?"warn":"");
+const shopHtml=r=>{let o="";
+ if(r.shop){const all=[r.shop,...(r.more||[])];o+=`<a class="go" href="${esc(safeUrl(r.shop.u))}">${esc(r.shop.n)}${r.shop.p?` · ${esc(r.shop.p)}`:""}</a>${r.shop.x?`<span class="small">${esc(r.shop.x)}</span>`:""}`;
+ if(all.length>1)o+=`<div class="shops"><span class="small">Ook in België:</span>${all.slice(1).map(m=>`<a href="${esc(safeUrl(m.u))}">${esc(m.n)}${m.p?` <b>${esc(m.p)}</b>`:""}</a>`).join("")}</div>`}
+ else if(r.alt)o+=`<p class="small">Geen Belgische webshop gevonden.</p><p class="alt">Alternatief ${r.alt.c==="?"?"(land onbekend)":esc(r.alt.c)}: <a href="${esc(safeUrl(r.alt.u))}">${esc(r.alt.n)}</a></p>`;
+ if(r.local&&D.local[r.local])o+=`<p class="loc">${esc(D.local[r.local])}</p>`;
+ return o};
+const card=r=>`<article class="card" id="r-${esc(r.id)}">
+<div class="hd"><span>${esc(r.b)}</span><span class="dt">${esc(r.dateLabel)}</span></div>
+<h3>${esc(r.n)}</h3>
+${specs(r)}
+<span class="stock ${stockCls(r.stock)}">${esc(r.stock)}</span>
+<p>${esc(r.d)}</p>
+${shopHtml(r)}
+<div class="row">${favBtn(r)}${gotBtn(r)}</div></article>`;
+const gotBtn=r=>`<button class="got" data-id="${esc(r.id)}" aria-pressed="${!!got[r.id]}">${got[r.id]?"In mijn kelder":"Gekocht"}</button>`;
+const favBtn=r=>`<button class="fav" data-id="${esc(r.id)}" aria-pressed="${!!fav[r.id]}">${fav[r.id]?"Op mijn lijst":"Op mijn lijst zetten"}</button>`;
+const specs=r=>`<div class="specs"><div>Prijs<b>${esc(r.price)}</b></div><div>Alcohol<b>${esc(r.abv)}</b></div><div>Inhoud<b>${esc(r.vol)}</b></div><div>Untappd<b>${r.ut&&r.ut!=="–"?"★ "+esc(r.ut):"–"}</b></div></div>`;
+const SEAL=["#5c3315","#2c3a20","#7a4512","#3d2110","#2f4a22","#6b4a1a","#4a2a12","#1f3a34","#5a2a1a"];
+const INI={"Westvleteren":"WV","Westmalle":"WM","La Trappe":"LT","Het Anker":"HA","St. Bernardus":"StB","Boon × Prik & Tik":"Bn","Dubuisson":"Db","De Dolle Brouwers":"DD","De Struise Brouwers":"St","Van Steenberge":"GD","Kasteel":"Ks"};
+const seal=b=>{const nm=String(b).replace(/\(.*?\)/g,"").replace(/^(Brouwerij|Brasserie|Brewery|Abdij|Abbaye|Abbey)\s+/i,"").trim(),w=nm.split(/[\s&×\-]+/).filter(x=>x&&!/^(de|het|la|le|van|der|du|des|en|and|of)$/i.test(x));
+const f=w[0]||nm,ini=(w.length>1?f[0]+w[1][0]:f[0]+((f.slice(1).match(/[bcdfghjklmnpqrstvwxz]/i)||[f[1]||""])[0])).toUpperCase();let h=0;for(const ch of nm)h=(h*31+ch.charCodeAt(0))>>>0;
+return `<svg class="cap" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="${SEAL[h%SEAL.length]}"/><circle cx="22" cy="22" r="17.5" fill="none" stroke="#e7c983" stroke-width="1.2"/><circle cx="22" cy="22" r="15.5" fill="none" stroke="#e7c983" stroke-width=".6" stroke-dasharray="1.5 2"/><text x="22" y="26.5" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="${(INI[nm]||ini).length>2?11:13}" fill="#fbf1e2">${esc(INI[nm]||ini)}</text></svg>`};
+const TL={smaak:"Tripel/blond/IPA",zuur:"Geuze/zuur",donker:"Donker",ltd:"Limited"};
+const ok=v=>v&&v!=="–"&&v!=="-";
+const chips=r=>{const c=[];if(got[r.id])c.push(`<span class="gk">In kelder</span>`);if(ok(r.abv))c.push(esc(r.abv));if(ok(r.vol))c.push(esc(r.vol));if(ok(r.ut))c.push("★ "+esc(r.ut));(r.t||[]).forEach(t=>TL[t]&&c.push(`<span class="${t==="ltd"?"lt":""}">${TL[t]}</span>`));return c.length?`<span class="kc">${c.map(x=>x.startsWith("<span")?x:`<span>${x}</span>`).join("")}</span>`:""};
+const row=r=>`<details class="it" id="r-${esc(r.id)}"><summary>${seal(r.b)}<span><span class="nm">${esc(r.n)}</span><br><span class="sub">${esc(r.b)} · ${esc(r.dateLabel)}</span>${chips(r)}</span><span class="rt"><b>${esc(r.price)}</b><span class="${"stock-t "+stockCls(r.stock)}">${esc(r.stock)}</span></span></summary>
+<div class="det">${specs(r)}<p>${esc(r.d)}</p>${r.keep?`<p class="keep">Bewaren: ${esc(r.keep)}</p>`:""}${shopHtml(r)}<div class="row">${favBtn(r)}${gotBtn(r)}</div>${r.checked?`<p class="chk">Gecontroleerd op ${esc(dfmt(r.checked))}</p>`:""}</div></details>`;
+const _unused=r=>`<div class="row"><button class="fav" data-id="${esc(r.id)}" aria-pressed="${!!fav[r.id]}">${fav[r.id]?"Op mijn lijst":"Op mijn lijst zetten"}</button></div></article>`;
+const SORT={new:(a,b)=>a.date<b.date?1:-1,price:(a,b)=>(isNaN(num(a.price))?1e9:num(a.price))-(isNaN(num(b.price))?1e9:num(b.price)),abv:(a,b)=>(num(b.abv)||0)-(num(a.abv)||0),ut:(a,b)=>(num(b.ut)||0)-(num(a.ut)||0)};
+const render=()=>{const l=D.releases.filter(pass).sort(SORT[S]),pages=Math.max(1,Math.ceil(l.length/PER));if(P>pages)P=pages;
+document.getElementById("count").textContent=l.length+(l.length===1?" bier":" bieren")+(pages>1?` · pagina ${P} van ${pages}`:"");
+grid.innerHTML=l.length?l.slice((P-1)*PER,P*PER).map(row).join(""):'<p class="empty" style="padding:14px">Niets gevonden. Probeer een andere zoekterm of filter.</p>';
+let h="";if(pages>1){h+=`<button data-p="${P-1}" ${P===1?"disabled":""} aria-label="Vorige pagina">‹</button>`;for(let i=1;i<=pages;i++)h+=`<button data-p="${i}" aria-current="${i===P}">${i}</button>`;h+=`<button data-p="${P+1}" ${P===pages?"disabled":""} aria-label="Volgende pagina">›</button>`}pager.innerHTML=h};
+const renderNew=()=>{newest.innerHTML=D.releases.filter(r=>!/doorlopend|jaarlijks/i.test(r.dateLabel)).slice(0,NEW).map(card).join("")};
+const cd=e=>{if(!e.date)return"";const n=daysTo(e.date);if(n<0)return"";const t=n===0?"vandaag":n===1?"morgen":`nog ${n} d`;return `<span class="cd${n<=7?" soon":""}">${e.kind==="deadline"?"tot ":""}${t}</span>`};
+const gcal=e=>{const a=e.date.replace(/-/g,""),b=new Date(e.date+"T12:00:00");b.setDate(b.getDate()+1);const z=b.toISOString().slice(0,10).replace(/-/g,"");return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent((e.kind==="deadline"?"Laatste kans: ":"Bierdrop: ")+e.title)+"&dates="+a+"/"+z+"&details="+encodeURIComponent(e.note+(e.url?"\n"+e.url:""))};
+const ics=e=>{const a=e.date.replace(/-/g,""),b=new Date(e.date+"T12:00:00");b.setDate(b.getDate()+1);const z=b.toISOString().slice(0,10).replace(/-/g,""),x=s=>String(s).replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n");
+return (["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Release Radar//NL","BEGIN:VEVENT","UID:"+e.id+"@release-radar","DTSTAMP:20261201T000000Z","DTSTART;VALUE=DATE:"+a,"DTEND;VALUE=DATE:"+z,"SUMMARY:"+x((e.kind==="deadline"?"Laatste kans: ":"Bierdrop: ")+e.title),"DESCRIPTION:"+x(e.note),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+x(e.title),"TRIGGER:-P1DT0H0M0S","END:VALARM","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+x(e.title),"TRIGGER:PT9H","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n"))};
+const renderCal=()=>{document.getElementById("cal").innerHTML=D.calendar.slice().sort((a,b)=>a.sort<b.sort?-1:1).map(e=>`<details class="ev"><summary><span class="when">${esc(e.when)}</span><span class="t">${esc(e.title)}</span>${cd(e)||`<span class="st ${esc(e.status)}">${esc(e.status)}</span>`}</summary><p>${esc(e.brewery)}. ${esc(e.note)}${e.url?` <a href="${esc(safeUrl(e.url))}">Meer info</a>`:""}</p>${e.date?`<div class="ag"><a href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Google Agenda</a><button type="button" class="icsb" data-id="${esc(e.id)}" ${DL?"":"hidden"}>+ Agenda (iPhone/Outlook)</button></div>`:""}</details>`).join("")};
+const cols=["#4a2a12","#5c3315","#2c3a20","#3d2110","#7a4512","#2f4a22","#4a2a12","#54401c","#2e1a0c"];
+const go=id=>{F="all";Q="";S="new";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));const ix=D.releases.findIndex(r=>r.id===id);P=Math.floor(ix/PER)+1;render();const el=grid.querySelector("#r-"+CSS.escape(id));if(el){el.open=true;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),1800)}};
+const draw=()=>{if(!D)return;const top=D.releases.slice(0,9),W=shelf.clientWidth,H=shelf.clientHeight,n=top.length,gap=W/n,bw=Math.min(56,gap*.62),sy=H-30;
+let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>
+<radialGradient id="glow" cx="50%" cy="85%" r="65%"><stop offset="0" stop-color="#fff4d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#fff" stop-opacity=".22"/><stop offset=".32" stop-color="#fff" stop-opacity=".05"/><stop offset=".7" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+<linearGradient id="foil" x1="0" x2="1"><stop offset="0" stop-color="#7a0f22"/><stop offset=".35" stop-color="#e2536a"/><stop offset=".55" stop-color="#b3182f"/><stop offset="1" stop-color="#5c0a18"/></linearGradient>
+<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".45" stop-color="#f3d58a"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
+<linearGradient id="paper" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#efe2c8"/></linearGradient>
+<linearGradient id="wood" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3f1c"/><stop offset=".25" stop-color="#4a2a12"/><stop offset="1" stop-color="#241206"/></linearGradient>
+<linearGradient id="refl" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+</defs><ellipse cx="${W/2}" cy="${sy}" rx="${W*.55}" ry="${H*.75}" fill="url(#glow)"/>`;
+top.forEach((r,i)=>{const k=i%3,x=gap*i+gap/2,bt=sy,c=cols[i%cols.length];
+// k0: Belgische 33cl, k1: 75cl met kurk en kooi, k2: stubby
+const w=bw*(k===1?1:k===2?1.08:.9),tall=k===1?H-48:k===2?H-104:H-82,bh=tall*(k===2?.66:.56),sh=tall*(k===2?.16:.2),nk=tall-bh-sh,nw=w*(k===1?.3:.32);
+const p=`M${x-w/2} ${bt-4} Q${x-w/2} ${bt} ${x-w/2+4} ${bt} L${x+w/2-4} ${bt} Q${x+w/2} ${bt} ${x+w/2} ${bt-4} L${x+w/2} ${bt-bh} C${x+w/2} ${bt-bh-sh*.7} ${x+nw/2} ${bt-bh-sh*.5} ${x+nw/2} ${bt-bh-sh} L${x+nw/2} ${bt-tall+6} L${x-nw/2} ${bt-tall+6} L${x-nw/2} ${bt-bh-sh} C${x-nw/2} ${bt-bh-sh*.5} ${x-w/2} ${bt-bh-sh*.7} ${x-w/2} ${bt-bh}Z`;
+const ly=bt-bh*.82,lh=bh*.58,fs=Math.max(8,Math.min(14,w*.3,(w-10)/(String(r.s).length*.72))),ty=bt-tall;
+let top_="";
+if(k===1){top_=`<rect x="${x-nw*.55}" y="${ty-6}" width="${nw*1.1}" height="12" rx="3" fill="#c9a46a"/><path d="M${x-nw*.55} ${ty+2} L${x-nw*.5} ${ty+16} M${x+nw*.55} ${ty+2} L${x+nw*.5} ${ty+16} M${x-nw*.55} ${ty-2} L${x+nw*.55} ${ty-2}" stroke="url(#gold)" stroke-width="1.5" fill="none"/>`}
+else{top_=`<path d="M${x-nw*.62} ${ty+8} L${x-nw*.62} ${ty+2} ${[...Array(7)].map((_,j)=>`L${x-nw*.62+nw*1.24*(j+.5)/7} ${ty+(j%2?2:0)}`).join(" ")} L${x+nw*.62} ${ty+2} L${x+nw*.62} ${ty+8}Z" fill="url(#gold)"/>`}
+s+=`<g><ellipse cx="${x}" cy="${bt+1}" rx="${w*.6}" ry="3" fill="#000" opacity=".35"/><path d="${p}" fill="${c}"/><path d="${p}" fill="url(#glass)"/>${top_}
+<rect x="${x-nw/2-1}" y="${bt-bh-sh*.55}" width="${nw+2}" height="${sh*.32}" rx="2" fill="url(#paper)" opacity=".95"/>
+<rect x="${x-w/2+2}" y="${ly}" width="${w-4}" height="${lh}" rx="3" fill="url(#paper)"/><rect x="${x-w/2+5}" y="${ly+3}" width="${w-10}" height="${lh-6}" rx="2" fill="none" stroke="url(#gold)" stroke-width="1"/>
+<text x="${x}" y="${ly+lh/2+fs*.36}" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="${fs}" fill="#2a1608">${esc(r.s)}</text>
+<rect x="${x-w*.36}" y="${bt-bh+6}" width="${w*.07}" height="${bh*.85}" rx="2" fill="#fff" opacity=".28"/>
+<path d="${p}" fill="url(#refl)" transform="translate(0 ${2*bt+12}) scale(1 -1)" opacity=".5"/></g>`});
+s+=`<rect x="0" y="${sy}" width="${W}" height="14" rx="2" fill="url(#wood)"/><rect x="0" y="${sy}" width="${W}" height="1.5" fill="#c98b4a" opacity=".7"/><rect x="0" y="${sy+14}" width="${W}" height="10" fill="url(#refl)"/>`;
+shelf.innerHTML=s+"</svg>"};
+const ro=new ResizeObserver(draw);ro.observe(shelf);
+document.getElementById("q").addEventListener("input",e=>{Q=e.target.value.trim().toLowerCase();P=1;render()});
+document.getElementById("sort").addEventListener("change",e=>{S=e.target.value;P=1;render()});
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".got");if(!b)return;const id=b.dataset.id;got[id]=!got[id];if(!got[id])delete got[id];save();if(F==="kelder")render();document.querySelectorAll(`.got[data-id="${CSS.escape(id)}"]`).forEach(x=>{x.setAttribute("aria-pressed",!!got[id]);x.textContent=got[id]?"In mijn kelder":"Gekocht"})});
+(async()=>{try{if(window.claude&&claude.use){DL=await claude.use("downloads")}}catch(e){}
+if(!DL)DL={save:async({filename,data})=>{const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(data);a.download=filename;document.body.appendChild(a);a.click();a.remove()}};
+document.querySelectorAll(".icsb").forEach(b=>b.hidden=false)})();
+document.getElementById("cal").addEventListener("click",async e=>{const b=e.target.closest(".icsb");if(!b||!DL)return;const ev=D.calendar.find(x=>x.id===b.dataset.id);if(!ev)return;try{await DL.save({filename:"bierdrop-"+ev.id+".ics",data:ics(ev)});b.textContent="Toegevoegd"}catch(err){b.textContent="Niet gelukt, probeer opnieuw"}});
+pager.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;P=+b.dataset.p;render();document.getElementById("alle").scrollIntoView({block:"start"})});
+document.querySelector(".filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!D)return;F=b.dataset.f;P=1;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".fav");if(!b)return;const id=b.dataset.id;fav[id]=!fav[id];if(!fav[id])delete fav[id];save();if(F==="lijst")render();document.querySelectorAll(`.fav[data-id="${CSS.escape(id)}"]`).forEach(x=>{x.setAttribute("aria-pressed",!!fav[id]);x.textContent=fav[id]?"Op mijn lijst":"Op mijn lijst zetten"})});
+fetch("data/releases.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;D.releases.sort((a,b)=>a.date<b.date?1:-1);
+const d=new Date(D.updated+"T12:00:00");document.getElementById("upd").textContent="Bijgewerkt op "+d.toLocaleDateString("nl-BE",{day:"numeric",month:"long",year:"numeric"});
+renderNew();renderCal();render();draw()}).catch(()=>{document.getElementById("upd").textContent="De gegevens konden niet geladen worden. Herlaad de pagina."});
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

@@ -1,0 +1,1320 @@
+{
+ "updated": "2026-12-09",
+ "calendar": [
+  {
+   "id": "k-wvl",
+   "when": "Elke dag",
+   "sort": "2026-12-01",
+   "title": "Westvleteren: nieuwe bakken in de abdijwebshop",
+   "brewery": "Westvleteren",
+   "status": "bevestigd",
+   "note": "Elke dag komt er een beperkte hoeveelheid vrij, alleen voor geregistreerde particulieren.",
+   "url": "https://www.trappistwestvleteren.be/en/beer-sales"
+  },
+  {
+   "id": "k-wm",
+   "when": "Tot 31 dec 2026",
+   "sort": "2026-12-31",
+   "title": "Westmalle Dubbel 100 jaar: jubileumetiket verdwijnt",
+   "brewery": "Westmalle",
+   "status": "bevestigd",
+   "note": "Laatste kans op de flessen met jubileumetiket en -kroonkurk.",
+   "date": "2026-12-31",
+   "kind": "deadline"
+  },
+  {
+   "id": "k-dup",
+   "when": "Rond nieuwjaar",
+   "sort": "2027-01-01",
+   "title": "Dupont Avec les Bons Voeux",
+   "brewery": "Brasserie Dupont",
+   "status": "jaarlijks",
+   "note": "Het nieuwjaarsbier van Dupont, ook in 1,5 liter."
+  },
+  {
+   "id": "k-lt58",
+   "when": "Begin 2027",
+   "sort": "2027-02-01",
+   "title": "La Trappe Quadrupel Oak Aged batch 58",
+   "brewery": "La Trappe",
+   "status": "verwacht",
+   "note": "Schatting: er komen meerdere batches per jaar uit en batch 57 werd geblend in juli 2026."
+  },
+  {
+   "id": "k-gc",
+   "when": "24 feb 2027",
+   "sort": "2027-02-24",
+   "title": "Gouden Carolus Cuvée van de Keizer: brouwdag",
+   "brewery": "Het Anker",
+   "status": "jaarlijks",
+   "note": "Wordt elk jaar gebrouwen op de verjaardag van Keizer Karel. De flessen volgen daarna.",
+   "date": "2027-02-24",
+   "kind": "drop"
+  },
+  {
+   "id": "k-horal",
+   "when": "Mei 2027",
+   "sort": "2027-05-08",
+   "title": "HORAL Oude Geuze Megablend 2027",
+   "brewery": "HORAL",
+   "status": "verwacht",
+   "note": "De editie 2026 kwam uit op 8 mei 2026 via de webshop van Lindemans."
+  },
+  {
+   "id": "k-mag",
+   "when": "Eind zomer 2027",
+   "sort": "2027-09-01",
+   "title": "Troubadour Magma special edition",
+   "brewery": "The Musketeers",
+   "status": "verwacht",
+   "note": "Elk jaar een eenmalige variant van de Magma, meestal eind van de zomer."
+  },
+  {
+   "id": "k-shh",
+   "when": "Najaar 2027",
+   "sort": "2027-10-15",
+   "title": "Straffe Hendrik Heritage 2026",
+   "brewery": "De Halve Maan",
+   "status": "verwacht",
+   "note": "Jaarlijkse vatgerijpte quadrupel uit Brugge. De editie 2025 kwam in het najaar van 2026 uit."
+  },
+  {
+   "id": "k-stb",
+   "when": "Najaar 2027",
+   "sort": "2027-10-20",
+   "title": "St. Bernardus Abt 12 Magnum 2027",
+   "brewery": "St. Bernardus",
+   "status": "verwacht",
+   "note": "Sinds 2012 elk jaar een magnum met nieuw etiket."
+  },
+  {
+   "id": "k-dba12",
+   "when": "Okt 2027",
+   "sort": "2027-10-10",
+   "title": "Duvel Barrel Aged batch 12",
+   "brewery": "Duvel Moortgat",
+   "status": "verwacht",
+   "note": "Jaarlijkse reeks; batch 11 (Talisker) kwam uit in oktober 2026."
+  },
+  {
+   "id": "k-abt12",
+   "when": "12 dec 2026",
+   "sort": "2026-12-12",
+   "title": "St.Bernardus Abt 12 Day",
+   "brewery": "St. Bernardus",
+   "status": "jaarlijks",
+   "note": "Elk jaar op 12 december viert de brouwerij Abt 12 Day (in 2025 met een quiz). Een programma voor 2026 is op 9 december nog niet aangekondigd.",
+   "url": "https://www.sintbernardus.be/en/update-en"
+  }
+ ],
+ "releases": [
+  {
+   "id": "rodevo",
+   "b": "Rodenbach",
+   "n": "Evolved Caractère 2025 (framboos & mango)",
+   "date": "2026-12-08",
+   "dateLabel": "nieuw bij Bier & Wijnhuis",
+   "abv": "7,2%",
+   "vol": "75 cl",
+   "price": "€10,85",
+   "ut": "–",
+   "stock": "laatste 6 bij Bier & Wijnhuis",
+   "d": "Derde bier uit de Evolved-reeks: roodbruin bier dat 24 maanden in eikenhouten foeders rijpte en daarna op framboos (7%) en mango (3%) werd gemacereerd.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bier & Wijnhuis",
+    "u": "https://www.bierenwijnhuis.be/bieren/1174-rodenbach-evolved-caractere-framboos-mango-75cl-limited-edition.html",
+    "c": "BE",
+    "p": "€10,85"
+   },
+   "checked": "2026-12-08",
+   "s": "Evo"
+  },
+  {
+   "id": "trig25",
+   "b": "Kasteel (Van Honsebrouck)",
+   "n": "Trignac XII 2025",
+   "date": "2026-12-07",
+   "dateLabel": "nieuw in brouwerijshop",
+   "abv": "12%",
+   "vol": "75 cl",
+   "price": "€19,90",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Kasteel Tripel die minstens zes weken rijpt op cognacvaten: banaan en vanille, warme cognac en een licht bittere afdronk.",
+   "t": [
+    "smaak",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Shop Van Honsebrouck",
+    "u": "https://www.vanhonsebrouck.be/en/product/trignac-xii-2025-75-cl-bottle/",
+    "c": "BE",
+    "x": "verzendt alleen binnen België; ook in geschenkdoos",
+    "p": "€19,90"
+   },
+   "checked": "2026-12-07",
+   "s": "XII"
+  },
+  {
+   "id": "gdlaph3",
+   "b": "Van Steenberge (Gulden Draak)",
+   "n": "Gulden Draak Cuvée Prestige Laphroaig (3e batch)",
+   "date": "2026-12-05",
+   "dateLabel": "3e batch, nu online",
+   "abv": "–",
+   "vol": "75 cl",
+   "price": "€17,75",
+   "ut": "–",
+   "stock": "op voorraad (51 flessen in de brouwerijshop)",
+   "d": "Gulden Draak gerijpt op Laphroaig-vaten van Islay: rokerig, turfachtig en vol. Derde batch, met een nieuw etiket.",
+   "t": [
+    "smaak",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Shop Van Steenberge",
+    "u": "https://www.vansteenberge.com/en/product/gulden-draak-cuvee-prestige-laphroaig-75cl/",
+    "c": "BE",
+    "p": "€17,75"
+   },
+   "checked": "2026-12-09",
+   "s": "Lap"
+  },
+  {
+   "id": "boermus",
+   "b": "Boerenerf",
+   "n": "Mus'iek 2025",
+   "date": "2026-12-04",
+   "dateLabel": "nieuw",
+   "abv": "7,3%",
+   "vol": "75 cl",
+   "price": "€23,25",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Kriekenlambiek geblend met natuurwijn van Muscat Bleu-druiven van Wijndomein Hoenshof. Licht kruidig met een wijnige, fruitige diepte.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/o-kriek-kriek-lambiek/7472-boerenerf-mus-iek-2025.html",
+    "c": "BE",
+    "p": "€23,25"
+   },
+   "checked": "2026-12-08",
+   "s": "Mus"
+  },
+  {
+   "id": "boerher",
+   "b": "Boerenerf",
+   "n": "Gueuze Cuvée Heritage 2025",
+   "date": "2026-12-04",
+   "dateLabel": "nieuw",
+   "abv": "6,3%",
+   "vol": "75 cl",
+   "price": "€21,17",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Geuze uit de beste lambiekvaten van Boerenerf, met het etiket van de vroegere brouwerij.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/oude-gueuze/7469-boerenerf-gueuze-cuvee-heritage-2025.html",
+    "c": "BE",
+    "p": "€21,17"
+   },
+   "keep": "volgens de shop met mooi bewaarpotentieel",
+   "checked": "2026-12-08",
+   "s": "Her"
+  },
+  {
+   "id": "lthorte26",
+   "b": "La Trappe",
+   "n": "Quadrupel Oak Aged × Château de l'Horte 2026",
+   "date": "2026-12-04",
+   "dateLabel": "net gelanceerd",
+   "abv": "11%",
+   "vol": "75 cl",
+   "price": "€24,99",
+   "ut": "–",
+   "stock": "limited, alleen in NL",
+   "d": "Quadrupel gerijpt op vaten van de Reserve Spéciale (rode Corbières-wijn) van Château de l'Horte. Een deel van de opbrengst gaat naar voedselbanken in Nederland en Frankrijk.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": null,
+   "alt": {
+    "n": "PLUS (NL)",
+    "u": "https://www.plus.nl/zoekresultaten?SearchTerm=la%20trappe%20horte",
+    "c": "NL"
+   },
+   "checked": "2026-12-04",
+   "s": "LT"
+  },
+  {
+   "id": "3fkk26",
+   "b": "3 Fonteinen",
+   "n": "Oude Kerstkriek 2026 (assemblage 33)",
+   "date": "2026-12-04",
+   "dateLabel": "nieuw",
+   "abv": "–",
+   "vol": "–",
+   "price": "€26,55",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Kerstversie van de Oude Kriek: vijf maanden zure kersen, steranijs en ceylonkaneel op lambiek, 300 g kersen per fles.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/other-fruit-lambic/7474-3-fonteinen-oude-kerstkriek-2026-25-26-assemblage-n-33.html",
+    "c": "BE",
+    "p": "€26,55"
+   },
+   "s": "KK26",
+   "checked": "2026-12-08"
+  },
+  {
+   "id": "3fpruim",
+   "b": "3 Fonteinen",
+   "n": "× MBCB 2026 Pruim Jubileum (assemblage 35)",
+   "date": "2026-12-04",
+   "dateLabel": "nieuw",
+   "abv": "–",
+   "vol": "–",
+   "price": "€26,55",
+   "ut": "–",
+   "stock": "op voorraad (947 flessen gebotteld)",
+   "d": "Lambiek met Belgische Jubileum-pruimen, meer dan zeven maanden gemacereerd. Gemaakt voor het Mikkeller Beer Celebration 2026.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/other-fruit-lambic/7475-3-fonteinen-x-mbcb-2026-pruim-jubileum-23-24-assemblage-n-35.html",
+    "c": "BE",
+    "p": "€26,55"
+   },
+   "s": "Pr",
+   "checked": "2026-12-08"
+  },
+  {
+   "id": "tilcoing",
+   "b": "Tilquin",
+   "n": "Coing 2025-2026",
+   "date": "2026-12-04",
+   "dateLabel": "nieuw",
+   "abv": "–",
+   "vol": "–",
+   "price": "€18,97",
+   "ut": "–",
+   "stock": "laatste 4 bij Bières Gourmet",
+   "d": "Jaarlijkse kweeperenlambiek van Tilquin: 300 g kweeperen per liter, ongefilterd en hergist op fles.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/other-fruit-lambic/7473-tilquin-coing-2025-2026.html",
+    "c": "BE",
+    "p": "€18,97"
+   },
+   "s": "Coi",
+   "checked": "2026-12-09"
+  },
+  {
+   "id": "gcsym",
+   "b": "Het Anker",
+   "n": "Gouden Carolus × Delirium Indulgence 2026 'Symposium'",
+   "date": "2026-12-04",
+   "dateLabel": "nieuw",
+   "abv": "8,1%",
+   "vol": "75 cl",
+   "price": "€9,95",
+   "ut": "–",
+   "stock": "laatste 6 bij Bier & Wijnhuis",
+   "d": "Twaalfde editie van de jaarlijkse Indulgence-reeks: dubbel vergist met de gisten van Gouden Carolus en Delirium Tremens, als symbolische blend van beide brouwerijen.",
+   "t": [
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bier & Wijnhuis",
+    "u": "https://www.bierenwijnhuis.be/bieren/1126-gouden-carolus-indulgence-symposium.html",
+    "c": "BE",
+    "p": "€9,95"
+   },
+   "s": "Sym",
+   "checked": "2026-12-09"
+  },
+  {
+   "id": "boeriris",
+   "b": "Boerenerf",
+   "n": "Lambic'ado – Iris de la Forêt (magnum)",
+   "date": "2026-12-03",
+   "dateLabel": "nieuw",
+   "abv": "–",
+   "vol": "magnum",
+   "price": "€75,00",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Magnum met een blend van oude lambieken, gerijpt op palo cortado-sherryvaten.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/oude-gueuze/7470-boerenerf-lambic-ado--iris-de-la-foret.html",
+    "c": "BE",
+    "p": "€75,00"
+   },
+   "s": "Iris",
+   "checked": "2026-12-08"
+  },
+  {
+   "id": "boerarm",
+   "b": "Boerenerf",
+   "n": "Armagnac 2025",
+   "date": "2026-12-03",
+   "dateLabel": "nieuw",
+   "abv": "–",
+   "vol": "–",
+   "price": "€29,95",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Uit de Barrel Series: lambiek van tweeënhalf jaar oud, gerijpt in twee oude armagnacvaten.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/oude-gueuze/7468-boerenerf-armagnac-2025.html",
+    "c": "BE",
+    "p": "€29,95"
+   },
+   "s": "Arm",
+   "checked": "2026-12-08"
+  },
+  {
+   "id": "keescardhu",
+   "b": "Kees (Middelburg)",
+   "n": "Caramel Fudge Stout Cardhu BA",
+   "date": "2026-12-03",
+   "dateLabel": "nieuw",
+   "abv": "11,5%",
+   "vol": "33 cl",
+   "price": "€6,14",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Imperial chocoladestout met karamel, gerijpt op vaten. Net binnen bij Bières Gourmet.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/imperial-stout/7423-kees-caramel-fudge-stout-cardhu-ba.html",
+    "c": "BE",
+    "p": "€6,14"
+   },
+   "s": "CF",
+   "checked": "2026-12-03"
+  },
+  {
+   "id": "wvl",
+   "b": "Westvleteren",
+   "n": "Blond, 8 en 12 (per bak van 12)",
+   "date": "2026-12-01",
+   "dateLabel": "doorlopend",
+   "abv": "5,8–10,2%",
+   "vol": "12 × 33 cl",
+   "price": "€48–58 per bak",
+   "ut": "–",
+   "stock": "dagelijks beperkt",
+   "d": "Alleen via de abdijwebshop, voor geregistreerde particulieren.",
+   "t": [
+    "smaak",
+    "donker"
+   ],
+   "shop": {
+    "n": "Abdijwebshop",
+    "u": "https://www.trappistwestvleteren.be/en/beer-sales",
+    "c": "BE"
+   },
+   "s": "XII",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "dolle26",
+   "b": "De Dolle Brouwers",
+   "n": "Stille Nacht 2026",
+   "date": "2026-11-28",
+   "dateLabel": "kerst 2026",
+   "abv": "12%",
+   "vol": "–",
+   "price": "€5,25",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "De jaarlijkse kerstcuvée van De Dolle: sterk blond, editie 2026.",
+   "t": [
+    "smaak",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/belgian-blond-ale/7405-de-dolle-stille-nacht-2026.html",
+    "c": "BE",
+    "p": "€5,25"
+   },
+   "s": "SN26",
+   "checked": "2026-12-03"
+  },
+  {
+   "id": "delph",
+   "b": "De Struise Brouwers",
+   "n": "Cuvée Delphine 2024",
+   "date": "2026-11-26",
+   "dateLabel": "nieuw",
+   "abv": "–",
+   "vol": "–",
+   "price": "€5,21",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Imperial stout gerijpt op Four Roses-bourbonvaten, vintage 2024.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/8_de-struise-brouwers",
+    "c": "BE",
+    "p": "€5,21"
+   },
+   "s": "Del",
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "str",
+   "b": "De Struise Brouwers",
+   "n": "Black Albert 2026",
+   "date": "2026-11-25",
+   "dateLabel": "2026-editie (nieuw)",
+   "abv": "13%",
+   "vol": "33 cl",
+   "price": "€4,49",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Belgian Royal Stout. De Black Damnation-reeks rijpt telkens op andere vaten.",
+   "t": [
+    "donker"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/8_de-struise-brouwers",
+    "c": "BE",
+    "p": "€4,49"
+   },
+   "s": "BA",
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "alvo",
+   "b": "Alvinne",
+   "n": "Cuvée Omega / Wild West",
+   "date": "2026-11-25",
+   "dateLabel": "nieuw",
+   "abv": "–",
+   "vol": "–",
+   "price": "€3,69",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Blond met de Morpheus-gist van Alvinne, licht zuur, acht maanden op Bordeaux-vaten.",
+   "t": [
+    "smaak",
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/new-products",
+    "c": "BE"
+   },
+   "s": "Ω",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "boer",
+   "b": "Boerenerf",
+   "n": "Charent'euse 2024",
+   "date": "2026-11-20",
+   "dateLabel": "nieuw",
+   "abv": "–",
+   "vol": "–",
+   "price": "€24,75",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Geuze die een extra seizoen rijpte op cognacvaten; enkel de vijf beste van tien vaten werden gebruikt.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/nl/nieuwe-producten",
+    "c": "BE"
+   },
+   "s": "Boer",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "wvlcol",
+   "b": "Westvleteren × Colruyt",
+   "n": "Trappistengeschenkdoos met Westvleteren Blond",
+   "date": "2026-11-18",
+   "dateLabel": "18 nov 2026",
+   "abv": "–",
+   "vol": "6 × 33 cl",
+   "price": "–",
+   "ut": "–",
+   "stock": "beperkt (10.000 dozen), nakijken",
+   "d": "Doos met zes trappisten: Westvleteren Blond, Westmalle Tripel, Orval, Chimay Blauw, Rochefort 8 en La Trappe Blond. Westvleteren is anders alleen bij de abdij te koop.",
+   "t": [
+    "smaak",
+    "ltd"
+   ],
+   "shop": null,
+   "local": "col",
+   "s": "6T",
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "dup",
+   "b": "Brasserie Dupont",
+   "n": "Avec les Bons Voeux",
+   "date": "2026-11-15",
+   "dateLabel": "seizoen 2026",
+   "abv": "9,5%",
+   "vol": "75 / 150 cl",
+   "price": "–",
+   "ut": "3,80",
+   "stock": "drankenhandel",
+   "d": "Sterke saison, oorspronkelijk een nieuwjaarsgeschenk voor de beste klanten.",
+   "t": [
+    "smaak"
+   ],
+   "shop": null,
+   "local": "dh",
+   "s": "BV",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "lt35",
+   "b": "La Trappe",
+   "n": "Quadrupel Special Edition 2026 (35 jaar)",
+   "date": "2026-11-05",
+   "dateLabel": "5 nov 2026",
+   "abv": "10,5%",
+   "vol": "75 cl",
+   "price": "€10,37",
+   "ut": "4,1",
+   "stock": "op voorraad",
+   "d": "Jubileumversie met zes moutsoorten, havermout en tarwe. Eenmalig, op is op.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Dranken Vandekerckhove",
+    "u": "https://drankenvandekerckhove.be/product/la-trappe-quadrupel-special-edition-75cl.html",
+    "c": "BE",
+    "x": "Moorslede, check of ze verzenden"
+   },
+   "alt": {
+    "n": "Kloosterwinkel",
+    "u": "https://www.kloosterwinkelonline.nl/",
+    "c": "NL"
+   },
+   "s": "35",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "scal",
+   "b": "Dubuisson",
+   "n": "Scaldis Prestige",
+   "date": "2026-11-01",
+   "dateLabel": "jaarlijkse cuvée",
+   "abv": "13%",
+   "vol": "75 cl",
+   "price": "–",
+   "ut": "–",
+   "stock": "drankenhandel",
+   "d": "Scaldis die zes tot acht maanden op eikenhouten vaten rijpt. Eén cuvée per jaar.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": null,
+   "local": "dh",
+   "s": "Pr",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "elixir",
+   "b": "Antwerpse Brouw Compagnie × F.X. De Beukelaer",
+   "n": "ElixirBier",
+   "date": "2026-10-27",
+   "dateLabel": "eindejaar 2026",
+   "abv": "8%",
+   "vol": "75 cl",
+   "price": "€19,95 (adviesprijs)",
+   "ut": "–",
+   "stock": "beperkte oplage, nakijken",
+   "d": "Blond gastronomisch speciaalbier in champagnefles, samen gebrouwen door de makers van Seef en Elixir d'Anvers. Beperkte oplage voor het eindejaar.",
+   "t": [
+    "smaak",
+    "ltd"
+   ],
+   "shop": null,
+   "local": "dlh",
+   "checked": "2026-12-06",
+   "s": "Elx"
+  },
+  {
+   "id": "karmgcb",
+   "b": "Bosteels (Tripel Karmeliet)",
+   "n": "Karmeliet Grand Cru Brut",
+   "date": "2026-10-26",
+   "dateLabel": "26 okt 2026",
+   "abv": "–",
+   "vol": "–",
+   "price": "–",
+   "ut": "–",
+   "stock": "online",
+   "d": "Nieuwe limited Tripel Karmeliet met gerst, haver en tarwe, en aroma's van Marc de Champagne, bourbonvanille en oranjebloesem.",
+   "t": [
+    "smaak",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Webshop Karmeliet Grand Cru",
+    "u": "https://grandcru.tripelkarmeliet.com",
+    "c": "BE"
+   },
+   "local": "dh",
+   "s": "GCB",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "shh",
+   "b": "De Halve Maan (Brugge)",
+   "n": "Straffe Hendrik Heritage 2025",
+   "date": "2026-10-16",
+   "dateLabel": "najaar 2026 (nieuwste editie)",
+   "abv": "11%",
+   "vol": "75 cl",
+   "price": "€17,00",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Quadrupel die meer dan een jaar op eikenhouten vaten rijpt, elk jaar een nieuwe Masterblend. Genummerde fles in een houten kistje.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Shop De Halve Maan",
+    "u": "https://shop.halvemaan.be/nl/heritage-2025-1-fles.html",
+    "c": "BE",
+    "x": "verzendt alleen binnen België; ook per 6 (€75,00) of aan het Walplein",
+    "p": "€17,00"
+   },
+   "s": "Her",
+   "checked": "2026-12-08",
+   "keep": "volgens de brouwerij blijft het bier evolueren en kan het nog tien jaar verrassen"
+  },
+  {
+   "id": "rodv",
+   "b": "Rodenbach",
+   "n": "Rodenbach Vintage 2024",
+   "date": "2026-10-16",
+   "dateLabel": "okt 2026",
+   "abv": "7%",
+   "vol": "75 cl",
+   "price": "± €11",
+   "ut": "–",
+   "stock": "drankenhandel",
+   "d": "Ongeblend roodbruin bier, twee jaar gerijpt in één foeder.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": null,
+   "local": "dh",
+   "s": "Vin",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "dba11",
+   "b": "Duvel Moortgat",
+   "n": "Duvel Barrel Aged batch 11 (Talisker Whisky Edition)",
+   "date": "2026-10-15",
+   "dateLabel": "okt 2026",
+   "abv": "11%",
+   "vol": "75 cl",
+   "price": "€19,95–25,95",
+   "ut": "–",
+   "stock": "online",
+   "d": "Zes tot acht maanden op Talisker-whiskyvaten van Skye: vanille, eik en zachte turfrook. In cadeauverpakking.",
+   "t": [
+    "smaak",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Webshop Duvel",
+    "u": "https://shop.duvel.com/nl/",
+    "c": "BE",
+    "x": "nakijken of batch 11 er al staat"
+   },
+   "s": "#11",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "stb80",
+   "b": "St. Bernardus",
+   "n": "Abt 12 Magnum Edition 2026 '80 Years of Heritage'",
+   "date": "2026-10-01",
+   "dateLabel": "2026",
+   "abv": "10%",
+   "vol": "150 cl",
+   "price": "€25,50",
+   "ut": "–",
+   "stock": "laatste 4 bij Bier & Wijnhuis",
+   "d": "De jaarlijkse magnum, dit jaar voor 80 jaar brouwerij. Etiket geïnspireerd op Mondriaan.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bier & Wijnhuis",
+    "u": "https://www.bierenwijnhuis.be/bieren/1125-sint-bernardus-abt-12-magnum-edition-2026-150cl.html",
+    "c": "BE",
+    "p": "€25,50"
+   },
+   "s": "80",
+   "checked": "2026-12-09"
+  },
+  {
+   "id": "shw",
+   "b": "De Halve Maan (Brugge)",
+   "n": "Straffe Hendrik Wild 2026",
+   "date": "2026-10-01",
+   "dateLabel": "2026",
+   "abv": "± 9%",
+   "vol": "33 cl",
+   "price": "€3,50",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Straffe Hendrik Tripel die nagist met brettanomyces. Eén botteling per jaar.",
+   "t": [
+    "smaak",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Shop De Halve Maan",
+    "u": "https://shop.halvemaan.be/en/straffe-hendrik-wild-2026-33cl.html",
+    "c": "BE",
+    "p": "€3,50"
+   },
+   "s": "Wild",
+   "checked": "2026-12-01",
+   "keep": "tot 5 jaar; de Brett-gist laat de smaak verder evolueren"
+  },
+  {
+   "id": "stf",
+   "b": "St-Feuillien",
+   "n": "Cuvée de Noël 2025 en Triple limited 2026",
+   "date": "2026-09-22",
+   "dateLabel": "22 sept 2026",
+   "abv": "9% / 8,5%",
+   "vol": "75 cl",
+   "price": "€40 (6 × 75 cl)",
+   "ut": "–",
+   "stock": "online",
+   "d": "Triple in een nieuwe limited verpakking voor 2026, en de kerstcuvée in 'Christmas Sweater'-design.",
+   "t": [
+    "smaak",
+    "donker",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Shop St-Feuillien",
+    "u": "https://shop.st-feuillien.com/en/products/st-feuillien-cuvee-de-noel-6-x-75cl-edition-limitee",
+    "c": "BE"
+   },
+   "s": "StF",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "lt57",
+   "b": "La Trappe",
+   "n": "Quadrupel Oak Aged batch 57",
+   "date": "2026-09-15",
+   "dateLabel": "sept 2026",
+   "abv": "11%",
+   "vol": "37,5 cl",
+   "price": "€24,99",
+   "ut": "4,36",
+   "stock": "op voorraad (NL)",
+   "d": "Drie jaar gerijpt op Barolo-barriques (91%), geblend in juli 2026.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": null,
+   "alt": {
+    "n": "Addicted2CraftBeer",
+    "u": "https://addicted2craftbeer.eu/products/la-trappe-oak-aged-batch-57",
+    "c": "NL"
+   },
+   "s": "57",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "tilair",
+   "b": "Tilquin",
+   "n": "Airelle Sauvage (limited)",
+   "date": "2026-09-01",
+   "dateLabel": "2026",
+   "abv": "6,5%",
+   "vol": "37,5 cl",
+   "price": "± €13–15",
+   "ut": "–",
+   "stock": "max. 1 per klant",
+   "d": "Beperkte fruitlambiek van Tilquin met veenbessen.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Dranken Geers",
+    "u": "https://drankengeers.be/mount/alle-belgische-bieren",
+    "c": "BE",
+    "x": "Gent-Oostakker"
+   },
+   "s": "Air",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "wm100",
+   "b": "Westmalle",
+   "n": "Dubbel 100 jaar",
+   "date": "2026-08-26",
+   "dateLabel": "aug 2026",
+   "abv": "7%",
+   "vol": "33 cl",
+   "price": "–",
+   "ut": "–",
+   "stock": "drankenhandel",
+   "d": "Tijdelijk jubileumetiket en -kroonkurk, plus een jubileumglas met zilveren rand. Loopt tot eind 2026.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": null,
+   "local": "dh",
+   "s": "100",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "boon26",
+   "b": "Boon × Prik & Tik",
+   "n": "Oude Geuze Boon 2026 Limited Edition",
+   "date": "2026-06-15",
+   "dateLabel": "2026",
+   "abv": "7%",
+   "vol": "–",
+   "price": "–",
+   "ut": "–",
+   "stock": "bij Prik & Tik",
+   "d": "Speciaal geselecteerde Oude Geuze, lang op fles gerijpt in de kelders van Boon. Fijn en fruitig.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": null,
+   "local": "pt",
+   "s": "Boon",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "bdf",
+   "b": "Bourgogne des Flandres (Brugge)",
+   "n": "Limited edition 2026 'Brewers' Desire' (Bruinen Os, Lambic Barrel Aged)",
+   "date": "2026-06-01",
+   "dateLabel": "2026",
+   "abv": "11,5%",
+   "vol": "75 cl",
+   "price": "–",
+   "ut": "–",
+   "stock": "brouwerijshop; online nog niet te koop",
+   "d": "Jaarlijkse limited cuvée van de Brugse brouwerij: vintage 2023, gerijpt op lambiekvaten. Houtig en zuur.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": null,
+   "local": "bdf",
+   "s": "BdF",
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "chgr",
+   "b": "Chimay",
+   "n": "Grande Réserve Barrel Fermented 2026",
+   "date": "2026-05-15",
+   "dateLabel": "2026",
+   "abv": "10,5%",
+   "vol": "75 cl",
+   "price": "–",
+   "ut": "–",
+   "stock": "drankenhandel",
+   "d": "Editie 2026 is gerijpt op bourbonvaten: extra diepte en complexiteit bovenop de Grande Réserve. Zwarte fles, kan jaren bewaren.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": null,
+   "local": "dh",
+   "s": "GR",
+   "checked": "2026-12-01",
+   "keep": "zwarte fles, gemaakt om jaren te rijpen"
+  },
+  {
+   "id": "horal",
+   "b": "HORAL",
+   "n": "Oude Geuze Megablend 2026",
+   "date": "2026-05-08",
+   "dateLabel": "8 mei 2026",
+   "abv": "7%",
+   "vol": "75 cl",
+   "price": "€11,20",
+   "ut": "3,91",
+   "stock": "beperkt",
+   "d": "Blend van jonge en oude lambiek van alle HORAL-leden: Lindemans, Boon, Tilquin, Oud Beersel en meer.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Webshop Lindemans",
+    "u": "https://lindemans.be/en-be/products/horal-megablend-2026-75cl",
+    "c": "BE",
+    "p": "€11,20"
+   },
+   "s": "HOR",
+   "checked": "2026-12-08"
+  },
+  {
+   "id": "chcol26",
+   "b": "Chimay",
+   "n": "Grande Réserve Collector 2026",
+   "date": "2026-05-06",
+   "dateLabel": "2026",
+   "abv": "–",
+   "vol": "75 cl",
+   "price": "–",
+   "ut": "–",
+   "stock": "drankenhandel, nakijken",
+   "d": "Limited Grande Réserve die om de twee jaar uitkomt, met een zeefdrukfles geïnspireerd op glas-in-lood. Chocolade, mokka en fruit.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": null,
+   "local": "dh",
+   "keep": "volgens Chimay wordt de smaak beter met de jaren",
+   "checked": "2026-12-06",
+   "s": "Col"
+  },
+  {
+   "id": "tilq",
+   "b": "Tilquin",
+   "n": "Oude Gueuze du Tilleul (bio)",
+   "date": "2026-05-01",
+   "dateLabel": "Toer de Geuze 2026",
+   "abv": "7%",
+   "vol": "75 / 37,5 cl",
+   "price": "–",
+   "ut": "–",
+   "stock": "online",
+   "d": "Geuze met gerijpte hop en lindebloesem, eerste batch.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/nl/oude-geuze/6915-tilquin-oude-gueuze-du-tilleul-a-l-ancienne--bio-2024-2025.html",
+    "c": "BE"
+   },
+   "s": "Til",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "stfgc",
+   "b": "St-Feuillien",
+   "n": "Grand Cru Magnum 2026 (15 jaar Grand Cru)",
+   "date": "2026-04-15",
+   "dateLabel": "april 2026",
+   "abv": "9,5%",
+   "vol": "4 × 150 cl",
+   "price": "€72 (4 magnums)",
+   "ut": "–",
+   "stock": "online",
+   "d": "Extra blond degustatiebier in magnum, beperkt tot 15.000 flessen.",
+   "t": [
+    "smaak",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Shop St-Feuillien",
+    "u": "https://st-feuillien.com/en/products/st-feuillien-grand-cru-magnum-1-5l-2026/",
+    "c": "BE",
+    "p": "€72"
+   },
+   "s": "GC15",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "cant",
+   "b": "Cantillon",
+   "n": "Pack 2026 (4 × 75 cl)",
+   "date": "2026-04-01",
+   "dateLabel": "2026",
+   "abv": "–",
+   "vol": "4 × 75 cl",
+   "price": "€71,30",
+   "ut": "–",
+   "stock": "nakijken",
+   "d": "Gueuze, Ashanti (lambiek met zwarte peper), Kriek en Rosé de Gambrinus, gebotteld in 2026.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/new-products?page=2",
+    "c": "BE",
+    "x": "niet meer bij de nieuwe producten; zoek op Cantillon"
+   },
+   "s": "Can",
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "chgeel",
+   "b": "Chimay",
+   "n": "Chimay Geel",
+   "date": "2026-03-02",
+   "dateLabel": "2 mrt 2026",
+   "abv": "6,5%",
+   "vol": "33 cl",
+   "price": "–",
+   "ut": "–",
+   "stock": "drankenhandel",
+   "d": "Nieuwe blonde trappist, kruidig met frisse citrus. Vast in het gamma.",
+   "t": [
+    "smaak"
+   ],
+   "shop": null,
+   "local": "dh",
+   "s": "Geel",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "gc",
+   "b": "Het Anker",
+   "n": "Gouden Carolus Cuvée van de Keizer Imperial Dark",
+   "date": "2026-02-24",
+   "dateLabel": "brouwdag 24 feb 2026",
+   "abv": "11%",
+   "vol": "75 cl",
+   "price": "–",
+   "ut": "4,05",
+   "stock": "drankenhandel",
+   "d": "Jaarlijks gebrouwen op de verjaardag van Keizer Karel. Er is ook een Imperial Blond.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": null,
+   "local": "dh",
+   "s": "GC",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "3f",
+   "b": "3 Fonteinen",
+   "n": "Oude Geuze 25/26 assemblage 10",
+   "date": "2026-02-03",
+   "dateLabel": "3 feb 2026",
+   "abv": "–",
+   "vol": "–",
+   "price": "€7,59",
+   "ut": "–",
+   "stock": "online",
+   "d": "Plus af en toe nieuwe packs die alleen via de eigen webshop van 3 Fonteinen te koop zijn.",
+   "t": [
+    "zuur"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/nl/17_3-fonteinen",
+    "c": "BE",
+    "x": "packs: shop.3fonteinen.be"
+   },
+   "s": "3F",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "kees",
+   "b": "Kees (Middelburg)",
+   "n": "Barrel Project 2026 Double IPA",
+   "date": "2026-01-28",
+   "dateLabel": "2026",
+   "abv": "8%",
+   "vol": "33 cl",
+   "price": "€4,60",
+   "ut": "3,68",
+   "stock": "online",
+   "d": "Zes maanden op Gouden Carolus- en brandyvaten, daarna gedryhopt. IPA en barrel aged in één.",
+   "t": [
+    "smaak",
+    "ltd"
+   ],
+   "shop": null,
+   "alt": {
+    "n": "Belgian Beer Heaven",
+    "u": "https://www.belgianbeerheaven.com/fi/en/products/kees-barrel-project-2026-double-ipa-33cl",
+    "c": "?"
+   },
+   "s": "Kees",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "dolle",
+   "b": "De Dolle Brouwers",
+   "n": "Stille Nacht Reserva 2024 (Amarone)",
+   "date": "2026-01-15",
+   "dateLabel": "2026",
+   "abv": "12%",
+   "vol": "75 cl",
+   "price": "€49,85",
+   "ut": "4,08",
+   "stock": "uitverkocht bij Bières Gourmet",
+   "d": "Sterk blond, twee jaar op Amarone-vaten. De Reserva 2022 is nog te koop bij de brouwerij.",
+   "t": [
+    "smaak",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/ba-sour-wild/7315-de-dolle-stille-nacht-reserva-2024.html",
+    "c": "BE",
+    "x": "Amarone-versie uitverkocht; de gewone Reserva 2024 (33 cl) nog wel",
+    "p": "€9,75 (33 cl)"
+   },
+   "s": "SN",
+   "checked": "2026-12-03"
+  },
+  {
+   "id": "dba",
+   "b": "Duvel Moortgat",
+   "n": "Duvel Barrel Aged batch 10 (Mexican Edición)",
+   "date": "2025-12-01",
+   "dateLabel": "eind 2025",
+   "abv": "12%",
+   "vol": "75 cl",
+   "price": "€19,99",
+   "ut": "3,79",
+   "stock": "op voorraad",
+   "d": "Jubileumeditie, gerijpt op tequilavaten van Jose Cuervo. Karamel, vanille, een hint tequila.",
+   "t": [
+    "smaak",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Webshop Duvel",
+    "u": "https://shop.duvel.com/nl/bieren-duvel/it-004813",
+    "c": "BE"
+   },
+   "s": "#10",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "moer",
+   "b": "Moersleutel (Alkmaar)",
+   "n": "Barcode Silver & Jet Black",
+   "date": "2025-10-01",
+   "dateLabel": "–",
+   "abv": "14%",
+   "vol": "44 cl",
+   "price": "€13,00",
+   "ut": "–",
+   "stock": "online (NL)",
+   "d": "Barrel aged stout, blend van vaten uit Schotland, Frankrijk en de VS.",
+   "t": [
+    "donker",
+    "ltd"
+   ],
+   "shop": null,
+   "alt": {
+    "n": "Webshop Moersleutel",
+    "u": "https://moersleutel.com/?p=122761",
+    "c": "NL"
+   },
+   "s": "MS",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "kaz",
+   "b": "Kazematten (Ieper)",
+   "n": "Wipers Times Tripel",
+   "date": "2025-01-01",
+   "dateLabel": "vast gamma",
+   "abv": "8,2%",
+   "vol": "33 cl",
+   "price": "–",
+   "ut": "3,58",
+   "stock": "drankenhandel",
+   "d": "Tripel uit de stadsbrouwerij van Ieper, van de families achter St. Bernardus en Rodenbach.",
+   "t": [
+    "smaak"
+   ],
+   "shop": null,
+   "local": "dh",
+   "s": "WT",
+   "checked": "2026-12-01"
+  }
+ ],
+ "local": {
+  "dh": "In Brugge bij o.a. The Bottle Shop, De Bierboom, Bacchus Cornelius of Artidres (Assebroek).",
+  "bdf": "In Brugge: brouwerijshop Bourgogne des Flandres, Kartuizerinnenstraat 6.",
+  "pt": "Bij Prik & Tik, o.a. in Sijsele (Dorpsstraat 182) en Zeebrugge (Koggenstraat 8).",
+  "col": "In de Colruyt-winkels in en rond Brugge; check beschikbaarheid via de winkelzoeker van Colruyt.",
+  "dlh": "In de Delhaize-winkels in en rond Brugge, bij Brugse drankenhandels en speciaalzaken, of bij Brouwerij Seef in Antwerpen."
+ }
+}
