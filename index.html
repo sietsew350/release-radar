@@ -225,6 +225,6 @@ const d=new Date(D.updated+"T12:00:00");document.getElementById("upd").textConte
 renderNew();renderCal();render();draw()}).catch(()=>{document.getElementById("upd").textContent="De gegevens konden niet geladen worden. Herlaad de pagina."});
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});</script>
 </body>
 </html>
