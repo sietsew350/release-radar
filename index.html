@@ -37,7 +37,7 @@ a{color:inherit}
 .ev summary{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;padding:6px 0;cursor:pointer;list-style:none}
 .ev summary::-webkit-details-marker{display:none}
 .when{font:600 13px/1.25 Inter,system-ui,sans-serif;color:var(--amber)}
-.ev .t{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .t{font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;padding:4px 0}
 .ev p{margin:0 0 10px 96px;font-size:13px;color:var(--mut)}
 .st{font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap;border:1px solid var(--line)}
 .st.bevestigd{background:var(--ok);color:#fff;border-color:transparent}.st.verwacht{color:var(--mut)}.st.jaarlijks{color:var(--amber)}
@@ -269,7 +269,7 @@ b.innerHTML=`<b>${nr+nc}</b>${parts.join(" en ")} sinds je vorige bezoek`;b.hidd
 const setFilter=f=>{F=f;P=1;Q="";const q=document.getElementById("q");if(q)q.value="";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()};
 const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 const setTab=t=>document.querySelectorAll("#tabbar button").forEach(x=>x.setAttribute("aria-current",x.dataset.tab===t));
-const APP_VERSION=12;
+const APP_VERSION=13;
 document.getElementById("appv").textContent="Appversie "+APP_VERSION;
 fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async j=>{if(!j||j.v===APP_VERSION)return;const k="rr-upd-"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
 try{const ks=await caches.keys();await Promise.all(ks.map(x=>caches.delete(x)));const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}
