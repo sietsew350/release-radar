@@ -1,0 +1,95 @@
+/* Mijn kelder: donkere bierkelder met rekken, kaarslicht en een proefrek van bierdoppen */
+body[data-view=kelder]{background:#170d07;color:#f6e7cf}
+body[data-view=kelder] .tabbar{background:rgba(23,13,7,.92);border-top-color:#3a2414}
+body[data-view=kelder] .tabbar button{color:#b79b7c}
+body[data-view=kelder] .tabbar button[aria-current=true]{color:#fbe3b8}
+.cellar{min-height:100vh;padding:max(18px,calc(env(safe-area-inset-top) + 12px)) 0 24px;
+  background:radial-gradient(90% 50% at 50% 0%,rgba(255,170,70,.18),transparent 70%),
+  repeating-linear-gradient(0deg,transparent 0 38px,rgba(0,0,0,.18) 38px 40px),
+  repeating-linear-gradient(90deg,transparent 0 78px,rgba(0,0,0,.12) 78px 80px),
+  linear-gradient(#2a170c,#170d07 60%)}
+.cel-wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
+.cel-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cel-h h2{font:400 clamp(30px,7vw,42px)/1.05 "Alfa Slab One",Georgia,serif;color:#fbe3b8;margin:0;text-shadow:0 2px 18px rgba(255,160,60,.35)}
+.cel-add{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#eea232;color:#1d1208;font:700 15px Inter,sans-serif;cursor:pointer}
+.cel-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.cel-stats div{background:rgba(255,236,200,.06);border:1px solid rgba(255,220,170,.14);border-radius:14px;padding:10px 12px;font-size:12px;color:#c9ad8b}
+.cel-stats b{display:block;font:400 22px/1.1 "Alfa Slab One",Georgia,serif;color:#fbe3b8}
+.seg{display:flex;gap:4px;padding:4px;border-radius:24px;background:rgba(0,0,0,.35);border:1px solid rgba(255,220,170,.12);margin:4px 0 16px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:20px;background:none;color:#c9ad8b;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fbe3b8;color:#1d1208}
+.cel-empty{border:1px dashed rgba(255,220,170,.25);border-radius:16px;padding:22px;color:#c9ad8b;font-size:15px;text-align:center}
+.cel-empty b{color:#fbe3b8}
+
+/* het rek: vakken in terracotta, zoals een echte bierkelder */
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;padding:8px;border-radius:12px;background:#5a2a1a;box-shadow:inset 0 0 0 3px #6e3421,0 10px 30px rgba(0,0,0,.5)}
+.cub{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:4px;cursor:pointer;
+  background:linear-gradient(180deg,#1c0f08,#2a160c);box-shadow:inset 0 0 0 4px #b8664a,inset 0 0 0 6px #8e4a33,inset 0 8px 14px rgba(0,0,0,.6)}
+.cub svg{position:absolute;left:50%;bottom:8%;height:78%;transform:translateX(-50%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+.cub .n{position:absolute;top:5px;right:6px;font:700 10px Inter,sans-serif;color:#fbe3b8;background:rgba(0,0,0,.55);border-radius:8px;padding:1px 5px}
+.cub.on{box-shadow:inset 0 0 0 4px #f0b24a,inset 0 0 0 6px #8e4a33,inset 0 8px 14px rgba(0,0,0,.6),0 0 16px rgba(255,180,80,.6)}
+
+/* swipen tussen de flessen */
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:16px calc(-1*max(4vw,16px)) 0;padding:0 max(4vw,16px) 6px}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 calc(100% - 28px);max-width:520px;scroll-snap-align:center;border-radius:20px;overflow:hidden;background:#211208;border:1px solid rgba(255,220,170,.12);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.scene{position:relative;height:300px;overflow:hidden;
+  background:radial-gradient(60% 45% at 50% 38%,rgba(255,190,100,.42),transparent 70%),linear-gradient(#3b1d10,#1a0d06)}
+.scene .arch{position:absolute;left:50%;bottom:44px;width:190px;height:230px;transform:translateX(-50%);border-radius:95px 95px 6px 6px;background:linear-gradient(#24120a,#140904);box-shadow:inset 0 0 0 7px #b8664a,inset 0 0 0 10px #8e4a33,inset 0 18px 40px rgba(0,0,0,.7)}
+.scene .bottle{position:absolute;left:50%;bottom:52px;height:206px;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.7))}
+.scene .plank{position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(#8a5a33,#5b3a1f 30%,#3a2412);box-shadow:0 -2px 0 #b07a48}
+.candle{position:absolute;bottom:48px;width:12px;height:46px;border-radius:3px;background:linear-gradient(90deg,#d9c7a6,#fff3dc,#cdb894)}
+.candle:before{content:"";position:absolute;left:50%;top:-16px;width:9px;height:16px;margin-left:-4.5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff8d8,#ffcf5a 45%,#ff8a1f 75%,transparent 76%);box-shadow:0 0 26px 10px rgba(255,170,60,.45)}
+.candle.l{left:16%}.candle.r{right:16%;height:36px}
+@media(prefers-reduced-motion:no-preference){.candle:before{animation:flick 2.6s ease-in-out infinite}}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-1deg)}40%{transform:scale(1.06,.94) rotate(2deg)}70%{transform:scale(.96,1.05) rotate(-2deg)}}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.info .br{font-size:13px;color:#c9ad8b}
+.info h3{margin:0;font:600 19px/1.25 Inter,sans-serif;color:#fbe3b8}
+.pills{display:flex;flex-wrap:wrap;gap:5px}.pills span{font-size:12px;padding:4px 8px;border-radius:7px;background:rgba(255,236,200,.08);border:1px solid rgba(255,220,170,.14);color:#f0dcbc}
+.pills .ok{border-color:#3f7a53;color:#a7e0b8}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acts button,.cel-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,220,170,.22);background:rgba(255,236,200,.06);color:#fbe3b8;font:600 14px Inter,sans-serif;cursor:pointer}
+.acts button[aria-pressed=true]{background:#2f5a3e;border-color:#3f7a53;color:#e4f6ea}
+.step{display:inline-flex;align-items:center;border:1px solid rgba(255,220,170,.22);border-radius:12px;overflow:hidden}
+.step button{border:0!important;border-radius:0!important;min-width:44px;font-size:20px!important}
+.step b{min-width:46px;text-align:center;font:600 15px Inter,sans-serif;color:#fbe3b8}
+.pos{text-align:center;font-size:13px;color:#c9ad8b;margin-top:8px}
+
+/* proefrek: wand van bierdoppen */
+.cel-q{width:100%;min-height:44px;border-radius:12px;border:1px solid rgba(255,220,170,.22);background:rgba(0,0,0,.3);color:#fbe3b8;padding:0 12px;font:15px Inter,sans-serif;margin-bottom:12px}
+.cel-q::placeholder{color:#9b8064}
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:12px 8px}
+.capb{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;color:#e9d3b2;font:500 11px/1.2 Inter,sans-serif;cursor:pointer;text-align:center;padding:0}
+.capb svg{width:58px;height:58px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.capb span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:86px}
+.capb small{color:#f0b24a;font-weight:700}
+.more{display:block;margin:16px auto 0}
+
+/* verlanglijst in de donkere kelder */
+#kelder .list{background:#fffaf2;color:#1d1208}
+
+/* bladen (toevoegen, details, scannen) */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+.sheet[hidden]{display:none}
+.sh{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#fffaf2;color:#1d1208;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+.sh h3{margin:0 0 12px;font:400 24px/1.1 "Alfa Slab One",Georgia,serif}
+.sh .x{float:right;min-width:44px;min-height:44px;border:0;background:none;font-size:22px;cursor:pointer;color:#6b5a48}
+.opt{display:flex;flex-direction:column;gap:8px}
+.opt button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid #ead8bf;background:#fbf1e2;color:#1d1208;font:600 16px Inter,sans-serif;cursor:pointer}
+.opt button span{font-weight:400;font-size:13px;color:#6b5a48}
+.frm{display:grid;gap:10px}
+.frm label{display:grid;gap:4px;font-size:13px;color:#6b5a48}
+.frm input,.frm select,.frm textarea{min-height:44px;border:1px solid #ead8bf;border-radius:10px;padding:0 12px;font:16px Inter,sans-serif;background:#fff;color:#1d1208}
+.frm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frm .chk{display:flex;align-items:center;gap:10px;font-size:15px;color:#1d1208;min-height:44px}
+.frm .chk input{min-height:auto;width:22px;height:22px}
+.go2{min-height:48px;border:0;border-radius:12px;background:#1d1208;color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+.stars{display:flex;gap:4px}.stars button{min-width:44px;min-height:44px;border:0;background:none;font-size:28px;color:#d7c3a6;cursor:pointer}.stars button.on{color:#e19a1c}
+.note{font-size:13px;color:#6b5a48;margin:6px 0 0}
+.vid{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:58vh;margin:0 auto}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid i{position:absolute;left:12%;right:12%;top:42%;height:16%;border:3px solid #eea232;border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.msg{margin:10px 0 0;font-size:14px;color:#6b5a48}
+.det2 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px;font-size:15px}.det2 dt{color:#6b5a48}.det2 dd{margin:0}
+.danger{background:none!important;border:1px solid #e9b9c2!important;color:#c81e3a!important}

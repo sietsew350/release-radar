@@ -13,6 +13,8 @@ Nieuwe en komende speciaalbier-releases, met Belgische webshops, als webapp voor
 - `index.html`: de app.
 - `data/releases.json`: de releases en de kalender. Deze worden wekelijks bijgewerkt.
 - `manifest.webmanifest`, `icons/`: naam en icoon op het beginscherm. Het icoon voor iOS staat ook rechtstreeks in `index.html` (als data-URI): iOS haalde het losse bestand niet op.
+- `kelder.js`, `kelder.css`: de pagina Mijn kelder (rekken om tussen flessen te swipen, proefrek, barcode scannen via Open Food Facts, zelf invullen, Untappd-import). Eigen bieren, kelder en gedronken worden lokaal bewaard (`rr-beers`, `rr-got`, `rr-drunk`).
+- `vendor/zxing.min.js`: barcodelezer (ZXing, MIT-licentie, zie `vendor/zxing-LICENSE`).
 - `sw.js`: service worker voor offline gebruik (de gegevens worden altijd vers geladen als er internet is).
 
 "Mijn lijst" en "Mijn kelder" worden lokaal op je toestel bewaard.

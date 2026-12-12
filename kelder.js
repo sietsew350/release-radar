@@ -1,0 +1,206 @@
+/* Mijn kelder: rekken met flessen (swipen), proefrek met alles wat je dronk,
+   toevoegen via streepjescode (Open Food Facts) of zelf invullen, en import van Untappd-check-ins.
+   Alles wordt lokaal op het toestel bewaard (localStorage). */
+(() => {
+  const RR = window.RR; if (!RR) return;
+  const {esc, got, drunk, fav, save, num} = RR;
+  const $ = s => document.querySelector(s);
+  const app = $("#kelderapp");
+  const today = () => new Date().toISOString().slice(0, 10);
+  let beers = []; try { beers = JSON.parse(localStorage.getItem("rr-beers") || "[]") } catch (e) {}
+  const saveBeers = () => { try { localStorage.setItem("rr-beers", JSON.stringify(beers)) } catch (e) { alert("Je toestel heeft geen plaats meer om dit te bewaren.") } };
+  let TAB = "huis", CAPQ = "", CAPN = 120, CUR = 0;
+
+  // ---------- gegevens ----------
+  const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const fromRelease = r => ({id: r.id, n: r.n, b: r.b, abv: r.abv, vol: r.vol, style: "", price: r.price, keep: r.keep, t: r.t || [], s: r.s, rel: true});
+  const all = () => { const D = RR.D; const m = new Map(); (D ? D.releases : []).forEach(r => m.set(r.id, fromRelease(r))); beers.forEach(b => { if (!m.has(b.id)) m.set(b.id, b) }); return m };
+  const cnt = id => got[id] === true ? 1 : (+got[id] || 0);
+  const short = b => (b.s || String(b.n).replace(/^(the|de|het|la|le)\s+/i, "").slice(0, 4)).trim();
+  const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h };
+  const GLASS = ["#4a2a12", "#5c3315", "#2c3a20", "#3d2110", "#7a4512", "#2f4a22", "#54401c", "#2e1a0c", "#1f3a34"];
+
+  // ---------- flessen tekenen ----------
+  const bottle = (b, key, cls) => {
+    const v = String(b.vol || ""), kind = /75|150|magnum/i.test(v) ? 1 : /44|50|stubby/i.test(v) ? 2 : 0;
+    const c = GLASS[hash(b.b || b.n) % GLASS.length], W = 120, H = 320, x = 60, bt = 316;
+    const w = kind === 2 ? 70 : kind === 1 ? 62 : 56, tall = kind === 1 ? 312 : kind === 2 ? 210 : 262;
+    const bh = tall * (kind === 2 ? .66 : .56), sh = tall * (kind === 2 ? .16 : .2), nw = w * (kind === 1 ? .3 : .34);
+    const p = `M${x - w / 2} ${bt - 6} Q${x - w / 2} ${bt} ${x - w / 2 + 6} ${bt} L${x + w / 2 - 6} ${bt} Q${x + w / 2} ${bt} ${x + w / 2} ${bt - 6} L${x + w / 2} ${bt - bh} C${x + w / 2} ${bt - bh - sh * .7} ${x + nw / 2} ${bt - bh - sh * .5} ${x + nw / 2} ${bt - bh - sh} L${x + nw / 2} ${bt - tall + 8} L${x - nw / 2} ${bt - tall + 8} L${x - nw / 2} ${bt - bh - sh} C${x - nw / 2} ${bt - bh - sh * .5} ${x - w / 2} ${bt - bh - sh * .7} ${x - w / 2} ${bt - bh}Z`;
+    const ty = bt - tall, ly = bt - bh * .84, lh = bh * .6, t = esc(short(b)), fs = Math.min(17, (w - 12) / (Math.max(2, t.length) * .7));
+    const top = kind === 1
+      ? `<rect x="${x - nw * .6}" y="${ty - 4}" width="${nw * 1.2}" height="16" rx="3" fill="#c9a46a"/><path d="M${x - nw * .6} ${ty + 6}L${x - nw * .55} ${ty + 24}M${x + nw * .6} ${ty + 6}L${x + nw * .55} ${ty + 24}" stroke="#e8c77a" stroke-width="2"/>`
+      : `<rect x="${x - nw * .62}" y="${ty + 2}" width="${nw * 1.24}" height="10" rx="2" fill="#d9b25a"/>`;
+    return `<svg class="${cls || ""}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="g${key}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#fff" stop-opacity=".25"/><stop offset=".34" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
+<path d="${p}" fill="${c}"/><path d="${p}" fill="url(#g${key})"/>${top}
+<rect x="${x - nw / 2 - 1}" y="${bt - bh - sh * .55}" width="${nw + 2}" height="${sh * .3}" rx="2" fill="#f3e6cc"/>
+<rect x="${x - w / 2 + 3}" y="${ly}" width="${w - 6}" height="${lh}" rx="4" fill="#fbf3e2"/><rect x="${x - w / 2 + 7}" y="${ly + 4}" width="${w - 14}" height="${lh - 8}" rx="3" fill="none" stroke="#c89b4a" stroke-width="1.4"/>
+<text x="${x}" y="${ly + lh / 2 + fs * .36}" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="${fs}" fill="#2a1608">${t}</text>
+<rect x="${x - w * .34}" y="${bt - bh + 8}" width="${w * .08}" height="${bh * .8}" rx="2" fill="#fff" opacity=".25"/></svg>`;
+  };
+
+  // ---------- weergave ----------
+  const pills = b => { const o = []; if (RR.ok(b.style)) o.push(esc(b.style)); if (RR.ok(b.abv)) o.push(esc(b.abv)); if (RR.ok(b.vol)) o.push(esc(b.vol)); if (RR.ok(b.price)) o.push(esc(b.price)); const d = drunk[b.id]; if (d) o.push(`<span class="ok">Gedronken${d.s ? " · ★ " + esc(d.s) : ""}</span>`); return `<div class="pills">${o.map(x => x.startsWith("<span") ? x : `<span>${x}</span>`).join("")}</div>` };
+
+  const render = () => {
+    const M = all(), huis = [...M.values()].filter(b => cnt(b.id) > 0), dr = [...M.values()].filter(b => drunk[b.id]), wish = [...M.values()].filter(b => fav[b.id] && !cnt(b.id));
+    const bottles = huis.reduce((t, b) => t + cnt(b.id), 0), val = huis.reduce((t, b) => t + (isNaN(num(b.price)) ? 0 : num(b.price) * cnt(b.id)), 0);
+    let h = `<div class="cel-wrap"><div class="cel-h"><h2>Mijn kelder</h2><button class="cel-add" data-a="add">+ Bier toevoegen</button></div>
+<div class="cel-stats"><div><b>${bottles}</b>${bottles === 1 ? "fles" : "flessen"} in huis</div><div><b>${dr.length}</b>ooit gedronken</div><div><b>€${Math.round(val)}</b>geschatte waarde</div></div>
+<div class="seg" role="group" aria-label="Kelder">${[["huis", "In huis", huis.length], ["proef", "Proefrek", dr.length], ["wens", "Verlanglijst", wish.length]].map(([k, l, n]) => `<button data-tab="${k}" aria-pressed="${TAB === k}">${l} (${n})</button>`).join("")}</div>`;
+    if (TAB === "huis") {
+      if (!huis.length) h += `<p class="cel-empty">Je rekken zijn nog leeg. Tik bij een bier op <b>Gekocht</b>, of voeg er een toe met <b>+ Bier toevoegen</b>.</p>`;
+      else {
+        if (CUR >= huis.length) CUR = huis.length - 1;
+        h += `<div class="rack">${huis.map((b, i) => `<button class="cub${i === CUR ? " on" : ""}" data-i="${i}" aria-label="${esc(b.n)}">${bottle(b, "c" + i)}${cnt(b.id) > 1 ? `<span class="n">×${cnt(b.id)}</span>` : ""}</button>`).join("")}</div>
+<div class="car" id="car">${huis.map((b, i) => `<article class="slide" data-i="${i}"><div class="scene"><div class="arch"></div><span class="candle l"></span><span class="candle r"></span>${bottle(b, "s" + i, "bottle")}<div class="plank"></div></div>
+<div class="info"><span class="br">${esc(b.b || "")}</span><h3>${esc(b.n)}</h3>${pills(b)}${b.keep ? `<span class="br">Bewaren: ${esc(b.keep)}</span>` : ""}
+<div class="acts"><span class="step"><button data-a="min" data-id="${esc(b.id)}" aria-label="Eén fles minder">−</button><b>${cnt(b.id)}</b><button data-a="plus" data-id="${esc(b.id)}" aria-label="Eén fles meer">+</button></span>
+<button data-a="drink" data-id="${esc(b.id)}" aria-pressed="${!!drunk[b.id]}">${drunk[b.id] ? "Gedronken ✓" : "Opengedaan"}</button><button data-a="det" data-id="${esc(b.id)}">Details</button></div></div></article>`).join("")}</div>
+<p class="pos" id="pos">${CUR + 1} / ${huis.length} · swipe tussen de flessen</p>`;
+      }
+    } else if (TAB === "proef") {
+      const q = norm(CAPQ), list = dr.filter(b => !q || norm(b.n + " " + b.b + " " + (b.style || "")).includes(q)).sort((a, b) => (drunk[b.id].d || "") < (drunk[a.id].d || "") ? -1 : 1);
+      h += `<input class="cel-q" type="search" id="capq" placeholder="Zoek in je proefrek" value="${esc(CAPQ)}" aria-label="Zoek in je proefrek">`;
+      if (!dr.length) h += `<p class="cel-empty">Nog niets in je proefrek. Tik bij een bier op <b>Gedronken?</b>, voeg er een toe, of importeer je <b>Untappd</b>-check-ins via <b>+ Bier toevoegen</b>.</p>`;
+      else h += `<div class="caps">${list.slice(0, CAPN).map(b => `<button class="capb" data-a="det" data-id="${esc(b.id)}">${RR.seal(b.b || b.n).replace('class="cap"', "")}<span>${esc(b.n)}</span>${drunk[b.id].s ? `<small>★ ${esc(drunk[b.id].s)}</small>` : ""}</button>`).join("")}</div>${list.length > CAPN ? `<button class="cel-btn more" data-a="more">Toon meer (${list.length - CAPN})</button>` : ""}`;
+    } else {
+      h += wish.length ? `<div class="list">${wish.filter(b => b.rel).map(b => RR.row(RR.D.releases.find(r => r.id === b.id))).join("")}</div>` : `<p class="cel-empty">Nog niets op je verlanglijst. Tik bij een bier op <b>Op mijn lijst zetten</b>.</p>`;
+    }
+    app.innerHTML = h + "</div>";
+    const car = $("#car"); if (car) { car.scrollLeft = car.children[CUR] ? car.children[CUR].offsetLeft - (car.clientWidth - car.children[CUR].clientWidth) / 2 : 0; car.addEventListener("scroll", onSwipe, {passive: true}) }
+  };
+  let sw = 0;
+  const onSwipe = () => { cancelAnimationFrame(sw); sw = requestAnimationFrame(() => { const car = $("#car"); if (!car) return; const mid = car.scrollLeft + car.clientWidth / 2; let best = 0, bd = 1e9; [...car.children].forEach((s, i) => { const d = Math.abs(s.offsetLeft + s.clientWidth / 2 - mid); if (d < bd) { bd = d; best = i } }); if (best !== CUR) { CUR = best; document.querySelectorAll(".cub").forEach(c => c.classList.toggle("on", +c.dataset.i === CUR)); const p = $("#pos"); if (p) p.textContent = `${CUR + 1} / ${car.children.length} · swipe tussen de flessen` } }) };
+  const goSlide = i => { const car = $("#car"); if (!car || !car.children[i]) return; CUR = i; const s = car.children[i]; car.scrollTo({left: s.offsetLeft - (car.clientWidth - s.clientWidth) / 2, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}) };
+
+  const refresh = () => { save(); RR.renderAll() };
+
+  // ---------- bladen ----------
+  const sheet = document.createElement("div"); sheet.className = "sheet"; sheet.hidden = true; document.body.appendChild(sheet);
+  const open = html => { sheet.innerHTML = `<div class="sh" role="dialog" aria-modal="true"><button class="x" data-a="close" aria-label="Sluiten">✕</button>${html}</div>`; sheet.hidden = false };
+  const close = () => { stopScan(); sheet.hidden = true; sheet.innerHTML = "" };
+  sheet.addEventListener("click", e => { if (e.target === sheet) close() });
+
+  const addMenu = () => open(`<h3>Bier toevoegen</h3><div class="opt">
+<button data-a="scan">Streepjescode scannen<span>Richt je camera op de barcode van de fles</span></button>
+<button data-a="form">Zelf invullen<span>Voor bieren zonder barcode of die niet gevonden worden</span></button>
+<button data-a="untappd">Untappd-check-ins importeren<span>Met je export uit Untappd (CSV- of JSON-bestand)</span></button></div>`);
+
+  const form = (pre = {}) => open(`<h3>${pre.id ? "Bier bewerken" : "Nieuw bier"}</h3><form class="frm" id="bf">
+<label>Naam<input name="n" required value="${esc(pre.n || "")}" autocomplete="off"></label>
+<label>Brouwerij<input name="b" value="${esc(pre.b || "")}" autocomplete="off"></label>
+<div class="two"><label>Stijl<input name="style" value="${esc(pre.style || "")}" placeholder="bv. Tripel"></label><label>Alcohol<input name="abv" value="${esc(pre.abv || "")}" placeholder="bv. 8,5%"></label></div>
+<div class="two"><label>Inhoud<input name="vol" value="${esc(pre.vol || "")}" placeholder="bv. 33 cl"></label><label>Prijs<input name="price" value="${esc(pre.price || "")}" placeholder="bv. €4,50"></label></div>
+${pre.id ? "" : `<label class="chk"><input type="checkbox" name="huis" ${pre.drink ? "" : "checked"}> In mijn kelder (in huis)</label>
+<label>Aantal flessen<input name="cnt" type="number" min="1" value="1" inputmode="numeric"></label>
+<label class="chk"><input type="checkbox" name="drink" ${pre.drink ? "checked" : ""}> Al gedronken</label>`}
+<input type="hidden" name="ean" value="${esc(pre.ean || "")}"><input type="hidden" name="eid" value="${esc(pre.id || "")}">
+<button class="go2" type="submit">Bewaren</button>${pre.note ? `<p class="note">${esc(pre.note)}</p>` : ""}</form>`);
+
+  const submitForm = f => {
+    const d = Object.fromEntries(new FormData(f)); if (!d.n.trim()) return;
+    const fields = {n: d.n.trim(), b: d.b.trim(), style: d.style.trim(), abv: d.abv.trim(), vol: d.vol.trim(), price: d.price.trim()};
+    if (d.eid) { const b = beers.find(x => x.id === d.eid); if (b) Object.assign(b, fields); saveBeers(); close(); refresh(); return }
+    const id = "c-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    beers.push({id, ...fields, ean: d.ean, src: d.ean ? "scan" : "zelf", added: today()}); saveBeers();
+    if (d.huis) got[id] = Math.max(1, parseInt(d.cnt) || 1);
+    if (d.drink) drunk[id] = {d: today(), s: null, c: 1};
+    TAB = d.huis ? "huis" : d.drink ? "proef" : TAB; if (d.huis) CUR = 1e9;
+    close(); refresh(); if (d.drink && !d.huis) details(id);
+  };
+
+  const details = id => {
+    const b = all().get(id); if (!b) return; const d = drunk[id];
+    const stars = d ? `<p class="note">Jouw score</p><div class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-a="star" data-id="${esc(id)}" data-s="${i}" class="${d.s && num(d.s) >= i - .25 ? "on" : ""}" aria-label="${i} ster">★</button>`).join("")}</div>` : "";
+    open(`<div class="det2"><h3>${esc(b.n)}</h3><dl>
+${b.b ? `<dt>Brouwerij</dt><dd>${esc(b.b)}</dd>` : ""}${RR.ok(b.style) ? `<dt>Stijl</dt><dd>${esc(b.style)}</dd>` : ""}${RR.ok(b.abv) ? `<dt>Alcohol</dt><dd>${esc(b.abv)}</dd>` : ""}${RR.ok(b.vol) ? `<dt>Inhoud</dt><dd>${esc(b.vol)}</dd>` : ""}
+<dt>In huis</dt><dd>${cnt(id)} ${cnt(id) === 1 ? "fles" : "flessen"}</dd>
+${d ? `<dt>Gedronken</dt><dd>${d.d ? new Date(d.d + "T12:00:00").toLocaleDateString("nl-BE", {day: "numeric", month: "long", year: "numeric"}) : "ja"}${d.c > 1 ? ` · ${d.c} keer` : ""}${d.src === "untappd" ? " · uit Untappd" : ""}</dd>` : ""}
+${b.ean ? `<dt>Barcode</dt><dd>${esc(b.ean)}</dd>` : ""}</dl>${stars}
+<div class="acts" style="margin-top:14px"><button class="cel-btn" data-a="drink" data-id="${esc(id)}">${d ? "Niet gedronken" : "Gedronken"}</button>${cnt(id) ? "" : `<button class="cel-btn" data-a="plus" data-id="${esc(id)}">In kelder zetten</button>`}
+${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewerken</button><button class="cel-btn danger" data-a="del" data-id="${esc(id)}">Verwijderen</button>`}</div></div>`);
+  };
+
+  // ---------- streepjescode ----------
+  let reader = null;
+  const loadZX = () => window.ZXing ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "vendor/zxing.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s) });
+  const stopScan = () => { try { reader && reader.reset() } catch (e) {} reader = null };
+  const scan = async () => {
+    open(`<h3>Scan de barcode</h3><div class="vid"><video id="vid" playsinline muted autoplay></video><i></i></div><p class="msg" id="smsg">Camera starten…</p>
+<div class="acts" style="margin-top:10px"><label class="cel-btn" style="display:inline-flex;align-items:center;color:#1d1208;border-color:#ead8bf">Of kies een foto<input type="file" accept="image/*" capture="environment" id="sfile" hidden></label><button class="cel-btn" style="color:#1d1208;border-color:#ead8bf" data-a="form">Zelf invullen</button></div>`);
+    const msg = t => { const m = $("#smsg"); if (m) m.textContent = t };
+    try { await loadZX() } catch (e) { msg("De scanner kon niet geladen worden. Controleer je internet."); return }
+    reader = new ZXing.BrowserMultiFormatReader();
+    try {
+      await reader.decodeFromVideoDevice(undefined, "vid", (res) => { if (res) { const code = res.getText(); stopScan(); lookup(code) } });
+      msg("Richt de camera op de streepjescode.");
+    } catch (e) { msg("Geen toegang tot de camera. Sta de camera toe, of kies hieronder een foto van de barcode.") }
+  };
+  const scanFile = async file => {
+    const m = $("#smsg"); if (m) m.textContent = "Foto lezen…";
+    try { await loadZX(); const r = new ZXing.BrowserMultiFormatReader(); const url = URL.createObjectURL(file); const res = await r.decodeFromImageUrl(url); URL.revokeObjectURL(url); stopScan(); lookup(res.getText()) }
+    catch (e) { if (m) m.textContent = "Geen barcode gevonden op de foto. Probeer van dichterbij, of vul het bier zelf in." }
+  };
+  const lookup = async code => {
+    open(`<h3>Opzoeken…</h3><p class="msg">Barcode ${esc(code)} zoeken in Open Food Facts…</p>`);
+    const known = beers.find(b => b.ean === code); if (known) { details(known.id); return }
+    try {
+      const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_nl,product_name_fr,brands,quantity,nutriments,categories`);
+      const j = await r.json(); const p = j && j.status === 1 && j.product;
+      if (!p) { form({ean: code, note: `Barcode ${code} staat niet in Open Food Facts. Vul het bier zelf in.`}); return }
+      const ab = p.nutriments && (p.nutriments.alcohol_100g ?? p.nutriments.alcohol_value ?? p.nutriments.alcohol);
+      form({ean: code, n: p.product_name_nl || p.product_name || p.product_name_fr || "", b: String(p.brands || "").split(",")[0].trim(), vol: p.quantity || "", abv: ab ? String(ab).replace(".", ",") + "%" : "", note: "Gevonden in Open Food Facts. Controleer de gegevens en tik op Bewaren."});
+    } catch (e) { form({ean: code, note: "Opzoeken lukte niet (geen internet?). Vul het bier zelf in."}) }
+  };
+
+  // ---------- Untappd-import ----------
+  const parseCSV = t => { const rows = []; let row = [], f = "", q = false; for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++ } else q = false } else f += c } else if (c === '"') q = true; else if (c === ",") { row.push(f); f = "" } else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = "" } else f += c } if (f || row.length) { row.push(f); rows.push(row) } const hd = (rows.shift() || []).map(h => h.trim().toLowerCase()); return rows.filter(r => r.length > 1).map(r => Object.fromEntries(hd.map((h, i) => [h, r[i]]))) };
+  const untappd = () => open(`<h3>Untappd importeren</h3>
+<p class="note">Met <b>Untappd Insider</b> kan je je check-ins exporteren: in Untappd via je profiel → <b>Download History</b> (CSV of JSON). Bewaar het bestand op je iPhone en kies het hieronder.</p>
+<div class="frm" style="margin-top:12px"><label class="go2" style="display:grid;place-items:center;color:#fff;cursor:pointer">Kies je Untappd-bestand<input type="file" id="ufile" accept=".csv,.json,text/csv,application/json" hidden></label></div><p class="msg" id="umsg"></p>`);
+  const importUntappd = async file => {
+    const m = $("#umsg"), say = t => { if (m) m.textContent = t };
+    let rows; try { const t = await file.text(); rows = /^\s*[\[{]/.test(t) ? JSON.parse(t) : parseCSV(t); if (!Array.isArray(rows)) rows = rows.checkins || rows.items || [] } catch (e) { say("Dit bestand kan ik niet lezen. Kies de CSV- of JSON-export van Untappd."); return }
+    const g = k => r => r[k] ?? r[k.replace(/_/g, " ")] ?? "";
+    const name = g("beer_name"), brew = g("brewery_name"), type = g("beer_type"), abv = g("beer_abv"), score = g("rating_score"), when = g("created_at"), bid = g("bid");
+    if (!rows.length || !rows.some(r => name(r))) { say("Geen check-ins gevonden in dit bestand. Is het de export van Untappd?"); return }
+    const rel = RR.D ? RR.D.releases : [], byKey = new Map(beers.map(b => [b.utb || norm(b.n + "|" + b.b), b]));
+    let n = 0, nb = 0;
+    rows.forEach(r => {
+      const nm = String(name(r)).trim(); if (!nm) return; n++;
+      const key = String(bid(r) || "") || norm(nm + "|" + brew(r));
+      const relHit = rel.find(x => norm(x.n) === norm(nm));
+      let id = relHit && relHit.id;
+      if (!id) { let b = byKey.get(key); if (!b) { b = {id: "u-" + (bid(r) || hash(key)), n: nm, b: String(brew(r)).trim(), style: String(type(r)).trim(), abv: abv(r) ? String(abv(r)).replace(".", ",") + "%" : "", vol: "", src: "untappd", utb: key, added: today()}; beers.push(b); byKey.set(key, b); nb++ } id = b.id }
+      const d = String(when(r)).slice(0, 10), s = parseFloat(score(r)) || null, cur = drunk[id];
+      if (!cur) drunk[id] = {d, s, c: 1, src: "untappd"}; else { cur.c = (cur.c || 1) + 1; if (d > (cur.d || "")) { cur.d = d; if (s) cur.s = s } else if (!cur.s && s) cur.s = s }
+    });
+    saveBeers(); TAB = "proef"; refresh();
+    say(`${n} check-ins gelezen: ${Object.keys(drunk).length} bieren in je proefrek (${nb} nieuw).`);
+  };
+
+  // ---------- klikken ----------
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-a],[data-tab],.cub,.drk"); if (!t) return;
+    if (t.classList.contains("drk")) { const id = t.dataset.id; if (drunk[id]) delete drunk[id]; else drunk[id] = {d: today(), s: null, c: 1}; refresh(); document.querySelectorAll(`.drk[data-id="${CSS.escape(id)}"]`).forEach(x => { x.setAttribute("aria-pressed", !!drunk[id]); x.textContent = drunk[id] ? "Gedronken ✓" : "Gedronken?" }); return }
+    if (t.dataset.tab && t.closest("#kelderapp")) { TAB = t.dataset.tab; CUR = 0; render(); return }
+    if (t.classList.contains("cub")) { goSlide(+t.dataset.i); return }
+    const a = t.dataset.a, id = t.dataset.id; if (!a || !(t.closest("#kelderapp") || t.closest(".sheet"))) return;
+    if (a === "add") addMenu(); else if (a === "close") close(); else if (a === "scan") scan(); else if (a === "form") { stopScan(); form() } else if (a === "untappd") untappd();
+    else if (a === "more") { CAPN += 120; render() }
+    else if (a === "det") details(id);
+    else if (a === "plus") { got[id] = cnt(id) + 1; refresh(); if (!sheet.hidden) details(id) }
+    else if (a === "min") { const c = cnt(id) - 1; if (c > 0) got[id] = c; else if (confirm("Laatste fles: uit je kelder halen?")) delete got[id]; refresh() }
+    else if (a === "drink") { if (drunk[id]) delete drunk[id]; else drunk[id] = {d: today(), s: null, c: 1}; refresh(); if (!sheet.hidden) details(id) }
+    else if (a === "star") { const s = +t.dataset.s; drunk[id].s = drunk[id].s && Math.round(num(drunk[id].s)) === s ? null : s; save(); render(); details(id) }
+    else if (a === "edit") form(beers.find(b => b.id === id));
+    else if (a === "del") { if (!confirm("Dit bier helemaal verwijderen?")) return; beers = beers.filter(b => b.id !== id); delete got[id]; delete drunk[id]; delete fav[id]; saveBeers(); close(); refresh() }
+  });
+  document.addEventListener("submit", e => { if (e.target.id === "bf") { e.preventDefault(); submitForm(e.target) } });
+  document.addEventListener("change", e => { if (e.target.id === "sfile" && e.target.files[0]) scanFile(e.target.files[0]); if (e.target.id === "ufile" && e.target.files[0]) importUntappd(e.target.files[0]) });
+  document.addEventListener("input", e => { if (e.target.id === "capq") { CAPQ = e.target.value; const pos = e.target.selectionStart; render(); const q = $("#capq"); q.focus(); q.setSelectionRange(pos, pos) } });
+
+  window.RRK = {render};
+  if (RR.D) render();
+})();
