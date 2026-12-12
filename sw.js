@@ -1,5 +1,5 @@
 // Release Radar service worker: app shell offline, data always fresh when online.
-const VERSION = "rr-v9";
+const VERSION = "rr-v10";
 const SHELL = ["./", "index.html"];
 
 self.addEventListener("install", e => {
@@ -33,8 +33,9 @@ self.addEventListener("fetch", e => {
     return;
   }
 
+  // "no-cache": always ask GitHub whether there is a newer version (skips the 10-minute browser cache)
   e.respondWith(
-    fetch(req).then(res => {
+    fetch(req, {cache: "no-cache"}).then(res => {
       if (res.ok) {
         const copy = res.clone();
         // store data under a stable key so "no-store" fetches still have an offline copy
