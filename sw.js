@@ -1,5 +1,5 @@
 // Release Radar service worker: app shell offline, data always fresh when online.
-const VERSION = "rr-v19";
+const VERSION = "rr-v20";
 const SHELL = ["./", "index.html"];
 
 self.addEventListener("install", e => {
@@ -29,6 +29,16 @@ self.addEventListener("fetch", e => {
       const copy = res.clone();
       caches.open(VERSION).then(c => c.put(req, copy));
       return res;
+    })));
+    return;
+  }
+
+  // logo's en de scanner-bibliotheek: meteen uit de cache, op de achtergrond verversen
+  if (/\/(logos|vendor)\//.test(url.pathname)) {
+    e.respondWith(caches.open(VERSION).then(c => c.match(req).then(hit => {
+      const net = fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; }).catch(() => hit);
+      if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+      return net;
     })));
     return;
   }

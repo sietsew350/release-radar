@@ -1,0 +1,26 @@
+name: Prijzen
+on:
+  push:
+    branches: [main]
+    paths: ["data/releases.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: prijzen
+jobs:
+  prijzen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: node push/prices.mjs --history
+      - name: Bewaar prijsgeschiedenis
+        run: |
+          if git diff --quiet -- data/prices.json; then echo "Geen wijzigingen."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prices.json
+          git commit -m "Prijsgeschiedenis bijgewerkt"
+          git pull --rebase origin main
+          git push origin HEAD:main

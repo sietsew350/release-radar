@@ -13,7 +13,7 @@
 
   // ---------- gegevens ----------
   const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-  const fromRelease = r => ({id: r.id, n: r.n, b: r.b, abv: r.abv, vol: r.vol, style: "", price: r.price, keep: r.keep, t: r.t || [], s: r.s, rel: true});
+  const fromRelease = r => ({id: r.id, n: r.n, b: r.b, abv: r.abv, vol: r.vol, style: "", price: r.price, keep: r.keep, date: r.date, t: r.t || [], s: r.s, rel: true});
   const all = () => { const D = RR.D; const m = new Map(); (D ? D.releases : []).forEach(r => m.set(r.id, fromRelease(r))); beers.forEach(b => { if (!m.has(b.id)) m.set(b.id, b) }); return m };
   const cnt = id => got[id] === true ? 1 : (+got[id] || 0);
   const short = b => (b.s || String(b.n).replace(/^(the|de|het|la|le)\s+/i, "").slice(0, 4)).trim();
@@ -45,6 +45,24 @@
   const photo = b => IMG[b.id] ? `<div class="photo"><img src="${esc(RR.safeUrl(IMG[b.id]))}" alt="Foto van ${esc(b.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>` : "";
   // foto laadt niet: weghalen, dan blijft de getekende fles zichtbaar
   document.addEventListener("error", e => { const t = e.target; if (t && t.tagName === "IMG" && t.closest) { const w = t.closest(".photo,.dphoto"); if (w) w.remove() } }, true);
+
+  // ---------- bewaaradvies ----------
+  let KEEP = {}; try { KEEP = JSON.parse(localStorage.getItem("rr-keep") || "{}") } catch (e) {}
+  const saveKeep = () => { try { localStorage.setItem("rr-keep", JSON.stringify(KEEP)) } catch (e) {} };
+  const YEAR = new Date().getFullYear();
+  const WORDS = {een: 1, twee: 2, drie: 3, vier: 4, vijf: 5, zes: 6, zeven: 7, acht: 8, negen: 9, tien: 10, vijftien: 15, twintig: 20};
+  // voorstel uit de tekst van de brouwerij, bv. "tot 5 jaar" of "nog tien jaar"
+  const suggest = b => { const m = String(b.keep || "").toLowerCase().match(/(\d+|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|vijftien|twintig)\s*jaar/); if (!m) return null; const n = /\d/.test(m[1]) ? +m[1] : WORDS[m[1]]; const y = +(String(b.date || "").slice(0, 4)) || YEAR; return {z: y + n, sug: true} };
+  const keepOf = b => { const k = KEEP[b.id]; return k && (k.a || k.z) ? k : suggest(b) };
+  const status = b => {
+    const k = keepOf(b); if (!k) return null;
+    if (k.z && k.z < YEAR) return {c: "over", t: `Over zijn best (${k.z})`};
+    if (k.z && k.z === YEAR) return {c: "now", t: "Drink dit jaar"};
+    if (k.a && k.a > YEAR) return {c: "wait", t: `Nog bewaren tot ${k.a}`};
+    return {c: "ok", t: k.z ? `Op dronk · best tot ${k.z}` : "Op dronk"};
+  };
+  const kbadge = b => { const st = status(b); return st ? `<span class="kp ${st.c}">${esc(st.t)}</span>` : "" };
+  const keepEdit = b => { const k = KEEP[b.id] || {}, sg = suggest(b); return `<p class="note">Bewaren</p>${b.keep ? `<p class="kt">Volgens de brouwerij of shop: ${esc(b.keep)}</p>` : ""}<div class="two kin"><label>Op dronk vanaf<input type="number" inputmode="numeric" min="1990" max="2100" placeholder="jaar" data-keep="a" data-id="${esc(b.id)}" value="${k.a || ""}"></label><label>Op zijn best tot<input type="number" inputmode="numeric" min="1990" max="2100" placeholder="${sg ? sg.z : "jaar"}" data-keep="z" data-id="${esc(b.id)}" value="${k.z || ""}"></label></div>` };
 
   // ---------- cijfers ----------
   const TAGSTYLE = {zuur: "Zuur", donker: "Donker", smaak: "Speciale smaak"};
@@ -79,9 +97,11 @@
       if (!huis.length) h += `<p class="cel-empty">Je rekken zijn nog leeg. Tik bij een bier op <b>Gekocht</b>, of voeg er een toe met <b>+ Bier toevoegen</b>.</p>`;
       else {
         if (CUR >= huis.length) CUR = huis.length - 1;
-        h += `<div class="rack">${huis.map((b, i) => `<button class="cub${i === CUR ? " on" : ""}" data-i="${i}" aria-label="${esc(b.n)}">${bottle(b, "c" + i)}${cnt(b.id) > 1 ? `<span class="n">×${cnt(b.id)}</span>` : ""}</button>`).join("")}</div>
+        const urgent = huis.map((b, i) => [b, i, status(b)]).filter(([, , st]) => st && (st.c === "now" || st.c === "over"));
+        if (urgent.length) h += `<div class="kban"><b>${urgent.length === 1 ? "Deze fles is op zijn best" : "Deze flessen zijn op hun best"}</b>${urgent.map(([b, i, st]) => `<button data-i="${i}" class="kgo">${esc(b.n)} <span class="kp ${st.c}">${esc(st.t)}</span></button>`).join("")}</div>`;
+        h += `<div class="rack">${huis.map((b, i) => `<button class="cub${i === CUR ? " on" : ""}" data-i="${i}" aria-label="${esc(b.n)}">${bottle(b, "c" + i)}${cnt(b.id) > 1 ? `<span class="n">×${cnt(b.id)}</span>` : ""}${(st => st && (st.c === "now" || st.c === "over") ? `<span class="kdot" aria-hidden="true"></span>` : "")(status(b))}</button>`).join("")}</div>
 <div class="car" id="car">${huis.map((b, i) => `<article class="slide" data-i="${i}"><div class="scene"><div class="arch"></div><span class="candle l"></span><span class="candle r"></span>${bottle(b, "s" + i, "bottle")}${photo(b)}<div class="plank"></div></div>
-<div class="info"><span class="br">${esc(b.b || "")}</span><h3>${esc(b.n)}</h3>${pills(b)}${b.keep ? `<span class="br">Bewaren: ${esc(b.keep)}</span>` : ""}
+<div class="info"><span class="br">${esc(b.b || "")}</span><h3>${esc(b.n)}</h3>${pills(b)}${kbadge(b)}
 <div class="acts"><span class="step"><button data-a="min" data-id="${esc(b.id)}" aria-label="Eén fles minder">−</button><b>${cnt(b.id)}</b><button data-a="plus" data-id="${esc(b.id)}" aria-label="Eén fles meer">+</button></span>
 <button data-a="drink" data-id="${esc(b.id)}" aria-pressed="${!!drunk[b.id]}">${drunk[b.id] ? "Gedronken ✓" : "Opengedaan"}</button><button data-a="det" data-id="${esc(b.id)}">Details</button></div></div></article>`).join("")}</div>
 <p class="pos" id="pos">${CUR + 1} / ${huis.length} · swipe tussen de flessen</p>`;
@@ -146,7 +166,7 @@ ${pre.id ? "" : `<label class="chk"><input type="checkbox" name="huis" ${pre.dri
 ${b.b ? `<dt>Brouwerij</dt><dd>${esc(b.b)}</dd>` : ""}${RR.ok(b.style) ? `<dt>Stijl</dt><dd>${esc(b.style)}</dd>` : ""}${RR.ok(b.abv) ? `<dt>Alcohol</dt><dd>${esc(b.abv)}</dd>` : ""}${RR.ok(b.vol) ? `<dt>Inhoud</dt><dd>${esc(b.vol)}</dd>` : ""}
 <dt>In huis</dt><dd>${cnt(id)} ${cnt(id) === 1 ? "fles" : "flessen"}</dd>
 ${d ? `<dt>Gedronken</dt><dd>${d.d ? new Date(d.d + "T12:00:00").toLocaleDateString("nl-BE", {day: "numeric", month: "long", year: "numeric"}) : "ja"}${d.c > 1 ? ` · ${d.c} keer` : ""}${d.src === "untappd" ? " · uit Untappd" : ""}</dd>` : ""}
-${b.ean ? `<dt>Barcode</dt><dd>${esc(b.ean)}</dd>` : ""}</dl>${stars}
+${b.ean ? `<dt>Barcode</dt><dd>${esc(b.ean)}</dd>` : ""}</dl>${stars}${cnt(id) || KEEP[id] || b.keep ? keepEdit(b) : ""}
 <div class="acts" style="margin-top:14px"><button class="cel-btn" data-a="drink" data-id="${esc(id)}">${d ? "Niet gedronken" : "Gedronken"}</button>${cnt(id) ? "" : `<button class="cel-btn" data-a="plus" data-id="${esc(id)}">In kelder zetten</button>`}
 ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewerken</button><button class="cel-btn danger" data-a="del" data-id="${esc(id)}">Verwijderen</button>`}</div></div>`);
   };
@@ -211,10 +231,10 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
 
   // ---------- klikken ----------
   document.addEventListener("click", e => {
-    const t = e.target.closest("[data-a],[data-tab],.cub,.drk"); if (!t) return;
+    const t = e.target.closest("[data-a],[data-tab],.cub,.kgo,.drk"); if (!t) return;
     if (t.classList.contains("drk")) { const id = t.dataset.id; if (drunk[id]) delete drunk[id]; else drunk[id] = {d: today(), s: null, c: 1}; refresh(); document.querySelectorAll(`.drk[data-id="${CSS.escape(id)}"]`).forEach(x => { x.setAttribute("aria-pressed", !!drunk[id]); x.textContent = drunk[id] ? "Gedronken ✓" : "Gedronken?" }); return }
     if (t.dataset.tab && t.closest("#kelderapp")) { TAB = t.dataset.tab; CUR = 0; render(); return }
-    if (t.classList.contains("cub")) { goSlide(+t.dataset.i); return }
+    if (t.classList.contains("cub") || t.classList.contains("kgo")) { goSlide(+t.dataset.i); if (t.classList.contains("kgo")) { const c = $("#car"); if (c) c.scrollIntoView({behavior: "smooth", block: "center"}) } return }
     const a = t.dataset.a, id = t.dataset.id; if (!a || !(t.closest("#kelderapp") || t.closest(".sheet"))) return;
     if (a === "add") addMenu(); else if (a === "close") close(); else if (a === "scan") scan(); else if (a === "form") { stopScan(); form() } else if (a === "untappd") untappd();
     else if (a === "more") { CAPN += 120; render() }
@@ -227,9 +247,10 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
     else if (a === "del") { if (!confirm("Dit bier helemaal verwijderen?")) return; beers = beers.filter(b => b.id !== id); delete got[id]; delete drunk[id]; delete fav[id]; saveBeers(); close(); refresh() }
   });
   document.addEventListener("submit", e => { if (e.target.id === "bf") { e.preventDefault(); submitForm(e.target) } });
+  document.addEventListener("change", e => { const t = e.target; if (t.dataset && t.dataset.keep) { const id = t.dataset.id, v = parseInt(t.value, 10); const k = KEEP[id] || (KEEP[id] = {}); if (v >= 1990 && v <= 2100) k[t.dataset.keep] = v; else delete k[t.dataset.keep]; if (!k.a && !k.z) delete KEEP[id]; saveKeep(); render(); return } });
   document.addEventListener("change", e => { if (e.target.id === "sfile" && e.target.files[0]) scanFile(e.target.files[0]); if (e.target.id === "ufile" && e.target.files[0]) importUntappd(e.target.files[0]) });
   document.addEventListener("input", e => { if (e.target.id === "capq") { CAPQ = e.target.value; const pos = e.target.selectionStart; render(); const q = $("#capq"); q.focus(); q.setSelectionRange(pos, pos) } });
 
-  window.RRK = {render};
+  window.RRK = {render, details, beers: () => [...all().values()].filter(b => !b.rel), inCellar: id => cnt(id) > 0};
   if (RR.D) render();
 })();
