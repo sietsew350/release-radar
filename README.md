@@ -32,3 +32,9 @@ Verhoog bij elke wijziging aan de app het nummer in `version.json` én `APP_VERS
   - na elke update van `data/releases.json`: nieuwe releases en drops, en bieren van je verlanglijst die te koop zijn;
   - elke ochtend rond 9 uur: festivals en drops van die dag.
 - Testmelding: wijzig `push/ping.txt` en push.
+
+## Logo's en flesfoto's
+
+- `logos/`: vaste logo's van brouwerijen (lijst `LOGO` in `index.html`).
+- `data/logos.json`: extra logo's die de wekelijkse taak toevoegt (`k` = stuk van de brouwerijnaam, `u` = adres van het logo).
+- `data/images.json`: flesfoto's per release-id; de app laadt ze rechtstreeks van de webshop.

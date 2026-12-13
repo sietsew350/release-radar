@@ -39,6 +39,13 @@
 <rect x="${x - w * .34}" y="${bt - bh + 8}" width="${w * .08}" height="${bh * .8}" rx="2" fill="#fff" opacity=".25"/></svg>`;
   };
 
+  // ---------- echte flesfoto's (data/images.json: id -> foto-URL van de webshop) ----------
+  let IMG = {};
+  fetch("data/images.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(j => { IMG = j || {}; if (RR.D) render() }).catch(() => {});
+  const photo = b => IMG[b.id] ? `<div class="photo"><img src="${esc(RR.safeUrl(IMG[b.id]))}" alt="Foto van ${esc(b.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>` : "";
+  // foto laadt niet: weghalen, dan blijft de getekende fles zichtbaar
+  document.addEventListener("error", e => { const t = e.target; if (t && t.tagName === "IMG" && t.closest) { const w = t.closest(".photo,.dphoto"); if (w) w.remove() } }, true);
+
   // ---------- cijfers ----------
   const TAGSTYLE = {zuur: "Zuur", donker: "Donker", smaak: "Speciale smaak"};
   const styleOf = b => RR.ok(b.style) ? String(b.style).split(/\s+-\s+/)[0].trim() : ((b.t || []).map(t => TAGSTYLE[t]).find(Boolean) || "Onbekend");
@@ -73,7 +80,7 @@
       else {
         if (CUR >= huis.length) CUR = huis.length - 1;
         h += `<div class="rack">${huis.map((b, i) => `<button class="cub${i === CUR ? " on" : ""}" data-i="${i}" aria-label="${esc(b.n)}">${bottle(b, "c" + i)}${cnt(b.id) > 1 ? `<span class="n">×${cnt(b.id)}</span>` : ""}</button>`).join("")}</div>
-<div class="car" id="car">${huis.map((b, i) => `<article class="slide" data-i="${i}"><div class="scene"><div class="arch"></div><span class="candle l"></span><span class="candle r"></span>${bottle(b, "s" + i, "bottle")}<div class="plank"></div></div>
+<div class="car" id="car">${huis.map((b, i) => `<article class="slide" data-i="${i}"><div class="scene"><div class="arch"></div><span class="candle l"></span><span class="candle r"></span>${bottle(b, "s" + i, "bottle")}${photo(b)}<div class="plank"></div></div>
 <div class="info"><span class="br">${esc(b.b || "")}</span><h3>${esc(b.n)}</h3>${pills(b)}${b.keep ? `<span class="br">Bewaren: ${esc(b.keep)}</span>` : ""}
 <div class="acts"><span class="step"><button data-a="min" data-id="${esc(b.id)}" aria-label="Eén fles minder">−</button><b>${cnt(b.id)}</b><button data-a="plus" data-id="${esc(b.id)}" aria-label="Eén fles meer">+</button></span>
 <button data-a="drink" data-id="${esc(b.id)}" aria-pressed="${!!drunk[b.id]}">${drunk[b.id] ? "Gedronken ✓" : "Opengedaan"}</button><button data-a="det" data-id="${esc(b.id)}">Details</button></div></div></article>`).join("")}</div>
@@ -135,7 +142,7 @@ ${pre.id ? "" : `<label class="chk"><input type="checkbox" name="huis" ${pre.dri
   const details = id => {
     const b = all().get(id); if (!b) return; const d = drunk[id];
     const stars = d ? `<p class="note">Jouw score</p><div class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-a="star" data-id="${esc(id)}" data-s="${i}" class="${d.s && num(d.s) >= i - .25 ? "on" : ""}" aria-label="${i} ster">★</button>`).join("")}</div>` : "";
-    open(`<div class="det2"><h3>${esc(b.n)}</h3><dl>
+    open(`<div class="det2">${IMG[id] ? `<div class="dphoto"><img src="${esc(RR.safeUrl(IMG[id]))}" alt="" referrerpolicy="no-referrer" decoding="async"></div>` : ""}<h3>${esc(b.n)}</h3><dl>
 ${b.b ? `<dt>Brouwerij</dt><dd>${esc(b.b)}</dd>` : ""}${RR.ok(b.style) ? `<dt>Stijl</dt><dd>${esc(b.style)}</dd>` : ""}${RR.ok(b.abv) ? `<dt>Alcohol</dt><dd>${esc(b.abv)}</dd>` : ""}${RR.ok(b.vol) ? `<dt>Inhoud</dt><dd>${esc(b.vol)}</dd>` : ""}
 <dt>In huis</dt><dd>${cnt(id)} ${cnt(id) === 1 ? "fles" : "flessen"}</dd>
 ${d ? `<dt>Gedronken</dt><dd>${d.d ? new Date(d.d + "T12:00:00").toLocaleDateString("nl-BE", {day: "numeric", month: "long", year: "numeric"}) : "ja"}${d.c > 1 ? ` · ${d.c} keer` : ""}${d.src === "untappd" ? " · uit Untappd" : ""}</dd>` : ""}
