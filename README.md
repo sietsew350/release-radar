@@ -39,12 +39,11 @@ Verhoog bij elke wijziging aan de app het nummer in `version.json` én `APP_VERS
 - `data/logos.json`: extra logo's die de wekelijkse taak toevoegt (`k` = stuk van de brouwerijnaam, `u` = adres van het logo).
 - `data/images.json`: flesfoto's per release-id; de app laadt ze rechtstreeks van de webshop.
 
-## Bierkaart
+## In de buurt (tab Kaart)
 
-Het tabblad **Kaart** toont pubs, cafés, brouwerijen en drankwinkels rond je locatie of rond een plaats die je opzoekt.
+Het tabblad **Kaart** toont pubs, cafés, brouwerijen en drankwinkels rond je locatie of rond een plaats die je opzoekt, als lijst per soort en gesorteerd op afstand (straal 1, 3 of 10 km). Een tik opent de plek in Google Maps via een gewone Google Maps-link (geen API-sleutel nodig).
 
-- Kaart: [Leaflet](https://leafletjs.com) (in `vendor/leaflet`, BSD-licentie) met tegels van OpenStreetMap.
-- Plekken: de Overpass API (OpenStreetMap-gegevens), enkel voor het zichtbare gebied; reserve-servers als de hoofdserver niet antwoordt.
-- Plaats zoeken: Nominatim (OpenStreetMap).
-- "Schenkt" en "Op de tap in de buurt" komen uit de OSM-tag `brewery` van een café. Dat is door vrijwilligers ingevuld en kan ontbreken of verouderd zijn.
-- Je locatie gaat alleen naar die diensten; de app bewaart enkel het laatste kaartbeeld en je filters op je toestel.
+- Plekken: de Overpass API (OpenStreetMap-gegevens), met reserve-servers als de hoofdserver niet antwoordt.
+- Plaats zoeken en de naam van je locatie: Nominatim (OpenStreetMap).
+- "Schenkt" en "Lokaal bier" komen uit de OSM-tag `brewery` van een café. Dat is door vrijwilligers ingevuld en kan ontbreken of verouderd zijn.
+- Je locatie gaat alleen naar die diensten; de app bewaart enkel de laatste plaats en je keuzes op je toestel.
