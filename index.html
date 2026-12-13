@@ -23,7 +23,7 @@
    PICTURE: flessen op een plank in kaarslicht, klikbaar
    COLOUR and TYPE: kelderbruin bijna-zwart, amber als licht, kriekrood voor urgentie; Alfa Slab One + Inter
    LAYOUT: titel + schap, 3 nieuwste als kaarten, compacte verwachtingslijst, uitklapbare rijen met pagina's */
-:root{color-scheme:light;--bg:#ffffff;--bg2:#fbf1e2;--card:#ffffff;--line:#ead8bf;--ink:#1d1208;--mut:#6b5a48;--amber:#b86f0e;--red:#c81e3a;--ok:#1d6b3a;--chalk:#2b1d12}
+:root{color-scheme:light;--bg:#ffffff;--bg2:#fbf1e2;--card:#ffffff;--line:#ead8bf;--ink:#1d1208;--mut:#6b5a48;--amber:#955a08;--red:#c81e3a;--ok:#1d6b3a;--chalk:#2b1d12}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
@@ -55,6 +55,7 @@ a{color:inherit}
 .ev p{margin:0 0 10px 96px;font-size:13px;color:var(--mut)}
 .st{font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap;border:1px solid var(--line)}
 .st.bevestigd{background:var(--ok);color:#fff;border-color:transparent}.st.verwacht{color:var(--mut)}.st.jaarlijks{color:var(--amber)}
+.st.voorbij{color:var(--mut)}.ev.past{opacity:.62}.cal-past{font:600 13px Inter,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 6px}
 .list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .it{border-bottom:1px solid var(--line);scroll-margin-top:20px}.it:last-child{border-bottom:0}
 .it>summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;min-height:60px;padding:8px 14px;cursor:pointer;list-style:none}
@@ -154,7 +155,7 @@ html{overscroll-behavior-y:none}
 }
 @media(prefers-color-scheme:dark){
 :root{color-scheme:dark;--bg:#14100c;--bg2:#211810;--card:#1b140e;--line:#3a2b1d;--ink:#f2e4cf;--mut:#b5a088;--amber:#f0a640;--red:#ff7085;--ok:#6cc98f}
-.cd,.pager button[aria-current=true],.filters button[aria-pressed=true],.go,.nw,.kc .nw,.newbtn b,.filters button[data-f=nieuw][aria-pressed=true],.st.bevestigd,.tabbar .bd{color:#14100c}
+.cd,.pager button[aria-current=true],.filters button[aria-pressed=true],.go,.nw,.kc .nw,.newbtn b,.filters button[data-f=nieuw][aria-pressed=true],.st.bevestigd,.tabbar .bd,.nb-q button{color:#14100c}
 .newbtn,.push .pb .pri,.ptr{background:#f2e4cf;color:#14100c;border-color:#f2e4cf}
 .tools input,.tools select,.push textarea,.push .pb button,.push .pb a{background:var(--card);color:var(--ink)}
 .got[aria-pressed=true],.kc .gk,.kc .pdn{background:#14301f;border-color:#2f6b45}.kc .pup{background:#3a1820;border-color:#6b2a37}
@@ -163,13 +164,23 @@ html{overscroll-behavior-y:none}
 .tabbar{background:rgba(20,16,12,.92)!important}
 .top{background:radial-gradient(120% 90% at 50% 100%,#d9a04a 0%,#c47f22 45%,#93591a 100%);border-bottom-color:#6b4512}
 }
+/* leesbaarheid: tikdoelen van minstens 44 px, grotere tekst als je dat kiest */
+.seg3 button,.ag a,.ag button{min-height:44px}
+.bigtxt{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.bigtxt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabbar button{font-size:12px}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
+html.big body{zoom:1.18}
+html.big .tabbar{zoom:.9}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 </style>
 <script>
 /* weergave: automatisch (volgt de iPhone), licht of donker */
 (()=>{const R=[];for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(let i=0;i<rs.length;i++)if(rs[i].media&&/prefers-color-scheme/.test(rs[i].media.mediaText))R.push([sh,i,rs[i].media.mediaText])}
 const M=[...document.querySelectorAll('meta[name="theme-color"]')].map(m=>[m,m.media]);
 window.rrTheme=t=>{if(!/^(auto|light|dark)$/.test(t))t="auto";for(const[sh,i,q]of R){try{sh.cssRules[i].media.mediaText=t==="auto"?q:t==="dark"?"all":"not all"}catch(e){}}for(const[m,q]of M)m.media=t==="auto"?q:(/dark/.test(q)===(t==="dark"))?"all":"not all";document.documentElement.dataset.theme=t;return t};
-let t="auto";try{t=localStorage.getItem("rr-theme")||"auto"}catch(e){}rrTheme(t)})();
+let t="auto";try{t=localStorage.getItem("rr-theme")||"auto"}catch(e){}rrTheme(t);
+try{if(localStorage.getItem("rr-big")==="1")document.documentElement.classList.add("big")}catch(e){}})();
 </script>
 </head>
 <body data-view="nieuw">
@@ -185,7 +196,7 @@ let t="auto";try{t=localStorage.getItem("rr-theme")||"auto"}catch(e){}rrTheme(t)
   <h2>Nieuwste drops</h2>
   <div class="grid" id="newest"></div>
   <div class="push" id="push"></div>
-  <div class="theme" role="group" aria-labelledby="themel"><span id="themel">Weergave</span><div class="seg3"><button type="button" data-theme="auto">Automatisch</button><button type="button" data-theme="light">Licht</button><button type="button" data-theme="dark">Donker</button></div></div>
+  <div class="theme" role="group" aria-labelledby="themel"><span id="themel">Weergave</span><div class="seg3"><button type="button" data-theme="auto">Automatisch</button><button type="button" data-theme="light">Licht</button><button type="button" data-theme="dark">Donker</button></div><button type="button" class="bigtxt" id="bigtxt" aria-pressed="false">Grotere tekst</button></div>
   <p class="small appv" id="appv"></p>
 </div></section>
 <section class="band" style="padding-top:0" id="kalender" data-v="kalender"><div class="wrap">
@@ -286,12 +297,22 @@ grid.innerHTML=l.length?l.slice((P-1)*PER,P*PER).map(row).join(""):'<p class="em
 let h="";if(pages>1){h+=`<button data-p="${P-1}" ${P===1?"disabled":""} aria-label="Vorige pagina">‹</button>`;for(let i=1;i<=pages;i++)h+=`<button data-p="${i}" aria-current="${i===P}">${i}</button>`;h+=`<button data-p="${P+1}" ${P===pages?"disabled":""} aria-label="Volgende pagina">›</button>`}pager.innerHTML=h};
 const renderNew=()=>{newest.innerHTML=D.releases.filter(r=>!/doorlopend|jaarlijks/i.test(r.dateLabel)).slice(0,NEW).map(card).join("")};
 const cd=e=>{if(!e.date)return"";const n=daysTo(e.date);if(n<0)return"";const t=n===0?"vandaag":n===1?"morgen":`nog ${n} d`;return `<span class="cd${n<=7?" soon":""}">${e.kind==="deadline"?"tot ":""}${t}</span>`};
+// agenda-bestand (.ics) voor iPhone/Outlook: een hele dag op de datum
+const icsEsc=t=>String(t||"").replace(/\\/g,"\\\\").replace(/([,;])/g,"\\$1").replace(/\r?\n/g,"\\n");
+const ics=e=>{const a=e.date.replace(/-/g,""),b=new Date(e.date+"T12:00:00");b.setDate(b.getDate()+1);const z=b.toISOString().slice(0,10).replace(/-/g,""),st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Release Radar//NL","BEGIN:VEVENT","UID:"+e.id+"@release-radar","DTSTAMP:"+st,"DTSTART;VALUE=DATE:"+a,"DTEND;VALUE=DATE:"+z,"SUMMARY:"+icsEsc((e.kind==="deadline"?"Laatste kans: ":"Bierdrop: ")+e.title),"DESCRIPTION:"+icsEsc((e.brewery?e.brewery+". ":"")+(e.note||"")+(e.url?"\n"+e.url:"")),...(e.url&&/^https?:/.test(e.url)?["URL:"+e.url]:[]),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+return "data:text/calendar;charset=utf-8,"+encodeURIComponent(t)};
 const gcal=e=>{const a=e.date.replace(/-/g,""),b=new Date(e.date+"T12:00:00");b.setDate(b.getDate()+1);const z=b.toISOString().slice(0,10).replace(/-/g,"");return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent((e.kind==="deadline"?"Laatste kans: ":"Bierdrop: ")+e.title)+"&dates="+a+"/"+z+"&details="+encodeURIComponent(e.note+(e.url?"\n"+e.url:""))};
 const SOC=[["westmalle",{fb:"https://www.facebook.com/westmalletrappist",ig:"https://www.instagram.com/westmalletrappist/"}],["dupont",{fb:"https://www.facebook.com/brasseriedupont.srl",ig:"https://www.instagram.com/brasseriedupont/"}],["horal",{fb:"https://www.facebook.com/HORALvzw",ig:"https://www.instagram.com/horalvzw/"}],["halve maan",{fb:"https://www.facebook.com/brouwerijdehalvemaan",ig:"https://www.instagram.com/brouwerijdehalvemaan/"}],["het anker",{fb:"https://www.facebook.com/hetanker",ig:"https://www.instagram.com/hetanker/"}],["bernardus",{fb:"https://www.facebook.com/St.Bernardus.beer/",ig:"https://www.instagram.com/stbernardus/"}],["duvel",{fb:"https://www.facebook.com/duvelbelgium",ig:"https://www.instagram.com/duvel_belgium/"}],["musketeers",{fb:"https://www.facebook.com/The-Musketeers-Brouwerijcaf%C3%A9-341147673254793",ig:"https://www.instagram.com/themusketeersbrewery/"}],["kerstbierfestival",{fb:"https://www.facebook.com/kerstbierfestival/"}],["belgian beer weekend",{fb:"https://www.facebook.com/BelgianBeerWeekendGrandPlaceBrussels",ig:"https://www.instagram.com/belgianbeerweekend/"}],["brugs bierfestival",{fb:"https://www.facebook.com/bab.brugge/",ig:"https://www.instagram.com/brugsbierfestival/"}]];
 const soc=e=>{const t=(e.brewery+" "+e.title).toLowerCase();const m=SOC.find(([k])=>t.includes(k));return m?m[1]:null};
 const IFB='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg>',IIG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
 const socLinks=e=>{const o=soc(e);if(!o)return"";return(o.fb?`<a class="so" href="${esc(o.fb)}" target="_blank" rel="noopener" aria-label="Facebook van ${esc(e.brewery)}">${IFB}</a>`:"")+(o.ig?`<a class="so" href="${esc(o.ig)}" target="_blank" rel="noopener" aria-label="Instagram van ${esc(e.brewery)}">${IIG}</a>`:"")};
-const renderCal=()=>{document.getElementById("cal").innerHTML=D.calendar.slice().sort((a,b)=>a.sort<b.sort?-1:1).map(e=>`<details class="ev" id="c-${esc(e.id)}"><summary><span class="when">${esc(e.when)}</span><span class="t">${esc(e.title)}${NEWID.has("c:"+e.id)?`<span class="nw">Nieuw</span>`:""}</span>${cd(e)||`<span class="st ${esc(e.status)}">${esc(e.status)}</span>`}</summary><p>${esc(e.brewery)}. ${esc(e.note)}${e.url?` <a href="${esc(safeUrl(e.url))}">Meer info</a>`:""}</p>${(e.date||soc(e))?`<div class="ag">${e.date?`<a href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Google Agenda</a>`:""}${socLinks(e)}</div>`:""}</details>`).join("")};
+// voorbij: alleen als er een echte dag bekend is (datum, of "12 dec 2026") en die dag achter ons ligt
+const calEnd=e=>e.date||(/^\d{1,2}\b/.test(e.when||"")?e.sort:null);
+const calPast=e=>{const x=calEnd(e);return !!x&&daysTo(x)<0};
+const renderCal=()=>{const L=D.calendar.slice().sort((a,b)=>a.sort<b.sort?-1:1),up=L.filter(e=>!calPast(e)),past=L.filter(calPast);
+const one=e=>`<details class="ev${calPast(e)?" past":""}" id="c-${esc(e.id)}"><summary><span class="when">${esc(e.when)}</span><span class="t">${esc(e.title)}${NEWID.has("c:"+e.id)?`<span class="nw">Nieuw</span>`:""}</span>${calPast(e)?`<span class="st voorbij">voorbij</span>`:cd(e)||`<span class="st ${esc(e.status)}">${esc(e.status)}</span>`}</summary><p>${esc(e.brewery)}. ${esc(e.note)}${e.url?` <a href="${esc(safeUrl(e.url))}">Meer info</a>`:""}</p>${(e.date||soc(e))?`<div class="ag">${e.date&&!calPast(e)?`<a href="${esc(ics(e))}" download="${esc(e.id)}.ics">+ Mijn agenda</a><a href="${esc(gcal(e))}" target="_blank" rel="noopener">+ Google Agenda</a>`:""}${socLinks(e)}</div>`:""}</details>`;
+document.getElementById("cal").innerHTML=up.map(one).join("")+(past.length?`<h3 class="cal-past">Voorbij</h3>`+past.reverse().map(one).join(""):"")};
 const cols=["#4a2a12","#5c3315","#2c3a20","#3d2110","#7a4512","#2f4a22","#4a2a12","#54401c","#2e1a0c"];
 const go=id=>{if(document.body.dataset.view!=="alle")goView("alle");F="all";Q="";S="new";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));const ix=D.releases.findIndex(r=>r.id===id);P=Math.floor(ix/PER)+1;render();const el=grid.querySelector("#r-"+CSS.escape(id));if(el){el.open=true;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),1800)}};
 // bovenaan: schuifbare strook met de nieuwste drops (echte flesfoto's uit data/images.json, anders het brouwerijlogo)
@@ -306,20 +327,23 @@ shelf.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)
 
 document.getElementById("q").addEventListener("input",e=>{Q=e.target.value.trim().toLowerCase();P=1;render()});
 document.getElementById("sort").addEventListener("change",e=>{S=e.target.value;P=1;render()});
-document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".got:not(.drk)");if(!b)return;const id=b.dataset.id;got[id]=!got[id];if(!got[id])delete got[id];save();if(F==="kelder")render();if(D)renderKelder();document.querySelectorAll(`.got[data-id="${CSS.escape(id)}"]`).forEach(x=>{x.setAttribute("aria-pressed",!!got[id]);x.textContent=got[id]?"In mijn kelder":"Gekocht"})});
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".got:not(.drk)");if(!b)return;const id=b.dataset.id;got[id]=!got[id];if(!got[id])delete got[id];save();if(F==="kelder")render();if(D)renderKelder();document.querySelectorAll(`.got:not(.drk)[data-id="${CSS.escape(id)}"]`).forEach(x=>{x.setAttribute("aria-pressed",!!got[id]);x.textContent=got[id]?"In mijn kelder":"Gekocht"})});
 pager.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;P=+b.dataset.p;render();document.getElementById("alle").scrollIntoView({block:"start"})});
 document.querySelector(".filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!D)return;F=b.dataset.f;P=1;document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".fav");if(!b)return;const id=b.dataset.id;fav[id]=!fav[id];if(!fav[id])delete fav[id];save();if(F==="lijst")render();if(D)renderKelder();document.querySelectorAll(`.fav[data-id="${CSS.escape(id)}"]`).forEach(x=>{x.setAttribute("aria-pressed",!!fav[id]);x.textContent=fav[id]?"Op mijn lijst":"Op mijn lijst zetten"})});
 const showNew=()=>{const nr=D.releases.filter(r=>NEWID.has(r.id)).length,nc=D.calendar.filter(c=>NEWID.has("c:"+c.id)).length,b=document.getElementById("newbtn"),bd=document.getElementById("tabbd");
 document.querySelector('.filters button[data-f="nieuw"]').hidden=!nr;
-if(!nr&&!nc){b.hidden=true;bd.hidden=true;return}
+if(!nr&&!nc){b.hidden=true;bd.hidden=true;badge(0);return}
 const parts=[];if(nr)parts.push(nr+(nr===1?" nieuwe release":" nieuwe releases"));if(nc)parts.push(nc+(nc===1?" nieuwe drop":" nieuwe drops"));
-b.innerHTML=`<b>${nr+nc}</b>${parts.join(" en ")} sinds je vorige bezoek`;b.hidden=false;bd.textContent=nr+nc;bd.hidden=false};
+b.innerHTML=`<b>${nr+nc}</b>${parts.join(" en ")} sinds je vorige bezoek`;b.hidden=false;bd.textContent=nr+nc;bd.hidden=false;badge(nr+nc)};
+// teller op het app-icoon (iPhone: alleen als de app op je beginscherm staat en meldingen mag tonen)
+const badge=n=>{try{if(n&&navigator.setAppBadge)navigator.setAppBadge(n).catch(()=>{});else if(!n&&navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{})}catch(e){}};
 const setFilter=f=>{F=f;P=1;Q="";const q=document.getElementById("q");if(q)q.value="";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()};
 const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 const setTab=t=>document.querySelectorAll("#tabbar button").forEach(x=>x.setAttribute("aria-current",x.dataset.tab===t));
-const APP_VERSION=34;
+const APP_VERSION=35;
 document.getElementById("appv").textContent="Appversie "+APP_VERSION;
+{const bt=document.getElementById("bigtxt");if(bt){const sync=()=>bt.setAttribute("aria-pressed",document.documentElement.classList.contains("big"));sync();bt.addEventListener("click",()=>{const on=document.documentElement.classList.toggle("big");try{localStorage.setItem("rr-big",on?"1":"0")}catch(e){}sync()})}}
 {const tb=[...document.querySelectorAll(".seg3 button")],mark=t=>tb.forEach(b=>b.setAttribute("aria-pressed",b.dataset.theme===t));mark(document.documentElement.dataset.theme||"auto");tb.forEach(b=>b.addEventListener("click",()=>{const t=rrTheme(b.dataset.theme);try{localStorage.setItem("rr-theme",t)}catch(e){}mark(t);if(typeof draw==="function"&&D)draw()}))}
 fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async j=>{if(!j||j.v===APP_VERSION)return;const k="rr-upd-"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
 try{const ks=await caches.keys();await Promise.all(ks.map(x=>caches.delete(x)));const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}
@@ -327,13 +351,16 @@ location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
 if(/[?&]v=\d/.test(location.search))history.replaceState(null,"",location.pathname+location.hash);
 const VIEWS=["nieuw","kalender","alle","kelder","kaart"];
 const renderKelder=()=>{if(window.RRK)RRK.render()};
-window.RR={get D(){return D},got,fav,drunk,save,esc,safeUrl,seal,num,row,render,renderAll:()=>{if(!D)return;render();renderNew();renderKelder()},ok};
-const setView=v=>{if(!VIEWS.includes(v))v="nieuw";document.body.dataset.view=v;setTab(v);if(v==="kaart"&&window.RRM)RRM.show();if(D){if(v==="kelder")renderKelder();if(v==="nieuw")draw()}scrollTo(0,0)};
+window.RR={get D(){return D},got,fav,drunk,save,esc,safeUrl,seal,num,row,render,renderAll:()=>{if(!D)return;const op=[...document.querySelectorAll("main details[open][id]")].map(d=>d.id),y=scrollY;render();renderNew();renderKelder();op.forEach(id=>document.querySelectorAll("main details#"+CSS.escape(id)).forEach(d=>d.open=true));if(Math.abs(scrollY-y)>2)scrollTo(0,y)},ok};
+const setView=v=>{if(!VIEWS.includes(v))v="nieuw";document.body.dataset.view=v;setTab(v);if(v==="kaart"&&window.RRM)RRM.show();if(D){if(v==="kelder")renderKelder();if(v==="nieuw")draw()}scrollTo(0,0);if(FOCUSV){FOCUSV=false;setTimeout(focusView,60)}};
+// na een tabwissel met de tabbalk: focus naar de eerste zichtbare titel van de view (voor toetsenbord en schermlezer)
+let FOCUSV=false;
+const focusView=()=>{const h=[...document.querySelectorAll("main h1,main h2")].find(x=>x.offsetParent!==null&&x.getBoundingClientRect().height>0);if(!h)return;if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");h.focus({preventScroll:true})};
 addEventListener("hashchange",()=>setView(location.hash.slice(1)));
 const goView=v=>{if(location.hash==="#"+v)setView(v);else location.hash="#"+v};
 document.getElementById("newbtn").addEventListener("click",()=>{const nr=D.releases.some(r=>NEWID.has(r.id));if(nr){setFilter("nieuw");goView("alle")}else goView("kalender")});
 document.getElementById("tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.tab;
-if(document.body.dataset.view===t)scrollTo({top:0,behavior:smooth()});else goView(t)});
+if(document.body.dataset.view===t)scrollTo({top:0,behavior:smooth()});else{FOCUSV=true;goView(t)}});
 setView(location.hash.slice(1));
 // de tabnamen zijn ook sectie-id's: de browser springt anders bij het openen voorbij de bovenkant
 if("scrollRestoration" in history)history.scrollRestoration="manual";addEventListener("load",()=>setTimeout(()=>{if(scrollY<1200)scrollTo(0,0)},0));

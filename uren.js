@@ -23,7 +23,7 @@
       let m = p.match(/^(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})\+?$/);
       if (m) { const a = tm(m[1]); let b = tm(m[2]); if (a == null || b == null) return null; if (b <= a) b += 1440; out.push([a, b, false]); continue }
       m = p.match(/^(\d{1,2}:\d{2})\+$/);
-      if (m) { const a = tm(m[1]); if (a == null) return null; out.push([a, Math.max(a + 180, 1440), true]); continue } // open einde: sluituur onbekend
+      if (m) { const a = tm(m[1]); if (a == null) return null; out.push([a, Math.max(a + 180, 1620), true]); continue } // open einde: sluituur onbekend, we rekenen tot 03:00
       return null;
     }
     return out;
@@ -38,6 +38,7 @@
     let any = false;
     for (let r of rules) {
       if (SKIP.test(r)) continue;
+      const hadNote = /"/.test(r);
       r = r.replace(/"[^"]*"/g, "").trim();
       const m = r.match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*-\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))?\s*,?\s*)+)?(.*)$/);
       const sel = m[1] ? days(m[1].trim().replace(/,$/, "")) : new Set([0, 1, 2, 3, 4, 5, 6]);
@@ -45,7 +46,7 @@
       const rest = m[2].trim();
       let sp;
       if (/^(off|closed)$/i.test(rest)) sp = [];
-      else if (rest === "") return null;
+      else if (rest === "") { if (hadNote) continue; return null } // bv. Sa "op afspraak": die dag overslaan, de rest blijft geldig
       else if ((sp = spans(rest)) === null) return null;
       sel.forEach(d => { week[d] = sp }); any = true;
     }
@@ -79,11 +80,11 @@
     const when = s.next.inDays === 0 ? "" : s.next.inDays === 1 ? "morgen " : NAMES[(dIdx(date) + s.next.inDays) % 7] + " ";
     return {c: "closed", t: `Gesloten · opent ${when}${hhmm(s.next.at)}`};
   };
-  // open op tijdstip t en nog minstens `stay` minuten (of open einde)?  null = onbekend
+  // open op tijdstip t en nog de volledige `stay` minuten (of open einde)?  null = onbekend
   const openFor = (raw, date, stay) => {
     const w = parse(raw); if (!w) return null;
     const s = at(w, date);
-    return s.open ? (s.openEnd || s.left >= Math.min(stay, 30)) : false;
+    return s.open ? (s.openEnd || s.left >= stay) : false;
   };
   const closesAt = (raw, date) => { const w = parse(raw); if (!w) return null; const s = at(w, date); return s.open && !s.openEnd ? hhmm(s.until) : null };
   const left = (raw, date) => { const w = parse(raw); if (!w) return null; const s = at(w, date); return s.open && !s.openEnd ? s.left : null };

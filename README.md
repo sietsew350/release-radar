@@ -69,3 +69,9 @@ Uit OpenStreetMap: terras/biertuin, open haard, honden welkom, sport op tv, live
 Bij **Bier toevoegen → Foto van het etiket** leest de app de tekst op het etiket met [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache-2.0). De herkenning draait op het toestel zelf en is gratis. De bestanden staan in `vendor/tesseract/` en worden pas geladen bij de eerste foto (ongeveer 7 MB, daarna uit de cache).
 De gelezen tekst wordt vergeleken met je eigen bieren en de releaselijst, en opgezocht in Wikidata en Open Food Facts. De app toont "Bedoel je…?" met de beste kandidaten. Alcohol en inhoud worden alleen overgenomen als ze echt op het etiket staan. Je foto wordt als kleine fles-foto bewaard als er geen andere foto gevonden wordt.
 Sierlijke of gebogen letters lukken niet altijd. Dan kan je de gelezen tekst als naam gebruiken, een nieuwe foto nemen of de streepjescode scannen.
+
+## Datacheck
+`tools/check-data.mjs` controleert `data/releases.json` (verplichte velden, datums, alcohol- en prijsnotatie, https-links, dubbele items) en waarschuwt voor verouderde of voorbije items, prijzen voor meerdere flessen en voorraad die al lang niet meer nagekeken is. Het draait gratis als GitHub Action (**Datacheck**) bij elke wijziging in `data/`. Lokaal: `node tools/check-data.mjs`.
+
+## Toegankelijkheid
+Vensters in de kelder sluiten met Escape en houden de focus vast. Na een tabwissel gaat de focus naar de titel. Knoppen zijn minstens 44 px groot. Onder **Weergave** kan je **Grotere tekst** aanzetten.

@@ -54,19 +54,24 @@
   const YEAR = new Date().getFullYear();
   const WORDS = {een: 1, twee: 2, drie: 3, vier: 4, vijf: 5, zes: 6, zeven: 7, acht: 8, negen: 9, tien: 10, vijftien: 15, twintig: 20};
   // voorstel uit de tekst van de brouwerij, bv. "tot 5 jaar" of "nog tien jaar"
-  const suggest = b => { const m = String(b.keep || "").toLowerCase().match(/(\d+|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|vijftien|twintig)\s*jaar/); if (!m) return null; const n = /\d/.test(m[1]) ? +m[1] : WORDS[m[1]]; const y = +(String(b.date || "").slice(0, 4)) || YEAR; return {z: y + n, sug: true} };
+  const suggest = b => { const m = String(b.keep || "").toLowerCase().match(/(\d+|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|vijftien|twintig)\s*jaar/); if (!m) return null; const n = /\d/.test(m[1]) ? +m[1] : WORDS[m[1]]; const y = yearOf(b); return {z: y + n, sug: true} };
   // vuistregel per soort bier, als er niets ingevuld is en de brouwerij niets zegt
   const RULES = [
     [/\b(ipa|neipa|dipa|pale ale|hop|hoppy|pils|pilsner|lager|wit|witbier|session)\b/, y => ({z: y}), "Hoppige en lichte bieren drink je best vers: de hop vervaagt binnen enkele maanden."],
-    [/\b(kriek|framboos|framboise|fruit|airelle|coing|pruim|druif|cassis|mango|abrikoos)\b/, y => ({z: y + 5}), "Bij fruitlambiek vervaagt het fruit na enkele jaren; de zuurte blijft."],
+    [/\b(kriek|framboos|framboise|fruit|airelle|coing|pruim|druif|cassis|mango|abrikoos)\b/, y => ({z: y + 5}), "Bij fruitbier en fruitlambiek vervaagt het fruit na enkele jaren; de zuurte blijft."],
     [/\b(geuze|gueuze|lambi(c|ek)|oud bruin|oudbruin|flanders|vlaams rood|rodenbach|foeder|zuur)\b/, y => ({z: y + 20}), "Oude geuze en lambiek kunnen in een koele kelder tot 20 jaar mee."],
     [/\b(quadrupel|quad|barley ?wine|imperial|stout|abt|barrel|oak|vat|whisky|whiskey|bourbon|cognac|armagnac|amarone|grand cru|reserva|donker)\b/, y => ({a: y + 1, z: y + 8}), "Zware, donkere en vatgerijpte bieren worden vaak beter na een jaar en blijven zo'n 5 à 10 jaar goed."],
     [/\b(tripel|triple|dubbel|blond|blonde|saison|bruin|amber|kerst|noel)\b/, y => ({z: y + 3}), "Tripels, dubbels en blonde bieren drink je best binnen 2 à 3 jaar."]
   ];
   const TAGTXT = {zuur: "zuur", donker: "donker"};
+  // jaar van de fles: zelf ingevuld (vintage/botteling), anders een jaartal in de naam, anders release- of toevoegdatum
+  const yearIn = s => { const m = String(s || "").match(/(?<!\d)(19[5-9]\d|20[0-4]\d)(?!\d)/g); const y = m && m.map(Number).filter(y => y <= YEAR + 1); return y && y.length ? Math.min(...y) : 0 };
+  const yearOf = b => +b.vin || yearIn(b.n) || +(String(b.date || b.added || "").slice(0, 4)) || YEAR;
+  const SOURBREW = /\b(rodenbach|cantillon|3 fonteinen|drie fonteinen|boon|tilquin|oud beersel|girardin|de cam|hanssens|timmermans|boerenerf|verhaeghe|vandervelden|bokke)\b/;
   const rule = b => {
-    const txt = norm([b.style, b.n, ...(b.t || []).map(t => TAGTXT[t] || "")].join(" ")), y = +(String(b.date || b.added || "").slice(0, 4)) || YEAR;
+    const txt = norm([b.style, b.n, ...(b.t || []).map(t => TAGTXT[t] || "")].join(" ")), y = yearOf(b);
     let hit = RULES.find(r => r[0].test(txt));
+    if (SOURBREW.test(norm(b.b)) && (!hit || hit === RULES[3] || hit === RULES[4])) hit = RULES[2];
     if (!hit && num(b.abv) >= 9.5) hit = RULES[3];
     return hit ? Object.assign(hit[1](y), {sug: true, why: hit[2], src: "vuistregel"}) : null;
   };
@@ -161,9 +166,27 @@ ${sec("Nu drinken", "Op zijn best dit jaar of al voorbij zijn best.", g.now)}${s
 
   // ---------- bladen ----------
   const sheet = document.createElement("div"); sheet.className = "sheet"; sheet.hidden = true; document.body.appendChild(sheet);
-  const open = html => { sheet.innerHTML = `<div class="sh" role="dialog" aria-modal="true"><button class="x" data-a="close" aria-label="Sluiten">✕</button>${html}</div>`; sheet.hidden = false };
+  // venster: krijgt de focus, Tab blijft erin, Escape sluit, daarna terug naar de knop waarmee je het opende
+  let BACK = null;
+  const open = html => {
+    if (sheet.hidden) BACK = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+    sheet.innerHTML = `<div class="sh" role="dialog" aria-modal="true" aria-labelledby="shh"><button class="x" data-a="close" aria-label="Sluiten">✕</button>${html}</div>`;
+    const h = sheet.querySelector("h3"); if (h) { h.id = "shh"; h.tabIndex = -1 } else sheet.firstChild.setAttribute("aria-label", "Venster");
+    sheet.hidden = false; document.body.classList.add("sheet-open");
+    requestAnimationFrame(() => { const f = sheet.querySelector("h3") || sheet.querySelector(".x"); if (f) f.focus({preventScroll: true}) });
+  };
   let OCRRUN = 0;
-  const close = () => { stopScan(); OCRRUN++; sheet.hidden = true; sheet.innerHTML = "" };
+  const close = () => { stopScan(); OCRRUN++; sheet.hidden = true; sheet.innerHTML = ""; document.body.classList.remove("sheet-open"); const b = BACK; BACK = null; if (b && b.isConnected) b.focus({preventScroll: true}) };
+  document.addEventListener("keydown", e => {
+    if (sheet.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); return }
+    if (e.key !== "Tab") return;
+    const f = [...sheet.querySelectorAll('button:not([disabled]),a[href],input:not([type=hidden]):not([hidden]),select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent !== null || x === document.activeElement);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !sheet.contains(document.activeElement))) { e.preventDefault(); last.focus() }
+    else if (!e.shiftKey && (document.activeElement === last || !sheet.contains(document.activeElement))) { e.preventDefault(); first.focus() }
+  });
   sheet.addEventListener("click", e => { if (e.target === sheet) close() });
 
   const addMenu = () => open(`<h3>Bier toevoegen</h3><div class="opt">
@@ -177,6 +200,7 @@ ${sec("Nu drinken", "Op zijn best dit jaar of al voorbij zijn best.", g.now)}${s
 <label>Brouwerij<input name="b" value="${esc(pre.b || "")}" autocomplete="off"></label>
 <div class="two"><label>Stijl<input name="style" value="${esc(pre.style || "")}" placeholder="bv. Tripel"></label><label>Alcohol<input name="abv" value="${esc(pre.abv || "")}" placeholder="bv. 8,5%"></label></div>
 <div class="two"><label>Inhoud<input name="vol" value="${esc(pre.vol || "")}" placeholder="bv. 33 cl"></label><label>Prijs<input name="price" value="${esc(pre.price || "")}" placeholder="bv. €4,50"></label></div>
+<label>Jaar (vintage of botteling)<input name="vin" value="${esc(pre.vin || "")}" placeholder="bv. ${YEAR - 2}" inputmode="numeric" maxlength="4" autocomplete="off"></label>
 ${pre.id ? "" : `<label class="chk"><input type="checkbox" name="huis" ${pre.drink ? "" : "checked"}> In mijn kelder (in huis)</label>
 <label>Aantal flessen<input name="cnt" type="number" min="1" value="1" inputmode="numeric"></label>
 <label class="chk"><input type="checkbox" name="drink" ${pre.drink ? "checked" : ""}> Al gedronken</label>`}
@@ -186,7 +210,8 @@ ${pre.id ? "" : `<label class="chk"><input type="checkbox" name="huis" ${pre.dri
   const submitForm = f => {
     const d = Object.fromEntries(new FormData(f)); if (!d.n.trim()) return;
     let x = {}; try { x = JSON.parse(d.x || "{}") } catch (e) {}
-    const fields = {n: d.n.trim(), b: d.b.trim(), style: d.style.trim(), abv: d.abv.trim(), vol: volume(d.vol), price: d.price.trim()};
+    const vin = /^(19[5-9]\d|20[0-4]\d)$/.test(String(d.vin || "").trim()) ? +d.vin.trim() : "";
+    const fields = {n: d.n.trim(), b: d.b.trim(), style: d.style.trim(), abv: d.abv.trim(), vol: volume(d.vol), price: d.price.trim(), vin};
     for (const k of ["wd", "ibu", "rt", "rs", "rn", "ut", "img"]) if (x[k]) fields[k] = x[k];
     if (d.eid) { const b = beers.find(x => x.id === d.eid); if (b) Object.assign(b, fields); saveBeers(); close(); refresh(); return }
     const id = "c-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
@@ -197,11 +222,18 @@ ${pre.id ? "" : `<label class="chk"><input type="checkbox" name="huis" ${pre.dri
     close(); refresh(); if (d.drink && !d.huis) details(id);
   };
 
+  // meteen scoren na "Gedronken?": vijf sterren, of later
+  let RATEBACK = null;
+  const rateSheet = (id, back) => {
+    const b = all().get(id); if (!b) return; RATEBACK = back || null;
+    open(`<h3 id="shh">Hoe was hij?</h3><p class="note">${esc(b.n)}${b.b ? ` · ${esc(b.b)}` : ""}</p><div class="stars qstars">${[1, 2, 3, 4, 5].map(i => `<button data-a="qstar" data-id="${esc(id)}" data-s="${i}" aria-label="${i} ${i === 1 ? "ster" : "sterren"}">★</button>`).join("")}</div>
+<p class="note">Je score komt in je proefrek en maakt "Past bij jou" slimmer.</p><div class="acts" style="margin-top:12px"><button class="cel-btn" data-a="close" style="color:#1d1208;border-color:#ead8bf">Later</button></div>`);
+  };
   const details = id => {
     const b = all().get(id); if (!b) return; const d = drunk[id];
     const stars = d ? `<p class="note">Jouw score</p><div class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-a="star" data-id="${esc(id)}" data-s="${i}" class="${d.s && num(d.s) >= i - .25 ? "on" : ""}" aria-label="${i} ster">★</button>`).join("")}</div>` : "";
     open(`<div class="det2">${picOf(b) ? `<div class="dphoto"><img src="${esc(picSrc(picOf(b)))}" alt="" referrerpolicy="no-referrer" decoding="async"></div>` : ""}<h3>${esc(b.n)}</h3><dl>
-${b.b ? `<dt>Brouwerij</dt><dd>${esc(b.b)}</dd>` : ""}${RR.ok(b.style) ? `<dt>Stijl</dt><dd>${esc(b.style)}</dd>` : ""}${RR.ok(b.abv) ? `<dt>Alcohol</dt><dd>${esc(b.abv)}</dd>` : ""}${RR.ok(b.vol) ? `<dt>Inhoud</dt><dd>${esc(b.vol)}</dd>` : ""}${b.ibu ? `<dt>Bitterheid</dt><dd>${esc(b.ibu)} IBU</dd>` : ""}${b.rt ? `<dt>Score</dt><dd>${esc(String(b.rt).replace(".", ","))} / 5${b.rs ? ` op ${esc(b.rs)}` : ""}${b.rn ? ` <small>(${Number(b.rn).toLocaleString("nl-BE")} beoordelingen)</small>` : ""}</dd>` : ""}${b.ut ? `<dt>Untappd</dt><dd><a href="https://untappd.com/beer/${esc(b.ut)}" target="_blank" rel="noopener">Bekijk op Untappd</a></dd>` : ""}
+${b.b ? `<dt>Brouwerij</dt><dd>${esc(b.b)}</dd>` : ""}${RR.ok(b.style) ? `<dt>Stijl</dt><dd>${esc(b.style)}</dd>` : ""}${RR.ok(b.abv) ? `<dt>Alcohol</dt><dd>${esc(b.abv)}</dd>` : ""}${RR.ok(b.vol) ? `<dt>Inhoud</dt><dd>${esc(b.vol)}</dd>` : ""}${b.vin ? `<dt>Jaar</dt><dd>${esc(b.vin)}</dd>` : ""}${b.ibu ? `<dt>Bitterheid</dt><dd>${esc(b.ibu)} IBU</dd>` : ""}${b.rt ? `<dt>Score</dt><dd>${esc(String(b.rt).replace(".", ","))} / 5${b.rs ? ` op ${esc(b.rs)}` : ""}${b.rn ? ` <small>(${Number(b.rn).toLocaleString("nl-BE")} beoordelingen)</small>` : ""}</dd>` : ""}${b.ut ? `<dt>Untappd</dt><dd><a href="https://untappd.com/beer/${esc(b.ut)}" target="_blank" rel="noopener">Bekijk op Untappd</a></dd>` : ""}
 <dt>In huis</dt><dd>${cnt(id)} ${cnt(id) === 1 ? "fles" : "flessen"}</dd>
 ${d ? `<dt>Gedronken</dt><dd>${d.d ? new Date(d.d + "T12:00:00").toLocaleDateString("nl-BE", {day: "numeric", month: "long", year: "numeric"}) : "ja"}${d.c > 1 ? ` · ${d.c} keer` : ""}${d.src === "untappd" ? " · uit Untappd" : ""}</dd>` : ""}
 ${b.ean ? `<dt>Barcode</dt><dd>${esc(b.ean)}</dd>` : ""}</dl>${stars}${cnt(id) || KEEP[id] || b.keep ? keepEdit(b) : ""}
@@ -215,7 +247,7 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
   const stopScan = () => { try { reader && reader.reset() } catch (e) {} reader = null };
   const scan = async () => {
     open(`<h3>Scan de barcode</h3><div class="vid"><video id="vid" playsinline muted autoplay></video><i></i></div><p class="msg" id="smsg">Camera starten…</p>
-<div class="acts" style="margin-top:10px"><label class="cel-btn" style="display:inline-flex;align-items:center;color:#1d1208;border-color:#ead8bf">Of kies een foto<input type="file" accept="image/*" capture="environment" id="sfile" hidden></label><button class="cel-btn" style="color:#1d1208;border-color:#ead8bf" data-a="form">Zelf invullen</button></div>`);
+<div class="acts" style="margin-top:10px"><label class="cel-btn" style="display:inline-flex;align-items:center;color:#1d1208;border-color:#ead8bf">Of kies een foto<input type="file" accept="image/*" capture="environment" id="sfile" class="vh"></label><button class="cel-btn" style="color:#1d1208;border-color:#ead8bf" data-a="form">Zelf invullen</button></div>`);
     const msg = t => { const m = $("#smsg"); if (m) m.textContent = t };
     try { await loadZX() } catch (e) { msg("De scanner kon niet geladen worden. Controleer je internet."); return }
     reader = new ZXing.BrowserMultiFormatReader();
@@ -242,7 +274,7 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
         src.push("Open Food Facts");
       }
     } catch (e) {}
-    const addIn = p => { for (const k of ["abv", "vol"]) if (!p[k] && add[k]) p[k] = add[k]; if (add.img && !(p.x && p.x.img)) p.x = {...(p.x || {}), img: add.img}; return p };
+    const addIn = p => { for (const k of ["abv", "vol", "vin"]) if (!p[k] && add[k]) p[k] = add[k]; if (add.img && !(p.x && p.x.img)) p.x = {...(p.x || {}), img: add.img}; return p };
     addIn(pre);
     if (!pre.n) { form({...pre, note: src.length ? "Gevonden zonder naam. Vul de naam in en tik op Gegevens opzoeken." : `Barcode ${code} staat niet in Open Food Facts. Vul de naam in en tik op Gegevens opzoeken, of vul alles zelf in.`}); return }
     open(`<h3>Opzoeken…</h3><p class="msg">${esc(pre.n)} gevonden. Stijl, alcohol en meer opzoeken…</p>`);
@@ -361,6 +393,9 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
     const a = t.match(/(\d{1,2}(?:[.,]\d{1,2})?)\s*%\s*(?:vol|alc|abv)/i) || t.match(/(?:alc|abv)[^\d]{0,8}(\d{1,2}(?:[.,]\d{1,2})?)\s*%/i) || t.match(/(\d{1,2}[.,]\d{1,2})\s*%/);
     if (a) { const v = parseFloat(a[1].replace(",", ".")); if (v >= .5 && v <= 20) f.abv = pct(v) }
     const v = t.match(/\b(\d{2,3}(?:[.,]\d)?)\s*c\s*l\b/i) || t.match(/\b(\d{3,4})\s*m\s*l\b/i);
+    // jaartal: met "vintage", "botteling", "brassin" ... ervoor, of het enige jaartal op het etiket
+    const yk = t.match(/(?:vintage|millésime|millesime|botteling|bottled|brassin|oogst|harvest|seizoen|season)\D{0,6}((?:19[5-9]|20[0-4])\d)(?!\d)/i), ys = [...new Set(t.match(/(?<!\d)(?:19[5-9]|20[0-4])\d(?!\d)/g) || [])].filter(y => +y <= YEAR);
+    if (yk && +yk[1] <= YEAR) f.vin = yk[1]; else if (ys.length === 1) f.vin = ys[0];
     if (v) { const cl = volume(v[0].replace(/\s+/g, "")); if (/^(2[0-9]|3[0-9]|4[0-9]|50|7[05]|150)(,\d)? cl$/.test(cl)) f.vol = cl }
     return f;
   };
@@ -430,7 +465,7 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
   const ocrRead = () => OCR.lines.slice(0, 4).map(l => l.t).join(" · ");
   const ocrResults = () => {
     const c = OCR.cands, f = OCR.facts;
-    const facts = [f.abv && `alcohol ${f.abv}`, f.vol && f.vol].filter(Boolean).join(", ");
+    const facts = [f.abv && `alcohol ${f.abv}`, f.vol && f.vol, f.vin && `jaar ${f.vin}`].filter(Boolean).join(", ");
     open(`<h3>${c.length ? "Bedoel je…?" : "Niet gevonden"}</h3><div class="ocr-pv"><img src="${esc(OCR.thumb)}" alt=""><p><small>Gelezen</small>${esc(ocrRead())}${facts ? `<small>Op het etiket: ${esc(facts)}</small>` : ""}</p></div>
 ${c.length ? "" : `<p class="note">Ik las tekst, maar vond geen bier dat ermee overeenkomt. Gebruik de gelezen tekst als naam, of probeer een foto van dichterbij.</p>`}
 <div class="opt">${c.map((x, i) => `<button data-a="ocrpick" data-i="${i}">${esc(x.n)}<span>${esc([x.b, x.sub, SRCN[x.k]].filter(Boolean).join(" · "))}</span></button>`).join("")}
@@ -447,7 +482,7 @@ ${tips ? `<p class="note">Neem de foto recht voor het etiket, met goed licht, en
     open(`<h3>Opzoeken…</h3><p class="msg">${esc(pre.n)}: stijl, alcohol en meer opzoeken…</p>`);
     const more = await enrich(pre); if (run !== OCRRUN) return;
     const p = more.pre, got2 = [];
-    for (const k of ["abv", "vol"]) if (!p[k] && facts[k]) { p[k] = facts[k]; got2.push(k === "abv" ? "alcohol" : "inhoud") }
+    for (const k of ["abv", "vol", "vin"]) if (!p[k] && facts[k]) { p[k] = facts[k]; got2.push(k === "abv" ? "alcohol" : k === "vol" ? "inhoud" : "jaar") }
     if (!(p.x && p.x.img) && thumb) { p.x = {...(p.x || {}), img: thumb}; got2.push("je foto") }
     const s = src.concat(more.src); if (got2.length) s.push(`het etiket (${got2.join(", ")})`);
     form({...p, note: noteFor(s)});
@@ -466,7 +501,7 @@ ${tips ? `<p class="note">Neem de foto recht voor het etiket, met goed licht, en
   const parseCSV = t => { const rows = []; let row = [], f = "", q = false; for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++ } else q = false } else f += c } else if (c === '"') q = true; else if (c === ",") { row.push(f); f = "" } else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = "" } else f += c } if (f || row.length) { row.push(f); rows.push(row) } const hd = (rows.shift() || []).map(h => h.trim().toLowerCase()); return rows.filter(r => r.length > 1).map(r => Object.fromEntries(hd.map((h, i) => [h, r[i]]))) };
   const untappd = () => open(`<h3>Untappd importeren</h3>
 <p class="note">Met <b>Untappd Insider</b> kan je je check-ins exporteren: in Untappd via je profiel → <b>Download History</b> (CSV of JSON). Bewaar het bestand op je iPhone en kies het hieronder.</p>
-<div class="frm" style="margin-top:12px"><label class="go2" style="display:grid;place-items:center;color:#fff;cursor:pointer">Kies je Untappd-bestand<input type="file" id="ufile" accept=".csv,.json,text/csv,application/json" hidden></label></div><p class="msg" id="umsg"></p>`);
+<div class="frm" style="margin-top:12px"><label class="go2" style="display:grid;place-items:center;color:#fff;cursor:pointer">Kies je Untappd-bestand<input type="file" id="ufile" accept=".csv,.json,text/csv,application/json" class="vh"></label></div><p class="msg" id="umsg"></p>`);
   const importUntappd = async file => {
     const m = $("#umsg"), say = t => { if (m) m.textContent = t };
     let rows; try { const t = await file.text(); rows = /^\s*[\[{]/.test(t) ? JSON.parse(t) : parseCSV(t); if (!Array.isArray(rows)) rows = rows.checkins || rows.items || [] } catch (e) { say("Dit bestand kan ik niet lezen. Kies de CSV- of JSON-export van Untappd."); return }
@@ -474,15 +509,25 @@ ${tips ? `<p class="note">Neem de foto recht voor het etiket, met goed licht, en
     const name = g("beer_name"), brew = g("brewery_name"), type = g("beer_type"), abv = g("beer_abv"), score = g("rating_score"), when = g("created_at"), bid = g("bid");
     if (!rows.length || !rows.some(r => name(r))) { say("Geen check-ins gevonden in dit bestand. Is het de export van Untappd?"); return }
     const rel = RR.D ? RR.D.releases : [], byKey = new Map(beers.map(b => [b.utb || norm(b.n + "|" + b.b), b]));
-    let n = 0, nb = 0;
+    // opnieuw importeren telt niets dubbel: per bier onthouden we hoeveel Untappd-check-ins al meetellen (uc).
+    // Een export bevat je hele geschiedenis, dus het aantal in het bestand vervangt het vorige aantal.
+    let n = 0, nb = 0; const per = new Map(), seenCk = new Set();
     rows.forEach(r => {
-      const nm = String(name(r)).trim(); if (!nm) return; n++;
-      const key = String(bid(r) || "") || norm(nm + "|" + brew(r));
-      const relHit = rel.find(x => norm(x.n) === norm(nm));
+      const nm = String(name(r)).trim(); if (!nm) return;
+      const ck = String(r.checkin_id || r.checkin_url || "") || [bid(r), nm, when(r)].join("|"); if (seenCk.has(ck)) return; seenCk.add(ck); n++;
+      const br = String(brew(r)).trim(), key = String(bid(r) || "") || norm(nm + "|" + br);
+      const bw = words(br), relHit = rel.find(x => norm(x.n) === norm(nm) && (!bw.length || !x.b || words(x.b).some(w => bw.includes(w))));
       let id = relHit && relHit.id;
-      if (!id) { let b = byKey.get(key); if (!b) { b = {id: "u-" + (bid(r) || hash(key)), n: nm, b: String(brew(r)).trim(), style: String(type(r)).trim(), abv: abv(r) ? String(abv(r)).replace(".", ",") + "%" : "", vol: "", src: "untappd", utb: key, added: today()}; beers.push(b); byKey.set(key, b); nb++ } id = b.id }
-      const d = String(when(r)).slice(0, 10), s = parseFloat(score(r)) || null, cur = drunk[id];
-      if (!cur) drunk[id] = {d, s, c: 1, src: "untappd"}; else { cur.c = (cur.c || 1) + 1; if (d > (cur.d || "")) { cur.d = d; if (s) cur.s = s } else if (!cur.s && s) cur.s = s }
+      if (!id) { let b = byKey.get(key); if (!b) { b = {id: "u-" + (bid(r) || hash(key)), n: nm, b: br, style: String(type(r)).trim(), abv: abv(r) ? String(abv(r)).replace(".", ",") + "%" : "", vol: "", src: "untappd", utb: key, added: today()}; beers.push(b); byKey.set(key, b); nb++ } id = b.id }
+      const d = String(when(r)).slice(0, 10), sc = parseFloat(score(r)) || null, p = per.get(id) || {k: 0, d: "", s: null, s0: null};
+      p.k++; if (d >= p.d) { p.d = d; if (sc) p.s = sc } if (sc && !p.s0) p.s0 = sc; per.set(id, p);
+    });
+    per.forEach((p, id) => {
+      const cur = drunk[id], s = p.s || p.s0;
+      if (!cur) { drunk[id] = {d: p.d, s, c: p.k, uc: p.k, src: "untappd"}; return }
+      const old = cur.uc != null ? cur.uc : cur.src === "untappd" ? (cur.c || 1) : 0, uc = Math.max(old, p.k);
+      cur.c = Math.max(1, (cur.c || 1) - old + uc); cur.uc = uc;
+      if (p.d > (cur.d || "")) { cur.d = p.d; if (s) cur.s = s } else if (!cur.s && s) cur.s = s;
     });
     saveBeers(); TAB = "proef"; refresh();
     say(`${n} check-ins gelezen: ${Object.keys(drunk).length} bieren in je proefrek (${nb} nieuw).`);
@@ -491,7 +536,7 @@ ${tips ? `<p class="note">Neem de foto recht voor het etiket, met goed licht, en
   // ---------- klikken ----------
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-a],[data-tab],.cub,.kgo,.drk"); if (!t) return;
-    if (t.classList.contains("drk")) { const id = t.dataset.id; if (drunk[id]) delete drunk[id]; else drunk[id] = {d: today(), s: null, c: 1}; refresh(); document.querySelectorAll(`.drk[data-id="${CSS.escape(id)}"]`).forEach(x => { x.setAttribute("aria-pressed", !!drunk[id]); x.textContent = drunk[id] ? "Gedronken ✓" : "Gedronken?" }); return }
+    if (t.classList.contains("drk")) { const id = t.dataset.id; if (drunk[id]) delete drunk[id]; else drunk[id] = {d: today(), s: null, c: 1}; refresh(); document.querySelectorAll(`.drk[data-id="${CSS.escape(id)}"]`).forEach(x => { x.setAttribute("aria-pressed", !!drunk[id]); x.textContent = drunk[id] ? "Gedronken ✓" : "Gedronken?" }); if (drunk[id]) rateSheet(id, t); return }
     if (t.dataset.tab && t.closest("#kelderapp")) { TAB = t.dataset.tab; CUR = 0; render(); return }
     if (t.classList.contains("cub") || t.classList.contains("kgo")) { goSlide(+t.dataset.i); if (t.classList.contains("kgo")) { const c = $("#car"); if (c) c.scrollIntoView({behavior: "smooth", block: "center"}) } return }
     const a = t.dataset.a, id = t.dataset.id; if (!a || !(t.closest("#kelderapp") || t.closest(".sheet"))) return;
@@ -501,7 +546,8 @@ ${tips ? `<p class="note">Neem de foto recht voor het etiket, met goed licht, en
     else if (a === "det") details(id);
     else if (a === "plus") { got[id] = cnt(id) + 1; refresh(); if (!sheet.hidden) details(id) }
     else if (a === "min") { const c = cnt(id) - 1; if (c > 0) got[id] = c; else if (confirm("Laatste fles: uit je kelder halen?")) delete got[id]; refresh() }
-    else if (a === "drink") { if (drunk[id]) delete drunk[id]; else drunk[id] = {d: today(), s: null, c: 1}; refresh(); if (!sheet.hidden) details(id) }
+    else if (a === "drink") { if (drunk[id]) delete drunk[id]; else drunk[id] = {d: today(), s: null, c: 1}; refresh(); if (!sheet.hidden) details(id); else if (drunk[id]) rateSheet(id, t) }
+    else if (a === "qstar") { const d = drunk[id]; if (d) { d.s = +t.dataset.s; save(); RR.renderAll() } close(); if (RATEBACK && RATEBACK.isConnected) RATEBACK.focus() }
     else if (a === "star") { const s = +t.dataset.s; drunk[id].s = drunk[id].s && Math.round(num(drunk[id].s)) === s ? null : s; save(); render(); details(id) }
     else if (a === "edit") form(beers.find(b => b.id === id));
     else if (a === "del") { if (!confirm("Dit bier helemaal verwijderen?")) return; beers = beers.filter(b => b.id !== id); delete got[id]; delete drunk[id]; delete fav[id]; saveBeers(); close(); refresh() }

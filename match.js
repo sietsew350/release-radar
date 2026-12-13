@@ -8,19 +8,23 @@
   const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   // stijlfamilies: uit de stijl, de naam en de labels van de release
   const FAM = [
-    ["zuur", "geuze, lambiek en zuur", /\b(geuze|gueuze|lambi(c|ek)|kriek|framboise|oud bruin|oudbruin|flanders|vlaams rood|wild|sour|zuur|faro|coing|airelle|rodenbach|foeder)\b/],
+    ["zuur", "geuze, lambiek en zuur", /\b(geuze|gueuze|lambi(c|ek)|kriek|framboise|oud bruin|oudbruin|flanders|vlaams rood|wild|sour|zuur|faro|coing|airelle|foeder)\b/],
     ["donker", "donker en zwaar", /\b(stout|porter|quadrupel|quad|dubbel|bruin|brown|barley ?wine|imperial|dark|donker|black|abt ?12|noel|kerst|christmas|winter)\b/],
-    ["blond", "blond, tripel en IPA", /\b(tripel|triple|blond|blonde|ipa|neipa|pale ale|saison|pils|pilsner|lager|wit|witbier|golden|hop)/],
-    ["vat", "vatgerijpt", /\b(barrel|oak|vat|ba|whisky|whiskey|bourbon|cognac|armagnac|rum|port|wine|amarone|calvados|laphroaig|talisker)\b/]
+    ["blond", "blond, tripel en IPA", /\b(tripel|triple|blond|blonde|ipa|neipa|pale ale|saison|pils|pilsner|lager|wit|witbier|golden|hop|hoppy)\b/],
+    ["vat", "vatgerijpt", /\b(barrel|barrels|oak|oak aged|vat|vaten|\w+vaten|\w+vat|foeders?|\w+foeders?|eikenhout\w*|ba|whisky|whiskey|bourbon|cognac|armagnac|rum|port|wine|amarone|calvados|laphroaig|talisker|sherry)\b/]
   ];
   const TAG = {zuur: "zuur", donker: "donker", smaak: "blond"};
+  // brouwerijen die (bijna) alleen zuur bier maken: de brouwerij zegt dan genoeg
+  const SOURBREW = /\b(rodenbach|cantillon|3 fonteinen|drie fonteinen|boon|tilquin|oud beersel|girardin|de cam|hanssens|timmermans|lindemans|mort subite|boerenerf|verhaeghe|vandervelden|de oude cam|bokke)\b/;
   const LBL = Object.fromEntries(FAM.map(f => [f[0], f[1]]));
-  const abvBand = v => { const x = num(v); return isNaN(x) || !x ? "" : x < 6.5 ? "licht" : x < 9 ? "middel" : "zwaar" };
+  const abvBand = v => { if (/\d\s*[–-]\s*\d/.test(String(v || ""))) return ""; const x = num(v); return isNaN(x) || !x ? "" : x < 6.5 ? "licht" : x < 9 ? "middel" : "zwaar" };
   const BAND = {licht: "lichtere bieren (onder 6,5%)", middel: "bieren van 6,5 tot 9%", zwaar: "zware bieren (9% en meer)"};
   const brewKey = b => norm(String(b || "").replace(/\(.*?\)/g, "").replace(/^(brouwerij|brasserie|brewery|abdij|abbaye)\s+/i, ""));
   const feats = b => {
-    const f = new Set(), txt = norm([b.style, b.n, b.d].filter(Boolean).join(" "));
-    FAM.forEach(([k, , re]) => { if (re.test(txt)) f.add("s:" + k) });
+    // stijl en naam bepalen de soort; de beschrijving alleen voor "vatgerijpt" (daar noemt ze soms andere bieren)
+    const f = new Set(), txt = norm([b.style, b.n].filter(Boolean).join(" ")), desc = norm(b.d || "");
+    FAM.forEach(([k, , re]) => { if (re.test(txt) || (k === "vat" && re.test(desc))) f.add("s:" + k) });
+    if (SOURBREW.test(norm(b.b))) f.add("s:zuur");
     (b.t || []).forEach(t => TAG[t] && f.add("s:" + TAG[t]));
     const br = brewKey(b.b); if (br) f.add("b:" + br);
     const a = abvBand(b.abv); if (a) f.add("a:" + a);
@@ -50,14 +54,15 @@
       if (f[0] === "b" && !names.has(f)) names.set(f, String(b.b || "").replace(/\s*\(.*?\)/g, ""));
     }
     const w = new Map();
-    acc.forEach((a, f) => w.set(f, {w: a.sum / (a.n + 1.5), avg: a.tot / a.n, n: a.n}));
+    // één bier is zwak bewijs: halve kracht
+    acc.forEach((a, f) => w.set(f, {w: a.sum / (a.n + 1.5) * (a.n === 1 ? .5 : 1), avg: a.tot / a.n, n: a.n}));
     return cache = {ok: true, n: rated.length, mu, w, names};
   };
   const fmt = x => x.toFixed(1).replace(".", ",");
   const why = (f, x, p) => {
     const t = f.slice(2), k = f[0];
     const what = k === "b" ? (p.names.get(f) || t) : k === "s" ? LBL[t] : BAND[t];
-    const how = `jij geeft gemiddeld ★ ${fmt(x.avg)}${x.n > 1 ? ` (${x.n} bieren)` : ""}`;
+    const how = `jij geeft gemiddeld ★ ${fmt(x.avg)}${x.n > 1 ? ` (${x.n} bieren)` : " (1 bier)"}`;
     return k === "b" ? `${what}: ${how}` : `${what[0].toUpperCase() + what.slice(1)}: ${how}`;
   };
   // match voor één release: null als je ze al dronk, of als het profiel er niets over weet
