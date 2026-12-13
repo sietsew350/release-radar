@@ -318,7 +318,7 @@ b.innerHTML=`<b>${nr+nc}</b>${parts.join(" en ")} sinds je vorige bezoek`;b.hidd
 const setFilter=f=>{F=f;P=1;Q="";const q=document.getElementById("q");if(q)q.value="";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()};
 const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 const setTab=t=>document.querySelectorAll("#tabbar button").forEach(x=>x.setAttribute("aria-current",x.dataset.tab===t));
-const APP_VERSION=32;
+const APP_VERSION=33;
 document.getElementById("appv").textContent="Appversie "+APP_VERSION;
 {const tb=[...document.querySelectorAll(".seg3 button")],mark=t=>tb.forEach(b=>b.setAttribute("aria-pressed",b.dataset.theme===t));mark(document.documentElement.dataset.theme||"auto");tb.forEach(b=>b.addEventListener("click",()=>{const t=rrTheme(b.dataset.theme);try{localStorage.setItem("rr-theme",t)}catch(e){}mark(t);if(typeof draw==="function"&&D)draw()}))}
 fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async j=>{if(!j||j.v===APP_VERSION)return;const k="rr-upd-"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
