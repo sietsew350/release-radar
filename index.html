@@ -121,6 +121,7 @@ body:not([data-view=nieuw]) main>section h2:first-of-type{font-size:clamp(30px,6
 .ksub{margin-top:34px}
 .push{margin:28px 0 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}.push h3{margin:0 0 6px;font-size:16px}.push p{margin:6px 0;font-size:14px;line-height:1.45}.push ol{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.5}.push code{font-size:13px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px}.push textarea{width:100%;height:84px;margin:8px 0;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;color:#222;resize:none}.push .pb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.push .pb button,.push .pb a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}.push .pb .pri{background:#1d1208;color:#fff;border-color:#1d1208}
 .appv{margin-top:22px;text-align:center;opacity:.7}
+.theme{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}.theme span{font:600 14px Inter,sans-serif;color:var(--mut)}.seg3{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px}.seg3 button{font:600 14px Inter,sans-serif;padding:8px 14px;border:0;border-radius:999px;background:none;color:var(--mut);cursor:pointer}.seg3 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 html{overscroll-behavior-y:none}
 .ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:30;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:24px;background:#1d1208;color:#fff;font:600 13px Inter,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;transform:translate(-50%,-80px);opacity:0;pointer-events:none}
 .ptr svg{width:30px;height:30px;flex:none}
@@ -147,6 +148,13 @@ html{overscroll-behavior-y:none}
 .top{background:radial-gradient(120% 90% at 50% 100%,#d9a04a 0%,#c47f22 45%,#93591a 100%);border-bottom-color:#6b4512}
 }
 </style>
+<script>
+/* weergave: automatisch (volgt de iPhone), licht of donker */
+(()=>{const R=[];for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(let i=0;i<rs.length;i++)if(rs[i].media&&/prefers-color-scheme/.test(rs[i].media.mediaText))R.push([sh,i,rs[i].media.mediaText])}
+const M=[...document.querySelectorAll('meta[name="theme-color"]')].map(m=>[m,m.media]);
+window.rrTheme=t=>{if(!/^(auto|light|dark)$/.test(t))t="auto";for(const[sh,i,q]of R){try{sh.cssRules[i].media.mediaText=t==="auto"?q:t==="dark"?"all":"not all"}catch(e){}}for(const[m,q]of M)m.media=t==="auto"?q:(/dark/.test(q)===(t==="dark"))?"all":"not all";document.documentElement.dataset.theme=t;return t};
+let t="auto";try{t=localStorage.getItem("rr-theme")||"auto"}catch(e){}rrTheme(t)})();
+</script>
 </head>
 <body data-view="nieuw">
 <div class="ptr" id="ptr" aria-live="polite"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#eea232"/><circle cx="22" cy="22" r="14" fill="#2b1d12"/><circle cx="22" cy="22" r="11" fill="none" stroke="#e7c983" stroke-width="1.2" stroke-dasharray="2 2.4"/><path d="M22 4v6" stroke="#2b1d12" stroke-width="3" stroke-linecap="round"/></svg><span id="ptrt">Trek om te verversen</span></div>
@@ -161,6 +169,7 @@ html{overscroll-behavior-y:none}
   <h2>Nieuwste drops</h2>
   <div class="grid" id="newest"></div>
   <div class="push" id="push"></div>
+  <div class="theme" role="group" aria-labelledby="themel"><span id="themel">Weergave</span><div class="seg3"><button type="button" data-theme="auto">Automatisch</button><button type="button" data-theme="light">Licht</button><button type="button" data-theme="dark">Donker</button></div></div>
   <p class="small appv" id="appv"></p>
 </div></section>
 <section class="band" style="padding-top:0" id="kalender" data-v="kalender"><div class="wrap">
@@ -306,8 +315,9 @@ b.innerHTML=`<b>${nr+nc}</b>${parts.join(" en ")} sinds je vorige bezoek`;b.hidd
 const setFilter=f=>{F=f;P=1;Q="";const q=document.getElementById("q");if(q)q.value="";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()};
 const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 const setTab=t=>document.querySelectorAll("#tabbar button").forEach(x=>x.setAttribute("aria-current",x.dataset.tab===t));
-const APP_VERSION=23;
+const APP_VERSION=24;
 document.getElementById("appv").textContent="Appversie "+APP_VERSION;
+{const tb=[...document.querySelectorAll(".seg3 button")],mark=t=>tb.forEach(b=>b.setAttribute("aria-pressed",b.dataset.theme===t));mark(document.documentElement.dataset.theme||"auto");tb.forEach(b=>b.addEventListener("click",()=>{const t=rrTheme(b.dataset.theme);try{localStorage.setItem("rr-theme",t)}catch(e){}mark(t);if(typeof draw==="function"&&D)draw()}))}
 fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async j=>{if(!j||j.v===APP_VERSION)return;const k="rr-upd-"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
 try{const ks=await caches.keys();await Promise.all(ks.map(x=>caches.delete(x)));const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update()))}catch(e){}
 location.replace(location.pathname+"?v="+j.v+location.hash)}).catch(()=>{});
