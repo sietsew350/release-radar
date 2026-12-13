@@ -49,3 +49,12 @@ Het tabblad **Kaart** toont pubs, cafés, brouwerijen en drankwinkels rond je lo
 - Je locatie gaat alleen naar die diensten; de app bewaart enkel de laatste plaats en je keuzes op je toestel.
 
 **Lokaal-score (cafés).** Een schatting op 5 uit OpenStreetMap-kenmerken, geen reviews: start 2,5; pub +1, bar −0,5, biertuin +0,5; klassieke naam (café, herberg, inn, arms…) +0,5; keten (brand) −1,5; cocktail/lounge/rooftop −1; real ale of opgegeven bier +0,5; darts/biljart +0,5; open voor 12u +0,25; historisch +0,25. Afgerond op 0,5, tussen 1 en 5. Standaard gesorteerd op "Meest lokaal"; tik voor de echte Google-reviews. Zocht je de vorige keer rond je locatie en is locatie toegestaan, dan ververst de tab je positie bij openen.
+
+## Past bij jou
+`match.js` leert uit je eigen scores in het proefrek (minstens 3 gescoorde bieren) welke stijlfamilies (zuur, donker, blond/IPA, vatgerijpt), brouwerijen en sterktes je hoger of lager scoort dan je gemiddelde. Elke release die je nog niet dronk krijgt een match in procent met de redenen ("Pleit ervoor / ertegen"), en in Alles kun je sorteren op "Past bij jou". Alles wordt op het toestel berekend.
+
+## Kelderadvies
+In "In huis" staat een overzicht: nu drinken, op dronk, laten liggen, zonder advies. Volgorde van bronnen: je eigen jaartallen, dan de bewaartekst van brouwerij/shop, dan een vuistregel per soort bier (hoppig vers; fruitlambiek ~5 jaar; geuze/lambiek ~20 jaar; zwaar/donker/vatgerijpt beter na 1 jaar, ~8 jaar; tripel/dubbel/blond ~3 jaar). Vuistregels staan altijd als "vuistregel" aangeduid.
+
+## Kroegentocht en bewaarde plaatsen
+In "In de buurt" kies je cafés met "+ Kroegentocht" of laat je de 4 meest lokale cafés (3 sterren of meer) binnen 1,5 km voorstellen. De stops worden dichtstbijzijnde-eerst geordend en openen als wandelroute in Google Maps (max. 9 stops). De laatste 6 opgezochte plaatsen worden met hun lijst bewaard (`rr-nearsaved`) en werken ook zonder bereik.

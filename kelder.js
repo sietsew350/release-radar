@@ -54,16 +54,47 @@
   const WORDS = {een: 1, twee: 2, drie: 3, vier: 4, vijf: 5, zes: 6, zeven: 7, acht: 8, negen: 9, tien: 10, vijftien: 15, twintig: 20};
   // voorstel uit de tekst van de brouwerij, bv. "tot 5 jaar" of "nog tien jaar"
   const suggest = b => { const m = String(b.keep || "").toLowerCase().match(/(\d+|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|vijftien|twintig)\s*jaar/); if (!m) return null; const n = /\d/.test(m[1]) ? +m[1] : WORDS[m[1]]; const y = +(String(b.date || "").slice(0, 4)) || YEAR; return {z: y + n, sug: true} };
-  const keepOf = b => { const k = KEEP[b.id]; return k && (k.a || k.z) ? k : suggest(b) };
+  // vuistregel per soort bier, als er niets ingevuld is en de brouwerij niets zegt
+  const RULES = [
+    [/\b(ipa|neipa|dipa|pale ale|hop|hoppy|pils|pilsner|lager|wit|witbier|session)\b/, y => ({z: y}), "Hoppige en lichte bieren drink je best vers: de hop vervaagt binnen enkele maanden."],
+    [/\b(kriek|framboos|framboise|fruit|airelle|coing|pruim|druif|cassis|mango|abrikoos)\b/, y => ({z: y + 5}), "Bij fruitlambiek vervaagt het fruit na enkele jaren; de zuurte blijft."],
+    [/\b(geuze|gueuze|lambi(c|ek)|oud bruin|oudbruin|flanders|vlaams rood|rodenbach|foeder|zuur)\b/, y => ({z: y + 20}), "Oude geuze en lambiek kunnen in een koele kelder tot 20 jaar mee."],
+    [/\b(quadrupel|quad|barley ?wine|imperial|stout|abt|barrel|oak|vat|whisky|whiskey|bourbon|cognac|armagnac|amarone|grand cru|reserva|donker)\b/, y => ({a: y + 1, z: y + 8}), "Zware, donkere en vatgerijpte bieren worden vaak beter na een jaar en blijven zo'n 5 à 10 jaar goed."],
+    [/\b(tripel|triple|dubbel|blond|blonde|saison|bruin|amber|kerst|noel)\b/, y => ({z: y + 3}), "Tripels, dubbels en blonde bieren drink je best binnen 2 à 3 jaar."]
+  ];
+  const TAGTXT = {zuur: "zuur", donker: "donker"};
+  const rule = b => {
+    const txt = norm([b.style, b.n, ...(b.t || []).map(t => TAGTXT[t] || "")].join(" ")), y = +(String(b.date || b.added || "").slice(0, 4)) || YEAR;
+    let hit = RULES.find(r => r[0].test(txt));
+    if (!hit && num(b.abv) >= 9.5) hit = RULES[3];
+    return hit ? Object.assign(hit[1](y), {sug: true, why: hit[2], src: "vuistregel"}) : null;
+  };
+  const keepOf = b => { const k = KEEP[b.id]; if (k && (k.a || k.z)) return Object.assign({src: "jij", why: "Zelf ingevuld."}, k); const s = suggest(b); if (s) return Object.assign(s, {src: "brouwerij", why: `Volgens de brouwerij of shop: ${b.keep}`}); return rule(b) };
   const status = b => {
     const k = keepOf(b); if (!k) return null;
-    if (k.z && k.z < YEAR) return {c: "over", t: `Over zijn best (${k.z})`};
-    if (k.z && k.z === YEAR) return {c: "now", t: "Drink dit jaar"};
-    if (k.a && k.a > YEAR) return {c: "wait", t: `Nog bewaren tot ${k.a}`};
-    return {c: "ok", t: k.z ? `Op dronk · best tot ${k.z}` : "Op dronk"};
+    const x = {src: k.src, why: k.why};
+    if (k.z && k.z < YEAR) return Object.assign(x, {c: "over", t: `Over zijn best (${k.z})`});
+    if (k.z && k.z === YEAR) return Object.assign(x, {c: "now", t: "Drink dit jaar"});
+    if (k.a && k.a > YEAR) return Object.assign(x, {c: "wait", t: `Nog bewaren tot ${k.a}`});
+    return Object.assign(x, {c: "ok", t: k.z ? `Op dronk · best tot ${k.z}` : "Op dronk"});
+  };
+  // kelderadvies: alle flessen in huis per groep, dringendste eerst
+  const advice = huis => {
+    const g = {now: [], ok: [], wait: [], none: []};
+    huis.forEach((b, i) => { const st = status(b); if (!st) g.none.push([b, i, st]); else (st.c === "over" || st.c === "now" ? g.now : g[st.c]).push([b, i, st]) });
+    const zz = ([b]) => (keepOf(b) || {}).z || 9999, aa = ([b]) => (keepOf(b) || {}).a || 0;
+    g.now.sort((x, y) => zz(x) - zz(y)); g.ok.sort((x, y) => zz(x) - zz(y)); g.wait.sort((x, y) => aa(x) - aa(y));
+    return g;
+  };
+  const adviceSheet = () => {
+    const M = all(), huis = [...M.values()].filter(b => cnt(b.id) > 0), g = advice(huis);
+    const SRC = {jij: "jouw jaartallen", brouwerij: "brouwerij of shop", vuistregel: "vuistregel"};
+    const sec = (t, sub, l) => l.length ? `<section class="adv"><h4>${t} <small>${l.length}</small></h4>${sub ? `<p class="note">${sub}</p>` : ""}${l.map(([b, , st]) => `<button class="adv-it" data-a="det" data-id="${esc(b.id)}"><span><b>${esc(b.n)}</b><small>${esc(b.b || "")}${cnt(b.id) > 1 ? ` · ${cnt(b.id)} flessen` : ""}</small>${st ? `<small class="adv-why">${esc(SRC[st.src] || "")}: ${esc(st.why || "")}</small>` : ""}</span>${st ? `<span class="kp ${st.c}">${esc(st.t)}</span>` : ""}</button>`).join("")}</section>` : "";
+    open(`<h3>Kelderadvies ${YEAR}</h3><p class="note">Wat je dit jaar best opdrinkt, wat op dronk is en wat nog mag liggen. Waar jij of de brouwerij niets invulde, geldt een vuistregel per soort bier: tik op een fles om zelf jaren in te vullen.</p>
+${sec("Nu drinken", "Op zijn best dit jaar of al voorbij zijn best.", g.now)}${sec("Op dronk", "Lekker nu, en het mag nog even liggen.", g.ok)}${sec("Laten liggen", "Wordt nog beter.", g.wait)}${sec("Zonder advies", "Geen jaartallen en de soort bier is niet te herkennen. Tik om ze in te vullen.", g.none)}`);
   };
   const kbadge = b => { const st = status(b); return st ? `<span class="kp ${st.c}">${esc(st.t)}</span>` : "" };
-  const keepEdit = b => { const k = KEEP[b.id] || {}, sg = suggest(b); return `<p class="note">Bewaren</p>${b.keep ? `<p class="kt">Volgens de brouwerij of shop: ${esc(b.keep)}</p>` : ""}<div class="two kin"><label>Op dronk vanaf<input type="number" inputmode="numeric" min="1990" max="2100" placeholder="jaar" data-keep="a" data-id="${esc(b.id)}" value="${k.a || ""}"></label><label>Op zijn best tot<input type="number" inputmode="numeric" min="1990" max="2100" placeholder="${sg ? sg.z : "jaar"}" data-keep="z" data-id="${esc(b.id)}" value="${k.z || ""}"></label></div>` };
+  const keepEdit = b => { const k = KEEP[b.id] || {}, sg = suggest(b) || rule(b), st = status(b); return `<p class="note">Bewaren</p>${b.keep ? `<p class="kt">Volgens de brouwerij of shop: ${esc(b.keep)}</p>` : ""}${st && st.src === "vuistregel" ? `<p class="kt">${kbadge(b)} Vuistregel: ${esc(st.why)} Vul hieronder zelf jaren in als je het beter weet.</p>` : ""}<div class="two kin"><label>Op dronk vanaf<input type="number" inputmode="numeric" min="1990" max="2100" placeholder="${sg && sg.a ? sg.a : "jaar"}" data-keep="a" data-id="${esc(b.id)}" value="${k.a || ""}"></label><label>Op zijn best tot<input type="number" inputmode="numeric" min="1990" max="2100" placeholder="${sg ? sg.z : "jaar"}" data-keep="z" data-id="${esc(b.id)}" value="${k.z || ""}"></label></div>` };
 
   // ---------- cijfers ----------
   const TAGSTYLE = {zuur: "Zuur", donker: "Donker", smaak: "Speciale smaak"};
@@ -99,7 +130,8 @@
       else {
         if (CUR >= huis.length) CUR = huis.length - 1;
         const urgent = huis.map((b, i) => [b, i, status(b)]).filter(([, , st]) => st && (st.c === "now" || st.c === "over"));
-        if (urgent.length) h += `<div class="kban"><b>${urgent.length === 1 ? "Deze fles is op zijn best" : "Deze flessen zijn op hun best"}</b>${urgent.map(([b, i, st]) => `<button data-i="${i}" class="kgo">${esc(b.n)} <span class="kp ${st.c}">${esc(st.t)}</span></button>`).join("")}</div>`;
+        const grp = advice(huis);
+        h += `<div class="kban"><div class="kban-h"><b>Kelderadvies</b><button class="kmore" data-a="advies">Bekijk alles</button></div><div class="kcount">${[["now", "nu drinken", grp.now.length], ["ok", "op dronk", grp.ok.length], ["wait", "laten liggen", grp.wait.length]].filter(x => x[2]).map(([c, l, n]) => `<span class="kp ${c}">${n} ${l}</span>`).join("")}${grp.none.length ? `<span class="kp none">${grp.none.length} zonder advies</span>` : ""}</div>${urgent.map(([b, i, st]) => `<button data-i="${i}" class="kgo">${esc(b.n)} <span class="kp ${st.c}">${esc(st.t)}</span></button>`).join("")}</div>`;
         h += `<div class="rack">${huis.map((b, i) => `<button class="cub${i === CUR ? " on" : ""}" data-i="${i}" aria-label="${esc(b.n)}">${bottle(b, "c" + i)}${cnt(b.id) > 1 ? `<span class="n">×${cnt(b.id)}</span>` : ""}${(st => st && (st.c === "now" || st.c === "over") ? `<span class="kdot" aria-hidden="true"></span>` : "")(status(b))}</button>`).join("")}</div>
 <div class="car" id="car">${huis.map((b, i) => `<article class="slide" data-i="${i}"><div class="scene"><div class="arch"></div><span class="candle l"></span><span class="candle r"></span>${bottle(b, "s" + i, "bottle")}${photo(b)}<div class="plank"></div></div>
 <div class="info"><span class="br">${esc(b.b || "")}</span><h3>${esc(b.n)}</h3>${pills(b)}${kbadge(b)}
@@ -317,6 +349,7 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
     const a = t.dataset.a, id = t.dataset.id; if (!a || !(t.closest("#kelderapp") || t.closest(".sheet"))) return;
     if (a === "add") addMenu(); else if (a === "close") close(); else if (a === "scan") scan(); else if (a === "form") { stopScan(); form() } else if (a === "untappd") untappd(); else if (a === "look") lookForm(t);
     else if (a === "more") { CAPN += 120; render() }
+    else if (a === "advies") adviceSheet();
     else if (a === "det") details(id);
     else if (a === "plus") { got[id] = cnt(id) + 1; refresh(); if (!sheet.hidden) details(id) }
     else if (a === "min") { const c = cnt(id) - 1; if (c > 0) got[id] = c; else if (confirm("Laatste fles: uit je kelder halen?")) delete got[id]; refresh() }

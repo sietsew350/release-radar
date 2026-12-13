@@ -1,5 +1,5 @@
 // Release Radar service worker: app shell offline, data always fresh when online.
-const VERSION = "rr-v28";
+const VERSION = "rr-v29";
 const SHELL = ["./", "index.html"];
 
 self.addEventListener("install", e => {

@@ -69,6 +69,9 @@ a{color:inherit}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px}.tools input,.tools select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:15px Inter,sans-serif;background:#fff;color:var(--ink)}.tools input{flex:1 1 220px}.tools select{flex:0 1 220px}
 .got{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}.got[aria-pressed=true]{border-color:var(--ok);color:var(--ok);background:#eef6f0}
 .kc .gk{border-color:#b9dcc4;color:var(--ok);background:#eef6f0}
+.kc .mt{border-color:#e6c690;color:#8a5a12;background:#fdf3e1;font-weight:600}.kc .mt.hi{border-color:#2f7d4a;color:#fff;background:#2f7d4a}.kc .mt.lo{font-weight:400;color:var(--mut);background:transparent}
+.why{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:10px 12px;margin:8px 0}.why b{font-size:14px}.why p{margin:4px 0 0!important;font-size:13px!important}.why small{display:block;margin-top:4px;font-size:11.5px;color:var(--mut)}
+@media (prefers-color-scheme:dark){.kc .mt{background:#3a2a10;border-color:#6b4f1f;color:#f2c879}.kc .mt.hi{background:#2f7d4a;color:#fff}.kc .mt.lo{background:transparent;color:var(--mut)}}
 .shops{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}.shops a{font-weight:500}
 .kc .pdn{border-color:#b9dcc4;color:var(--ok);background:#eef6f0}.kc .pup{border-color:#e9b9c2;color:var(--red);background:#fdf1f3}.ph{font-size:14px!important;color:var(--mut)}.ph b{color:var(--ink);font-weight:600}
 .gsb{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;z-index:25;width:44px;height:44px;border-radius:22px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.88);color:#1d1208;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 2px 8px rgba(0,0,0,.12)}
@@ -203,7 +206,7 @@ let t="auto";try{t=localStorage.getItem("rr-theme")||"auto"}catch(e){}rrTheme(t)
     <button data-f="ltd" aria-pressed="false">Limited</button>
     <button data-f="lijst" aria-pressed="false">Mijn lijst</button>
   </div>
-  <div class="tools"><input id="q" type="search" placeholder="Zoek bier of brouwerij" aria-label="Zoek bier of brouwerij"><select id="sort" aria-label="Sorteer"><option value="new">Nieuwste eerst</option><option value="price">Prijs: laag naar hoog</option><option value="abv">Alcohol: hoog naar laag</option><option value="ut">Untappd-score</option></select></div>
+  <div class="tools"><input id="q" type="search" placeholder="Zoek bier of brouwerij" aria-label="Zoek bier of brouwerij"><select id="sort" aria-label="Sorteer"><option value="new">Nieuwste eerst</option><option value="price">Prijs: laag naar hoog</option><option value="abv">Alcohol: hoog naar laag</option><option value="ut">Untappd-score</option><option value="fit">Past bij jou</option></select></div>
   <p class="count" id="count"></p>
   <div class="list" id="grid"></div>
   <nav class="pager" id="pager" aria-label="Pagina's"></nav>
@@ -245,6 +248,7 @@ const shopHtml=r=>{let o="";
 const card=r=>`<article class="card" id="r-${esc(r.id)}">
 <div class="hd"><span>${esc(r.b)}${NEWID.has(r.id)?` <span class="nw">Nieuw</span>`:""}</span><span class="dt">${esc(r.dateLabel)}</span></div>
 <h3>${esc(r.n)}</h3>
+${(m=>m?`<span class="kc"><span class="${mtCls(m)}">Past bij jou ${m.pct}%</span></span>`:"")(MT(r))}
 ${specs(r)}
 <span class="stock ${stockCls(r.stock)}">${esc(r.stock)}</span>
 <p>${esc(r.d)}</p>
@@ -268,11 +272,14 @@ let PH={};
 const trend=r=>{const h=PH[r.id];if(!h||h.length<2)return null;const a=h[h.length-2][1],b=h[h.length-1][1];if(!a||a===b)return null;return {d:b-a,pct:Math.round((b-a)/a*100),from:h[h.length-2]}};
 const eur=x=>"€"+x.toFixed(2).replace(".",",");
 const priceHist=r=>{const h=PH[r.id];if(!h||h.length<2)return"";return `<p class="ph">Prijsverloop: ${h.slice(-5).map(x=>`${esc(dfmt(x[0]))} <b>${esc(eur(x[1]))}</b>`).join(" → ")}</p>`};
-const chips=r=>{const c=[];if(NEWID.has(r.id))c.push(`<span class="nw">Nieuw</span>`);const tr=trend(r);if(tr)c.push(`<span class="${tr.d<0?"pdn":"pup"}">${tr.d<0?"▼":"▲"} ${esc(eur(Math.abs(tr.d)))} ${tr.d<0?"goedkoper":"duurder"}</span>`);if(got[r.id])c.push(`<span class="gk">In kelder</span>`);if(drunk[r.id])c.push(`<span class="gk">Gedronken</span>`);if(ok(r.abv))c.push(esc(r.abv));if(ok(r.vol))c.push(esc(r.vol));if(ok(r.ut))c.push("★ "+esc(r.ut));(r.t||[]).forEach(t=>TL[t]&&c.push(`<span class="${t==="ltd"?"lt":""}">${TL[t]}</span>`));return c.length?`<span class="kc">${c.map(x=>x.startsWith("<span")?x:`<span>${x}</span>`).join("")}</span>`:""};
+const MT=r=>window.RRX?RRX.match(r):null;
+const mtCls=m=>m.pct>=70?"mt hi":m.pct<45?"mt lo":"mt";
+const whyHtml=r=>{const m=MT(r);if(!m)return"";return `<div class="why"><b>Past bij jou: ${m.pct}%</b>${m.up.length?`<p>Pleit ervoor: ${m.up.slice(0,3).map(esc).join("; ")}</p>`:""}${m.down.length?`<p>Pleit ertegen: ${m.down.slice(0,2).map(esc).join("; ")}</p>`:""}<small>Geschat uit je eigen scores in het proefrek.</small></div>`};
+const chips=r=>{const c=[];const m=MT(r);if(m)c.push(`<span class="${mtCls(m)}">Past bij jou ${m.pct}%</span>`);if(NEWID.has(r.id))c.push(`<span class="nw">Nieuw</span>`);const tr=trend(r);if(tr)c.push(`<span class="${tr.d<0?"pdn":"pup"}">${tr.d<0?"▼":"▲"} ${esc(eur(Math.abs(tr.d)))} ${tr.d<0?"goedkoper":"duurder"}</span>`);if(got[r.id])c.push(`<span class="gk">In kelder</span>`);if(drunk[r.id])c.push(`<span class="gk">Gedronken</span>`);if(ok(r.abv))c.push(esc(r.abv));if(ok(r.vol))c.push(esc(r.vol));if(ok(r.ut))c.push("★ "+esc(r.ut));(r.t||[]).forEach(t=>TL[t]&&c.push(`<span class="${t==="ltd"?"lt":""}">${TL[t]}</span>`));return c.length?`<span class="kc">${c.map(x=>x.startsWith("<span")?x:`<span>${x}</span>`).join("")}</span>`:""};
 const row=r=>`<details class="it${NEWID.has(r.id)?" isnew":""}" id="r-${esc(r.id)}"><summary>${seal(r.b)}<span><span class="nm">${esc(r.n)}</span><br><span class="sub">${esc(r.b)} · ${esc(r.dateLabel)}</span>${chips(r)}</span><span class="rt"><b>${esc(r.price)}</b><span class="${"stock-t "+stockCls(r.stock)}">${esc(r.stock)}</span></span></summary>
-<div class="det">${specs(r)}<p>${esc(r.d)}</p>${r.keep?`<p class="keep">Bewaren: ${esc(r.keep)}</p>`:""}${priceHist(r)}${shopHtml(r)}<div class="row">${favBtn(r)}${gotBtn(r)}${drkBtn(r)}</div>${r.checked?`<p class="chk">Gecontroleerd op ${esc(dfmt(r.checked))}</p>`:""}</div></details>`;
+<div class="det">${specs(r)}${whyHtml(r)}<p>${esc(r.d)}</p>${r.keep?`<p class="keep">Bewaren: ${esc(r.keep)}</p>`:""}${priceHist(r)}${shopHtml(r)}<div class="row">${favBtn(r)}${gotBtn(r)}${drkBtn(r)}</div>${r.checked?`<p class="chk">Gecontroleerd op ${esc(dfmt(r.checked))}</p>`:""}</div></details>`;
 const _unused=r=>`<div class="row"><button class="fav" data-id="${esc(r.id)}" aria-pressed="${!!fav[r.id]}">${fav[r.id]?"Op mijn lijst":"Op mijn lijst zetten"}</button></div></article>`;
-const SORT={new:(a,b)=>a.date<b.date?1:-1,price:(a,b)=>(isNaN(num(a.price))?1e9:num(a.price))-(isNaN(num(b.price))?1e9:num(b.price)),abv:(a,b)=>(num(b.abv)||0)-(num(a.abv)||0),ut:(a,b)=>(num(b.ut)||0)-(num(a.ut)||0)};
+const SORT={new:(a,b)=>a.date<b.date?1:-1,price:(a,b)=>(isNaN(num(a.price))?1e9:num(a.price))-(isNaN(num(b.price))?1e9:num(b.price)),abv:(a,b)=>(num(b.abv)||0)-(num(a.abv)||0),ut:(a,b)=>(num(b.ut)||0)-(num(a.ut)||0),fit:(a,b)=>((MT(b)||{pct:-1}).pct-(MT(a)||{pct:-1}).pct)||(a.date<b.date?1:-1)};
 const render=()=>{const l=D.releases.filter(pass).sort(SORT[S]),pages=Math.max(1,Math.ceil(l.length/PER));if(P>pages)P=pages;
 document.getElementById("count").textContent=l.length+(l.length===1?" bier":" bieren")+(pages>1?` · pagina ${P} van ${pages}`:"");
 grid.innerHTML=l.length?l.slice((P-1)*PER,P*PER).map(row).join(""):'<p class="empty" style="padding:14px">Niets gevonden. Probeer een andere zoekterm of filter.</p>';
@@ -311,7 +318,7 @@ b.innerHTML=`<b>${nr+nc}</b>${parts.join(" en ")} sinds je vorige bezoek`;b.hidd
 const setFilter=f=>{F=f;P=1;Q="";const q=document.getElementById("q");if(q)q.value="";document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));render()};
 const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 const setTab=t=>document.querySelectorAll("#tabbar button").forEach(x=>x.setAttribute("aria-current",x.dataset.tab===t));
-const APP_VERSION=28;
+const APP_VERSION=29;
 document.getElementById("appv").textContent="Appversie "+APP_VERSION;
 {const tb=[...document.querySelectorAll(".seg3 button")],mark=t=>tb.forEach(b=>b.setAttribute("aria-pressed",b.dataset.theme===t));mark(document.documentElement.dataset.theme||"auto");tb.forEach(b=>b.addEventListener("click",()=>{const t=rrTheme(b.dataset.theme);try{localStorage.setItem("rr-theme",t)}catch(e){}mark(t);if(typeof draw==="function"&&D)draw()}))}
 fetch("version.json",{cache:"no-store"}).then(r=>r.json()).then(async j=>{if(!j||j.v===APP_VERSION)return;const k="rr-upd-"+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");
@@ -400,5 +407,6 @@ el.classList.remove("spin");setTimeout(()=>{busy=false;hide()},900)},{passive:tr
 <script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}});addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))}</script>
 <script src="kelder.js"></script>
 <script src="kaart.js"></script>
+<script src="match.js"></script>
 </body>
 </html>
