@@ -64,3 +64,8 @@ In "In de buurt" kies je cafés met "+ Kroegentocht" of laat je de 4 meest lokal
 
 ## Extra gegevens per café (gratis bronnen)
 Uit OpenStreetMap: terras/biertuin, open haard, honden welkom, sport op tv, livemuziek, rolstoel, eten, telefoon, Facebook/Instagram, website en wanneer de uren laatst nagekeken zijn (`check_date`). Open haard, honden welkom en sport op tv tellen licht mee in de lokaal-score. Cafés met een Wikidata-koppeling krijgen via Wikidata een foto (Wikimedia Commons) en een Wikipedia-link. "Op tap (Untappd)" opent de zoekpagina voor de zaak op Untappd.
+
+## Foto van het etiket
+Bij **Bier toevoegen → Foto van het etiket** leest de app de tekst op het etiket met [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache-2.0). De herkenning draait op het toestel zelf en is gratis. De bestanden staan in `vendor/tesseract/` en worden pas geladen bij de eerste foto (ongeveer 7 MB, daarna uit de cache).
+De gelezen tekst wordt vergeleken met je eigen bieren en de releaselijst, en opgezocht in Wikidata en Open Food Facts. De app toont "Bedoel je…?" met de beste kandidaten. Alcohol en inhoud worden alleen overgenomen als ze echt op het etiket staan. Je foto wordt als kleine fles-foto bewaard als er geen andere foto gevonden wordt.
+Sierlijke of gebogen letters lukken niet altijd. Dan kan je de gelezen tekst als naam gebruiken, een nieuwe foto nemen of de streepjescode scannen.

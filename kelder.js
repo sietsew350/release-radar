@@ -1,5 +1,5 @@
 /* Mijn kelder: rekken met flessen (swipen), proefrek met alles wat je dronk,
-   toevoegen via streepjescode (Open Food Facts) of zelf invullen, en import van Untappd-check-ins.
+   toevoegen via een foto van het etiket (tekstherkenning op het toestel), streepjescode (Open Food Facts) of zelf invullen, en import van Untappd-check-ins.
    Alles wordt lokaal op het toestel bewaard (localStorage). */
 (() => {
   const RR = window.RR; if (!RR) return;
@@ -43,7 +43,8 @@
   let IMG = {};
   fetch("data/images.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(j => { IMG = j || {}; if (RR.D) render() }).catch(() => {});
   const picOf = b => IMG[b.id] || b.img || "";
-  const photo = b => picOf(b) ? `<div class="photo"><img src="${esc(RR.safeUrl(picOf(b)))}" alt="Foto van ${esc(b.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>` : "";
+  const picSrc = u => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u) ? u : RR.safeUrl(u);
+  const photo = b => picOf(b) ? `<div class="photo"><img src="${esc(picSrc(picOf(b)))}" alt="Foto van ${esc(b.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>` : "";
   // foto laadt niet: weghalen, dan blijft de getekende fles zichtbaar
   document.addEventListener("error", e => { const t = e.target; if (t && t.tagName === "IMG" && t.closest) { const w = t.closest(".photo,.dphoto"); if (w) w.remove() } }, true);
 
@@ -161,10 +162,12 @@ ${sec("Nu drinken", "Op zijn best dit jaar of al voorbij zijn best.", g.now)}${s
   // ---------- bladen ----------
   const sheet = document.createElement("div"); sheet.className = "sheet"; sheet.hidden = true; document.body.appendChild(sheet);
   const open = html => { sheet.innerHTML = `<div class="sh" role="dialog" aria-modal="true"><button class="x" data-a="close" aria-label="Sluiten">✕</button>${html}</div>`; sheet.hidden = false };
-  const close = () => { stopScan(); sheet.hidden = true; sheet.innerHTML = "" };
+  let OCRRUN = 0;
+  const close = () => { stopScan(); OCRRUN++; sheet.hidden = true; sheet.innerHTML = "" };
   sheet.addEventListener("click", e => { if (e.target === sheet) close() });
 
   const addMenu = () => open(`<h3>Bier toevoegen</h3><div class="opt">
+<button data-a="photo">Foto van het etiket<span>De app leest de tekst op het etiket en zoekt het bier op</span></button>
 <button data-a="scan">Streepjescode scannen<span>Richt je camera op de barcode van de fles</span></button>
 <button data-a="form">Zelf invullen<span>Voor bieren zonder barcode of die niet gevonden worden</span></button>
 <button data-a="untappd">Untappd-check-ins importeren<span>Met je export uit Untappd (CSV- of JSON-bestand)</span></button></div>`);
@@ -197,7 +200,7 @@ ${pre.id ? "" : `<label class="chk"><input type="checkbox" name="huis" ${pre.dri
   const details = id => {
     const b = all().get(id); if (!b) return; const d = drunk[id];
     const stars = d ? `<p class="note">Jouw score</p><div class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-a="star" data-id="${esc(id)}" data-s="${i}" class="${d.s && num(d.s) >= i - .25 ? "on" : ""}" aria-label="${i} ster">★</button>`).join("")}</div>` : "";
-    open(`<div class="det2">${picOf(b) ? `<div class="dphoto"><img src="${esc(RR.safeUrl(picOf(b)))}" alt="" referrerpolicy="no-referrer" decoding="async"></div>` : ""}<h3>${esc(b.n)}</h3><dl>
+    open(`<div class="det2">${picOf(b) ? `<div class="dphoto"><img src="${esc(picSrc(picOf(b)))}" alt="" referrerpolicy="no-referrer" decoding="async"></div>` : ""}<h3>${esc(b.n)}</h3><dl>
 ${b.b ? `<dt>Brouwerij</dt><dd>${esc(b.b)}</dd>` : ""}${RR.ok(b.style) ? `<dt>Stijl</dt><dd>${esc(b.style)}</dd>` : ""}${RR.ok(b.abv) ? `<dt>Alcohol</dt><dd>${esc(b.abv)}</dd>` : ""}${RR.ok(b.vol) ? `<dt>Inhoud</dt><dd>${esc(b.vol)}</dd>` : ""}${b.ibu ? `<dt>Bitterheid</dt><dd>${esc(b.ibu)} IBU</dd>` : ""}${b.rt ? `<dt>Score</dt><dd>${esc(String(b.rt).replace(".", ","))} / 5${b.rs ? ` op ${esc(b.rs)}` : ""}${b.rn ? ` <small>(${Number(b.rn).toLocaleString("nl-BE")} beoordelingen)</small>` : ""}</dd>` : ""}${b.ut ? `<dt>Untappd</dt><dd><a href="https://untappd.com/beer/${esc(b.ut)}" target="_blank" rel="noopener">Bekijk op Untappd</a></dd>` : ""}
 <dt>In huis</dt><dd>${cnt(id)} ${cnt(id) === 1 ? "fles" : "flessen"}</dd>
 ${d ? `<dt>Gedronken</dt><dd>${d.d ? new Date(d.d + "T12:00:00").toLocaleDateString("nl-BE", {day: "numeric", month: "long", year: "numeric"}) : "ja"}${d.c > 1 ? ` · ${d.c} keer` : ""}${d.src === "untappd" ? " · uit Untappd" : ""}</dd>` : ""}
@@ -226,7 +229,7 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
     try { await loadZX(); const r = new ZXing.BrowserMultiFormatReader(); const url = URL.createObjectURL(file); const res = await r.decodeFromImageUrl(url); URL.revokeObjectURL(url); stopScan(); lookup(res.getText()) }
     catch (e) { if (m) m.textContent = "Geen barcode gevonden op de foto. Probeer van dichterbij, of vul het bier zelf in." }
   };
-  const lookup = async code => {
+  const lookup = async (code, add = {}) => {
     open(`<h3>Opzoeken…</h3><p class="msg">Barcode ${esc(code)} opzoeken…</p>`);
     const known = beers.find(b => b.ean === code); if (known) { details(known.id); return }
     let pre = {ean: code}, src = [];
@@ -239,10 +242,12 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
         src.push("Open Food Facts");
       }
     } catch (e) {}
+    const addIn = p => { for (const k of ["abv", "vol"]) if (!p[k] && add[k]) p[k] = add[k]; if (add.img && !(p.x && p.x.img)) p.x = {...(p.x || {}), img: add.img}; return p };
+    addIn(pre);
     if (!pre.n) { form({...pre, note: src.length ? "Gevonden zonder naam. Vul de naam in en tik op Gegevens opzoeken." : `Barcode ${code} staat niet in Open Food Facts. Vul de naam in en tik op Gegevens opzoeken, of vul alles zelf in.`}); return }
     open(`<h3>Opzoeken…</h3><p class="msg">${esc(pre.n)} gevonden. Stijl, alcohol en meer opzoeken…</p>`);
     const more = await enrich(pre);
-    form({...more.pre, note: noteFor(src.concat(more.src))});
+    form({...addIn(more.pre), note: noteFor(src.concat(more.src))});
   };
 
   // ---------- gegevens aanvullen (alleen lege velden; niets verzinnen) ----------
@@ -314,6 +319,149 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
   };
   const noteFor = src => src.length ? `Gevonden via ${src.join(" en ")}. Controleer de gegevens en tik op Bewaren.` : "Niets extra gevonden. Vul aan wat je weet en tik op Bewaren.";
 
+  // ---------- foto van het etiket: tekstherkenning op het toestel zelf (Tesseract, gratis) ----------
+  const abs = p => new URL(p, location.href).href;
+  const loadJS = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s) });
+  let TW = null, OCRLOG = null;
+  const ocrWorker = async () => {
+    if (!window.Tesseract) await loadJS("vendor/tesseract/tesseract.min.js");
+    if (!TW) TW = Tesseract.createWorker("eng", 1, {workerPath: abs("vendor/tesseract/worker.min.js"), corePath: abs("vendor/tesseract/core"), langPath: abs("vendor/tesseract/lang"), logger: m => OCRLOG && OCRLOG(m)})
+      .then(async w => { await w.setParameters({tessedit_pageseg_mode: "11"}); return w });
+    try { return await TW } catch (e) { TW = null; throw e }
+  };
+  const pickPhoto = () => {
+    const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.hidden = true;
+    i.addEventListener("change", () => { const f = i.files && i.files[0]; i.remove(); if (f) readLabel(f) });
+    document.body.appendChild(i); i.click();
+  };
+  const loadImg = async file => {
+    try { return await createImageBitmap(file, {imageOrientation: "from-image"}) } catch (e) {}
+    const url = URL.createObjectURL(file);
+    try { const im = new Image(); im.src = url; await im.decode(); return im } finally { setTimeout(() => URL.revokeObjectURL(url), 1000) }
+  };
+  // verkleinen, grijs maken en het contrast uitrekken: dat leest beter
+  const prep = async file => {
+    const im = await loadImg(file), W = im.width, H = im.height, k = Math.min(1, 1800 / Math.max(W, H));
+    const c = document.createElement("canvas"); c.width = Math.round(W * k); c.height = Math.round(H * k);
+    const g = c.getContext("2d", {willReadFrequently: true}); g.drawImage(im, 0, 0, c.width, c.height);
+    const t = document.createElement("canvas"), tk = Math.min(1, 320 / Math.max(W, H)); t.width = Math.round(W * tk); t.height = Math.round(H * tk);
+    t.getContext("2d").drawImage(im, 0, 0, t.width, t.height);
+    const thumb = t.toDataURL("image/jpeg", .72);
+    const d = g.getImageData(0, 0, c.width, c.height), px = d.data, hist = new Uint32Array(256), n = px.length / 4;
+    for (let i = 0; i < px.length; i += 4) { const y = (px[i] * 299 + px[i + 1] * 587 + px[i + 2] * 114) / 1000 | 0; px[i] = y; hist[y]++ }
+    let lo = 0, hi = 255, acc = 0; for (; lo < 255 && (acc += hist[lo]) < n * .02; lo++); acc = 0; for (; hi > 0 && (acc += hist[hi]) < n * .02; hi--);
+    const span = Math.max(30, hi - lo);
+    for (let i = 0; i < px.length; i += 4) { const v = Math.max(0, Math.min(255, (px[i] - lo) * 255 / span)); px[i] = px[i + 1] = px[i + 2] = v }
+    g.putImageData(d, 0, 0);
+    return {c, thumb};
+  };
+  // wat op het etiket staat: alcohol en inhoud (alleen als het er echt staat)
+  const labelFacts = txt => {
+    const f = {}, t = txt.replace(/[Oo](?=[.,]?\d*\s*%)/g, "0");
+    const a = t.match(/(\d{1,2}(?:[.,]\d{1,2})?)\s*%\s*(?:vol|alc|abv)/i) || t.match(/(?:alc|abv)[^\d]{0,8}(\d{1,2}(?:[.,]\d{1,2})?)\s*%/i) || t.match(/(\d{1,2}[.,]\d{1,2})\s*%/);
+    if (a) { const v = parseFloat(a[1].replace(",", ".")); if (v >= .5 && v <= 20) f.abv = pct(v) }
+    const v = t.match(/\b(\d{2,3}(?:[.,]\d)?)\s*c\s*l\b/i) || t.match(/\b(\d{3,4})\s*m\s*l\b/i);
+    if (v) { const cl = volume(v[0].replace(/\s+/g, "")); if (/^(2[0-9]|3[0-9]|4[0-9]|50|7[05]|150)(,\d)? cl$/.test(cl)) f.vol = cl }
+    return f;
+  };
+  const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q } return p[b.length] };
+  const near = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && lev(a, b) <= 1) || (a.length >= 8 && b.length >= 8 && lev(a, b) <= 2);
+  // deel van de woorden in de naam dat ook op het etiket staat
+  const overlap = (name, toks) => { const w = words(name); if (!w.length) return {f: 0, long: false}; const hit = w.filter(x => toks.some(o => near(x, o))); return {f: hit.length / w.length, long: hit.some(x => x.length >= 4)} };
+  let OCR = null;
+  const ocrSay = (t, pctDone) => { const m = $("#omsg"); if (m) m.textContent = t + (pctDone != null ? ` ${Math.round(pctDone * 100)}%` : "") };
+  const readLabel = async file => {
+    const run = ++OCRRUN;
+    open(`<h3>Etiket lezen</h3><div class="ocr-pv" id="opv"></div><p class="msg" id="omsg">Foto klaarmaken…</p><p class="note">De tekstherkenning draait op je toestel zelf. De eerste keer laadt ze ongeveer 7 MB; daarna gaat het sneller.</p>`);
+    let img;
+    try { img = await prep(file) } catch (e) { if (run === OCRRUN) ocrFail("Deze foto kan ik niet openen."); return }
+    if (run !== OCRRUN) return;
+    const pv = $("#opv"); if (pv) pv.innerHTML = `<img src="${esc(img.thumb)}" alt="">`;
+    const ST = {"loading tesseract core": "Tekstherkenning laden…", "initializing tesseract": "Tekstherkenning starten…", "loading language traineddata": "Taalbestand laden…", "initializing api": "Tekstherkenning starten…", "recognizing text": "Tekst lezen…"};
+    OCRLOG = m => { if (run === OCRRUN && ST[m.status]) ocrSay(ST[m.status], m.status === "recognizing text" || /loading/.test(m.status) ? m.progress : null) };
+    let data;
+    try { ocrSay("Tekstherkenning laden…"); const w = await ocrWorker(); if (run !== OCRRUN) return; ocrSay("Tekst lezen…"); data = (await w.recognize(img.c, {}, {text: true, blocks: true})).data }
+    catch (e) { if (run === OCRRUN) ocrFail("De tekstherkenning kon niet geladen worden. Controleer je internet en probeer opnieuw."); return }
+    if (run !== OCRRUN) return;
+    const raw = (data.blocks || []).flatMap(b => (b.paragraphs || []).flatMap(p => p.lines || []));
+    const lines = raw.map(l => ({t: String(l.text || "").replace(/[^\p{L}\p{N}%.,'&\- ]+/gu, " ").replace(/\s+/g, " ").trim(), c: l.confidence || 0, h: l.bbox ? l.bbox.y1 - l.bbox.y0 : 10}))
+      .filter(l => l.c >= 35 && (l.t.match(/\p{L}/gu) || []).length >= 3);
+    lines.forEach((l, i) => l.i = i); lines.forEach(l => l.w = l.h * l.c / 100 * Math.min(1, (l.t.match(/\p{L}/gu) || []).length / 4));
+    const big = [...lines].sort((a, b) => b.w - a.w);
+    const facts = labelFacts(String(data.text || ""));
+    const toks = [...new Set(lines.flatMap(l => words(l.t)))];
+    OCR = {lines: big, facts, thumb: img.thumb, cands: []};
+    if (!toks.length) { ocrFail("Ik kon geen tekst lezen op deze foto.", true); return }
+    ocrSay("Bier opzoeken…");
+    // 1. eigen bieren en de releaselijst
+    const seen = new Set(), cands = [];
+    for (const b of all().values()) {
+      const k = norm(b.n + "|" + b.b); if (seen.has(k)) continue; seen.add(k);
+      const o = overlap(b.n, toks); if (o.f < .66 || !o.long) continue;
+      const ob = b.b ? overlap(b.b, toks).f : 0;
+      cands.push({k: b.rel ? "rel" : "own", id: b.id, n: b.n, b: b.b || "", s: o.f * 2 + ob + .5});
+    }
+    // 2. Wikidata en Open Food Facts met de grootste regels
+    const qs = [...new Set([big.slice(0, 2).map(l => l.t).join(" "), ...big.slice(0, 3).map(l => l.t)].filter(q => q.length >= 3))].slice(0, 4);
+    const wd = qs.map(q => wdGet(`action=wbsearchentities&type=item&limit=7&language=nl&uselang=nl&search=${encodeURIComponent(q)}`).then(j => (j && j.search || []).filter(h => BEERY.test(h.description || ""))));
+    const off = (async () => {
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
+      try { const r = await fetch(`https://world.openfoodfacts.org/cgi/search.pl?action=process&json=1&search_simple=1&page_size=12&fields=code,product_name,product_name_nl,brands,categories_tags&search_terms=${encodeURIComponent(qs[0] || "")}`, {signal: ctl.signal}); const j = r.ok ? await r.json() : null; return (j && j.products || []).filter(p => p.code && ((p.categories_tags || []).some(c => /beer|bier|biere/.test(c)) || BEERY.test(p.product_name_nl || p.product_name || ""))) } finally { clearTimeout(to) }
+    })();
+    const [wr, orr] = await Promise.allSettled([Promise.allSettled(wd), off]);
+    if (run !== OCRRUN) return;
+    for (const h of (wr.value || []).flatMap(x => x.status === "fulfilled" ? x.value : [])) {
+      if (seen.has("wd" + h.id)) continue; seen.add("wd" + h.id);
+      const o = overlap(h.label || "", toks); if (o.f < .5 || !o.long) continue;
+      if (cands.some(c => norm(c.n) === norm(h.label))) continue;
+      cands.push({k: "wd", n: h.label, b: "", sub: h.description || "", s: o.f * 2});
+    }
+    for (const p of orr.status === "fulfilled" ? orr.value : []) {
+      const n = p.product_name_nl || p.product_name || ""; if (!n || seen.has("off" + p.code)) continue; seen.add("off" + p.code);
+      const o = overlap(n, toks); if (o.f < .5 || !o.long) continue;
+      const b = String(p.brands || "").split(",")[0].trim();
+      if (cands.some(c => norm(c.n) === norm(n) && (!c.b || !b || norm(c.b) === norm(b)))) continue;
+      cands.push({k: "off", code: p.code, n, b, s: o.f * 2 + (b ? overlap(b, toks).f : 0) - .2});
+    }
+    OCR.cands = cands.sort((a, b) => b.s - a.s).slice(0, 6);
+    ocrResults();
+  };
+  const SRCN = {own: "Al in je lijst", rel: "Uit de releaselijst", wd: "Wikidata", off: "Open Food Facts"};
+  const ocrRead = () => OCR.lines.slice(0, 4).map(l => l.t).join(" · ");
+  const ocrResults = () => {
+    const c = OCR.cands, f = OCR.facts;
+    const facts = [f.abv && `alcohol ${f.abv}`, f.vol && f.vol].filter(Boolean).join(", ");
+    open(`<h3>${c.length ? "Bedoel je…?" : "Niet gevonden"}</h3><div class="ocr-pv"><img src="${esc(OCR.thumb)}" alt=""><p><small>Gelezen</small>${esc(ocrRead())}${facts ? `<small>Op het etiket: ${esc(facts)}</small>` : ""}</p></div>
+${c.length ? "" : `<p class="note">Ik las tekst, maar vond geen bier dat ermee overeenkomt. Gebruik de gelezen tekst als naam, of probeer een foto van dichterbij.</p>`}
+<div class="opt">${c.map((x, i) => `<button data-a="ocrpick" data-i="${i}">${esc(x.n)}<span>${esc([x.b, x.sub, SRCN[x.k]].filter(Boolean).join(" · "))}</span></button>`).join("")}
+<button data-a="ocrtext">Gebruik de gelezen tekst<span>Naam: ${esc(ocrName())}</span></button>
+<button data-a="photo">Nieuwe foto<span>Recht voor het etiket, goed licht, de naam groot in beeld</span></button>
+<button data-a="form">Zelf invullen<span>Tip op iPhone: tik in het naamveld op Tekst scannen</span></button></div>`);
+  };
+  const ocrFail = (t, tips) => open(`<h3>Etiket lezen</h3>${OCR && OCR.thumb ? `<div class="ocr-pv"><img src="${esc(OCR.thumb)}" alt=""></div>` : ""}<p class="msg">${esc(t)}</p>
+${tips ? `<p class="note">Neem de foto recht voor het etiket, met goed licht, en zorg dat de naam groot in beeld staat. Sierlijke of gebogen letters lukken soms niet.</p>` : ""}
+<div class="opt"><button data-a="photo">Nieuwe foto</button><button data-a="scan">Streepjescode scannen</button><button data-a="form">Zelf invullen<span>Tip op iPhone: tik in het naamveld op Tekst scannen</span></button></div>`);
+  // gekozen: aanvullen zoals bij een barcode; wat op het etiket staat en de foto gaan mee
+  const ocrFinish = async (pre, src) => {
+    const run = OCRRUN, {facts, thumb} = OCR;
+    open(`<h3>Opzoeken…</h3><p class="msg">${esc(pre.n)}: stijl, alcohol en meer opzoeken…</p>`);
+    const more = await enrich(pre); if (run !== OCRRUN) return;
+    const p = more.pre, got2 = [];
+    for (const k of ["abv", "vol"]) if (!p[k] && facts[k]) { p[k] = facts[k]; got2.push(k === "abv" ? "alcohol" : "inhoud") }
+    if (!(p.x && p.x.img) && thumb) { p.x = {...(p.x || {}), img: thumb}; got2.push("je foto") }
+    const s = src.concat(more.src); if (got2.length) s.push(`het etiket (${got2.join(", ")})`);
+    form({...p, note: noteFor(s)});
+  };
+  const ocrPick = i => {
+    const c = OCR && OCR.cands[i]; if (!c) return;
+    if (c.k === "own" || c.k === "rel") { details(c.id); return }
+    if (c.k === "off") { lookup(c.code, {...OCR.facts, img: OCR.thumb}); return }
+    ocrFinish({n: c.n}, []);
+  };
+  // de grootste regels (in leesvolgorde) vormen de naam; HOOFDLETTERS worden gewone woorden
+  const ocrName = () => { const L = OCR.lines, mx = L[0].h; const t = L.filter(l => l.h >= mx * .6 && !/%|\bcl\b/i.test(l.t)).slice(0, 3).sort((a, b) => a.i - b.i).map(l => l.t).join(" ") || L[0].t; return t === t.toUpperCase() ? t.toLowerCase().replace(/(^|[\s'-])\p{L}/gu, m => m.toUpperCase()).replace(/\b[ivxl]{2,5}\b/gi, m => m.toUpperCase()) : t };
+  const ocrText = () => { if (OCR && OCR.lines[0]) ocrFinish({n: ocrName()}, []) };
+
   // ---------- Untappd-import ----------
   const parseCSV = t => { const rows = []; let row = [], f = "", q = false; for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++ } else q = false } else f += c } else if (c === '"') q = true; else if (c === ",") { row.push(f); f = "" } else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = "" } else f += c } if (f || row.length) { row.push(f); rows.push(row) } const hd = (rows.shift() || []).map(h => h.trim().toLowerCase()); return rows.filter(r => r.length > 1).map(r => Object.fromEntries(hd.map((h, i) => [h, r[i]]))) };
   const untappd = () => open(`<h3>Untappd importeren</h3>
@@ -347,7 +495,7 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
     if (t.dataset.tab && t.closest("#kelderapp")) { TAB = t.dataset.tab; CUR = 0; render(); return }
     if (t.classList.contains("cub") || t.classList.contains("kgo")) { goSlide(+t.dataset.i); if (t.classList.contains("kgo")) { const c = $("#car"); if (c) c.scrollIntoView({behavior: "smooth", block: "center"}) } return }
     const a = t.dataset.a, id = t.dataset.id; if (!a || !(t.closest("#kelderapp") || t.closest(".sheet"))) return;
-    if (a === "add") addMenu(); else if (a === "close") close(); else if (a === "scan") scan(); else if (a === "form") { stopScan(); form() } else if (a === "untappd") untappd(); else if (a === "look") lookForm(t);
+    if (a === "add") addMenu(); else if (a === "close") close(); else if (a === "scan") scan(); else if (a === "form") { stopScan(); form() } else if (a === "untappd") untappd(); else if (a === "photo") pickPhoto(); else if (a === "ocrpick") ocrPick(+t.dataset.i); else if (a === "ocrtext") ocrText(); else if (a === "look") lookForm(t);
     else if (a === "more") { CAPN += 120; render() }
     else if (a === "advies") adviceSheet();
     else if (a === "det") details(id);

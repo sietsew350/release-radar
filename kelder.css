@@ -135,3 +135,9 @@ body[data-view=kelder] .tabbar button[aria-current=true]{color:#fbe3b8}
 .adv-it .kp{flex:none;margin:1px 0 0}
 .sh .kp.ok{color:#23663b;background:#eaf5ee;border-color:#b9dcc4}.sh .kp.wait{color:#7a5a32;background:#f6efe4;border-color:#e3cfae}.sh .kp.now{color:#8a5208;background:#fdf1dc;border-color:#ecc58a}.sh .kp.over{color:#a3233a;background:#fdf0f2;border-color:#ebb7c1}
 .kt .kp{margin:0 4px 0 0}
+/* foto van het etiket */
+.ocr-pv{display:flex;gap:12px;align-items:flex-start;margin:6px 0 12px}
+.ocr-pv:empty{display:none}
+.ocr-pv img{width:84px;height:112px;object-fit:cover;border-radius:10px;border:1px solid #ead8bf;flex:none;background:#f3e6cc}
+.ocr-pv p{margin:0;font-size:14px;line-height:1.4;color:#1d1208;overflow-wrap:anywhere}
+.ocr-pv small{display:block;font-size:12px;color:#6b5a48;margin:2px 0}
