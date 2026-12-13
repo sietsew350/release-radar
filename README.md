@@ -47,3 +47,5 @@ Het tabblad **Kaart** toont pubs, cafés, brouwerijen en drankwinkels rond je lo
 - Plaats zoeken en de naam van je locatie: Nominatim (OpenStreetMap).
 - "Schenkt" en "Lokaal bier" komen uit de OSM-tag `brewery` van een café. Dat is door vrijwilligers ingevuld en kan ontbreken of verouderd zijn.
 - Je locatie gaat alleen naar die diensten; de app bewaart enkel de laatste plaats en je keuzes op je toestel.
+
+**Lokaal-score (cafés).** Een schatting op 5 uit OpenStreetMap-kenmerken, geen reviews: start 2,5; pub +1, bar −0,5, biertuin +0,5; klassieke naam (café, herberg, inn, arms…) +0,5; keten (brand) −1,5; cocktail/lounge/rooftop −1; real ale of opgegeven bier +0,5; darts/biljart +0,5; open voor 12u +0,25; historisch +0,25. Afgerond op 0,5, tussen 1 en 5. Standaard gesorteerd op "Meest lokaal"; tik voor de echte Google-reviews. Zocht je de vorige keer rond je locatie en is locatie toegestaan, dan ververst de tab je positie bij openen.

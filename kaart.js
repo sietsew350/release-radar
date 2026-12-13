@@ -15,7 +15,7 @@
     shop: {lbl: "Drankwinkels", chip: "Winkels", one: "Drankwinkel", col: "#b5384f", ico: '<path d="M4 8h16l-1.5 12h-13z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', g: "liquor store"}
   };
   const RADII = [1, 3, 10];
-  let st = {lat: null, lon: null, name: "", r: 3, mine: false, on: {pub: true, brew: true, shop: true}};
+  let st = {lat: null, lon: null, name: "", r: 3, mine: false, sort: "best", on: {pub: true, brew: true, shop: true}};
   try { const o = JSON.parse(localStorage.getItem("rr-near") || "null"); if (o) st = Object.assign(st, o, {on: Object.assign(st.on, o.on || {})}) } catch (e) {}
   const keep = () => { try { localStorage.setItem("rr-near", JSON.stringify(st)) } catch (e) {} };
   let places = [], built = false, busy = false, lastKey = "";
@@ -80,6 +80,25 @@
     return {elements: out};
   };
   const split = v => String(v || "").split(/\s*;\s*/).map(s => s.trim()).filter(x => x && !/^(various|varies|yes|no|none|unknown|diverse|divers|verschillende|several|multiple|independent)$/i.test(x));
+  // lokaal-score: een schatting op 5 uit OpenStreetMap-kenmerken, geen reviews.
+  // Hoog = klassieke buurtkroeg (pub, oude naam, darts/biljart, real ale, open overdag); laag = keten, cocktail-, lounge- of rooftopbar.
+  const OLD = /\b(caf[eé]|herberg|estaminet|staminee|kroeg|taverne?|tavern|inn|arms|head|tap|tapperij|brasserie|bierhuis|biercaf[eé]|volkshuis|hof|gasthof|gasthaus|wirtshaus|kneipe|alehouse|ale house)\b/i;
+  const TREND = /\b(cocktails?|lounge|rooftop|sky ?bar|club|speakeasy|gin|wine|wijn|vino|tapas|beach|disco|karaoke|shisha|hookah|sports? bar)\b/i;
+  const score = t => {
+    let v = 2.5; const why = [], neg = [];
+    const n = t.name || "", a = t.amenity || "";
+    if (a === "pub") { v += 1; why.push("gewone kroeg") } else if (a === "bar") { v -= 0.5; neg.push("bar") } else if (a === "biergarten") { v += 0.5; why.push("biertuin") }
+    if (OLD.test(n)) { v += 0.5; why.push("klassieke naam") }
+    if (t.brand || t["brand:wikidata"]) { v -= 1.5; neg.push("keten") }
+    if (TREND.test(n) || t.cocktails === "yes" || /cocktail|lounge|nightclub/.test(t.bar || "") || t.amenity === "nightclub") { v -= 1; neg.push("cocktail/lounge") }
+    if (t.real_ale === "yes" || t.microbrewery === "yes" || split(t.brewery).length) { v += 0.5; why.push(t.real_ale === "yes" ? "real ale" : "bier aangegeven") }
+    if (t.sport || t.darts === "yes" || t.billiards === "yes" || /darts|billiards|pool|biljart/.test(t["leisure:activities"] || "") || t.games) { v += 0.5; why.push("darts/biljart") }
+    const oh = t.opening_hours || ""; const m = oh.match(/\b(0\d|1[01]):\d\d\s*-/);
+    if (m) { v += 0.25; why.push("open overdag") }
+    if (t.historic || t.heritage || /^1[0-8]\d\d|^19[0-5]\d/.test(t.start_date || "")) { v += 0.25; why.push("historisch") }
+    v = Math.min(5, Math.max(1, Math.round(v * 2) / 2));
+    return {v, why: why.concat(neg.map(x => "− " + x))};
+  };
   const toPlace = e => {
     const t = e.tags || {}, lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
     const k = kindOf(t); if (!k || lat == null) return null;
@@ -94,7 +113,8 @@
       taps: split(t.brewery),
       realAle: t.real_ale === "yes",
       food: t.food === "yes" || !!t.cuisine,
-      web: safeUrl(t.website || t["contact:website"] || t.url)
+      web: safeUrl(t.website || t["contact:website"] || t.url),
+      sc: k === "pub" ? score(t) : null
     };
   };
 
@@ -110,14 +130,15 @@
 
   // ---------- tekenen ----------
   const known = () => new Set((window.RRK ? RRK.beers() : []).map(b => (b.b || "").toLowerCase()).filter(Boolean));
+  const stars = v => `<span class="nb-st" style="--v:${v / 5 * 100}%" aria-hidden="true">★★★★★</span>`;
   const row = (p, kn) => {
     const d = dist(st, p);
-    const bits = [p.brewpub ? "brouwcafé" : p.type, p.realAle ? "real ale" : "", p.food ? "eten" : ""].filter(Boolean);
+    const bits = (p.sc ? [p.type === "Bar" ? "bar" : p.type === "Biergarten" ? "biertuin" : "", p.food ? "eten" : ""] : [p.brewpub ? "brouwcafé" : p.type, p.realAle ? "real ale" : "", p.food ? "eten" : ""]).filter(Boolean);
     const hit = p.taps.filter(x => kn.has(x.toLowerCase()));
     return `<li class="nb-it"><a class="nb-go" href="${esc(gmaps(p))}" target="_blank" rel="noopener">
 <span class="nb-ic" style="--c:${KIND[p.k].col}"><svg viewBox="0 0 24 24" aria-hidden="true">${KIND[p.k].ico}</svg></span>
-<span class="nb-tx"><b>${esc(p.n)}</b><small>${esc(bits.join(" · "))}${p.street ? " · " + esc(p.street) : ""}</small>${p.taps.length ? `<small class="nb-tap">Schenkt ${p.taps.map(esc).join(", ")}${hit.length ? ` <em>· ken je al</em>` : ""}</small>` : ""}</span>
-<span class="nb-d">${km(d)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+<span class="nb-tx"><b>${esc(p.n)}</b>${bits.length || p.street ? `<small>${esc(bits.concat(p.street ? [p.street] : []).join(" · "))}</small>` : ""}${p.sc && p.sc.why.length ? `<small class="nb-why">${p.sc.why.map(w => `<span${w[0] === "−" ? ' class="neg"' : ""}>${esc(w.replace("− ", ""))}</span>`).join("")}</small>` : ""}${p.taps.length ? `<small class="nb-tap">Schenkt ${p.taps.map(esc).join(", ")}${hit.length ? ` <em>· ken je al</em>` : ""}</small>` : ""}</span>
+<span class="nb-rt">${p.sc ? `<span class="nb-sc" title="Lokaal-score (schatting)"><i>${p.sc.v.toFixed(1).replace(".", ",")}</i>${stars(p.sc.v)}</span>` : ""}<span class="nb-d">${km(d)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></a>
 ${p.web || p.k === "brew" ? `<div class="nb-ex">${p.web ? `<a href="${esc(p.web)}" target="_blank" rel="noopener">Website</a>` : ""}${p.k === "brew" ? `<a href="https://untappd.com/search?q=${encodeURIComponent(p.n)}&type=brewery" target="_blank" rel="noopener">Bieren op Untappd</a>` : ""}</div>` : ""}</li>`;
   };
   const localBeer = list => {
@@ -145,7 +166,9 @@ ${taps.length ? `<p><b>Veel geschonken:</b> ${taps.map(t => esc(t.n) + (t.c > 1 
     for (const k of Object.keys(KIND)) {
       if (!st.on[k]) continue;
       const l = list.filter(p => p.k === k);
+      if (k === "pub" && st.sort === "best") l.sort((a, b) => b.sc.v - a.sc.v || dist(st, a) - dist(st, b));
       h += `<section class="nb-g"><div class="nb-gh"><h3>${KIND[k].lbl} <span>${l.length}</span></h3><a href="${esc(gmapsAll(k))}" target="_blank" rel="noopener">Alles in Google Maps</a></div>`;
+      if (k === "pub" && l.length) h += `<div class="nb-sort" role="group" aria-label="Sorteren"><button type="button" data-ns="best" aria-pressed="${st.sort === "best"}">Meest lokaal</button><button type="button" data-ns="near" aria-pressed="${st.sort === "near"}">Dichtstbij</button></div><p class="nb-legend">★ Lokaal-score: een schatting op 5 uit de kenmerken in OpenStreetMap (gewone kroeg of bar, keten, cocktails, darts, real ale, open overdag). Het zijn geen reviews: tik op een café voor de echte Google-reviews.</p>`;
       h += l.length ? `<ul>${l.slice(0, 40).map(p => row(p, kn)).join("")}</ul>${l.length > 40 ? `<p class="small">En nog ${l.length - 40}: kies een kleinere straal of open ze in Google Maps.</p>` : ""}` : `<p class="nb-none">Geen ${KIND[k].lbl.toLowerCase()} gevonden binnen ${st.r} km.</p>`;
       h += `</section>`;
       any = true;
@@ -172,7 +195,7 @@ ${taps.length ? `<p><b>Veel geschonken:</b> ${taps.map(t => esc(t.n) + (t.c > 1 
       draw(navigator.onLine === false ? "Geen internet: dit heeft een verbinding nodig." : `De gegevens zijn even niet bereikbaar. <button type="button" class="nb-retry" data-nretry>Opnieuw proberen</button>`);
     }
   };
-  const set = (lat, lon, name, mine) => { st.lat = +lat; st.lon = +lon; st.name = name; st.mine = mine; keep(); lastKey = ""; load() };
+  const set = (lat, lon, name, mine) => { st.lat = +lat; st.lon = +lon; st.name = name; st.mine = mine; st.at = Date.now(); keep(); lastKey = ""; load() };
 
   const search = async q => {
     const box = $("#nbres"); q = q.trim(); if (!q) return;
@@ -200,15 +223,22 @@ ${taps.length ? `<p><b>Veel geschonken:</b> ${taps.map(t => esc(t.n) + (t.c > 1 
 
   const build = () => {
     const host = $("#kaartapp"); if (!host) return;
-    if (!built) { host.innerHTML = ui(); built = true; if (st.lat != null) load() }
+    const first = !built;
+    if (!built) { host.innerHTML = ui(); built = true }
+    // waar je nu bent: is locatie al toegestaan en zocht je de vorige keer rond jezelf (of nog nergens), ververs dan meteen je positie
+    const auto = () => st.lat == null || st.mine;
+    if (first && auto() && navigator.permissions) navigator.permissions.query({name: "geolocation"}).then(p => { if (p.state === "granted") locate(); else if (st.lat != null) load() }).catch(() => { if (st.lat != null) load() });
+    else if (first && st.lat != null) load();
+    else if (!first && st.mine && Date.now() - (st.at || 0) > 10 * 60 * 1000) locate();
     else draw();
   };
 
   document.addEventListener("submit", e => { if (e.target.id === "nbq") { e.preventDefault(); $("#nbqi").blur(); search($("#nbqi").value) } });
   document.addEventListener("click", e => {
-    const host = $("#kaartapp"); const t = e.target.closest("#nbme,[data-nr],[data-nf],[data-ni],[data-nretry]"); if (!t || !host || !host.contains(t)) return;
+    const host = $("#kaartapp"); const t = e.target.closest("#nbme,[data-nr],[data-nf],[data-ni],[data-nretry],[data-ns]"); if (!t || !host || !host.contains(t)) return;
     if (t.id === "nbme") locate();
     else if (t.dataset.nr) { st.r = +t.dataset.nr; keep(); lastKey = ""; load() }
+    else if (t.dataset.ns) { st.sort = t.dataset.ns; keep(); draw() }
     else if (t.dataset.nf) { const k = t.dataset.nf; st.on[k] = !st.on[k]; keep(); draw() }
     else if (t.dataset.ni) pickHit($("#nbres")._hits[+t.dataset.ni]);
     else if ("nretry" in t.dataset) { lastKey = ""; load() }

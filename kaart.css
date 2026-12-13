@@ -35,7 +35,7 @@
 .nb-gh a{font:600 13px Inter,sans-serif;color:var(--amber);text-decoration:none;white-space:nowrap}
 .nb-g ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
 .nb-it+.nb-it{border-top:1px solid var(--line)}
-.nb-go{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.nb-go{display:flex;align-items:flex-start;gap:12px;padding:12px 12px 12px 14px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .nb-go:active{background:var(--bg2)}
 .nb-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent)}
 .nb-ic svg{width:20px;height:20px;fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -50,3 +50,18 @@
 .nb-ex a{font:600 13px Inter,sans-serif;color:var(--amber);text-decoration:none}
 .nb-none{margin:0;padding:14px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);font-size:14px}
 .nb-src{margin-top:22px}
+.nb-rt{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:2px}
+.nb-rt .nb-d{margin-top:0}
+.nb-sc{display:flex;align-items:center;gap:5px}
+.nb-sc i{font:800 16px/1 Inter,sans-serif;font-style:normal}
+.nb-st{position:relative;display:inline-block;font-size:11px;letter-spacing:1px;color:color-mix(in srgb,currentColor 22%,transparent);line-height:1}
+.nb-st::before{content:"★★★★★";position:absolute;inset:0;width:var(--v);overflow:hidden;color:#d98a1f}
+.nb-tx .nb-why{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.nb-tx .nb-why span{white-space:nowrap;font-size:11.5px;line-height:1;padding:4px 7px;border-radius:99px;background:color-mix(in srgb,#2f7d4a 14%,transparent);color:inherit}
+.nb-tx .nb-why span.neg{background:color-mix(in srgb,#b5384f 14%,transparent)}
+.nb-tx .nb-why span.neg::before{content:"− "}
+.nb-sort{display:flex;gap:6px;margin:0 0 6px}
+.nb-sort button{font:inherit;font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:inherit}
+.nb-sort button[aria-pressed=true]{background:var(--ink,#1c140c);color:var(--bg,#fff);border-color:transparent}
+.nb-legend{font-size:12px;color:var(--mut);margin:0 0 8px;line-height:1.4}
+.nb-tx>b{display:block;margin-top:1px}.nb-d{margin-top:10px}
