@@ -43,7 +43,7 @@ Verhoog bij elke wijziging aan de app het nummer in `version.json` én `APP_VERS
 
 Het tabblad **Kaart** toont pubs, cafés, brouwerijen en drankwinkels rond je locatie of rond een plaats die je opzoekt, als lijst per soort en gesorteerd op afstand (straal 1, 3 of 10 km). Een tik opent de plek in Google Maps via een gewone Google Maps-link (geen API-sleutel nodig).
 
-- Plekken: de Overpass API (OpenStreetMap-gegevens), met reserve-servers als de hoofdserver niet antwoordt.
+- Plekken: de Overpass API (OpenStreetMap-gegevens); antwoordt die niet binnen 12 seconden, dan zoekt de app via Nominatim (ook OpenStreetMap, max. 50 per soort).
 - Plaats zoeken en de naam van je locatie: Nominatim (OpenStreetMap).
 - "Schenkt" en "Lokaal bier" komen uit de OSM-tag `brewery` van een café. Dat is door vrijwilligers ingevuld en kan ontbreken of verouderd zijn.
 - Je locatie gaat alleen naar die diensten; de app bewaart enkel de laatste plaats en je keuzes op je toestel.

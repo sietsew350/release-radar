@@ -8,7 +8,7 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const safeUrl = u => { u = String(u || "").trim(); if (!u) return ""; if (!/^https?:\/\//i.test(u)) u = "https://" + u.replace(/^\/+/, ""); return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : "" };
-  const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
+  const OVERPASS = ["https://overpass-api.de/api/interpreter"];
   const KIND = {
     pub: {lbl: "Pubs & cafés", chip: "Cafés", one: "Pub / café", col: "#d98a1f", ico: '<path d="M6 4h10v3.5a5 5 0 0 1-10 0z"/><path d="M11 12.5V19M7.5 20h7"/>', g: "pubs"},
     brew: {lbl: "Brouwerijen", chip: "Brouwerijen", one: "Brouwerij", col: "#2f7d4a", ico: '<path d="M5 20V9l4-3v3l4-3v3l4-3v14z"/><path d="M9 15h2M13 15h2"/>', g: "breweries"},
@@ -45,7 +45,7 @@
     let err;
     for (const u of OVERPASS) {
       try {
-        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 30000);
+        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
         const r = await fetch(u, {method: "POST", body: "data=" + encodeURIComponent(q), headers: {"Content-Type": "application/x-www-form-urlencoded"}, signal: ctl.signal});
         clearTimeout(to);
         if (r.ok) return await r.json();
@@ -54,7 +54,32 @@
     }
     throw err;
   };
-  const split = v => String(v || "").split(/\s*;\s*/).map(s => s.trim()).filter(Boolean);
+  // reserve: Nominatim (ook OpenStreetMap) zoekt per soort binnen een kader rond het punt; max. 1 verzoek per seconde
+  const NQ = [["pub", x => x.category === "amenity" && /^(pub|bar|biergarten)$/.test(x.type)], ["bar", x => x.category === "amenity" && /^(pub|bar|biergarten)$/.test(x.type)], ["brewery", x => x.category === "craft" && x.type === "brewery" || x.category === "industrial" && x.type === "brewery"], ["off licence", x => x.category === "shop" && /^(alcohol|beverages)$/.test(x.type)]];
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const nominatim = async (lat, lon, km, step) => {
+    const dLa = km / 111, dLo = km / (111 * Math.cos(lat * Math.PI / 180));
+    const box = [lon - dLo, lat + dLa, lon + dLo, lat - dLa].map(v => v.toFixed(5)).join(",");
+    const out = []; let okAny = false;
+    for (let i = 0; i < NQ.length; i++) {
+      if (i) await wait(1100);
+      step && step(i);
+      try {
+        const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=50&extratags=1&addressdetails=1&bounded=1&accept-language=nl&viewbox=${box}&q=${encodeURIComponent(NQ[i][0])}`);
+        if (!r.ok) continue; okAny = true;
+        for (const x of await r.json()) if (NQ[i][1](x)) {
+          const a = x.address || {}, t = Object.assign({}, x.extratags || {});
+          t.name = x.name || t.name; t[x.category] = x.type;
+          if (a.road) t["addr:street"] = a.road; if (a.house_number) t["addr:housenumber"] = a.house_number;
+          t["addr:city"] = a.village || a.town || a.city || a.hamlet || "";
+          out.push({type: x.osm_type, id: x.osm_id, lat: +x.lat, lon: +x.lon, tags: t});
+        }
+      } catch (e) {}
+    }
+    if (!okAny) throw new Error("nominatim");
+    return {elements: out};
+  };
+  const split = v => String(v || "").split(/\s*;\s*/).map(s => s.trim()).filter(x => x && !/^(various|varies|yes|no|none|unknown|diverse|divers|verschillende|several|multiple|independent)$/i.test(x));
   const toPlace = e => {
     const t = e.tags || {}, lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
     const k = kindOf(t); if (!k || lat == null) return null;
@@ -114,7 +139,7 @@ ${taps.length ? `<p><b>Veel geschonken:</b> ${taps.map(t => esc(t.n) + (t.c > 1 
     if (st.lat == null) { body.innerHTML = ""; return }
     if (msg) { body.innerHTML = head() + `<p class="nb-msg">${msg}</p>`; return }
     const kn = known();
-    const list = places.filter(p => dist(st, p) <= st.r + 0.05).sort((a, b) => dist(st, a) - dist(st, b));
+    const list = places.filter(p => p.named && dist(st, p) <= st.r + 0.05).sort((a, b) => dist(st, a) - dist(st, b));
     let h = head() + localBeer(list.filter(p => st.on[p.k]));
     let any = false;
     for (const k of Object.keys(KIND)) {
@@ -136,7 +161,9 @@ ${taps.length ? `<p><b>Veel geschonken:</b> ${taps.map(t => esc(t.n) + (t.c > 1 
     if (key === lastKey) { draw(); return }
     busy = true; draw("Plekken zoeken…");
     try {
-      const j = await overpass(query(st.lat, st.lon, st.r * 1000));
+      let j;
+      try { j = await overpass(query(st.lat, st.lon, st.r * 1000)) }
+      catch (e) { j = await nominatim(st.lat, st.lon, st.r, i => draw(`Plekken zoeken… (${["cafés", "bars", "brouwerijen", "drankwinkels"][i]})`)) }
       const seen = new Set();
       places = (j.elements || []).map(toPlace).filter(p => p && !seen.has(p.id) && seen.add(p.id));
       lastKey = key; busy = false; draw();
