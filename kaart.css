@@ -79,3 +79,4 @@
 .nb-tgo{flex:1;text-align:center;font:700 14px Inter,sans-serif;padding:10px 14px;border-radius:99px;background:#d98a1f;color:#1c140c;text-decoration:none}
 .nb-add{margin:-4px 0 10px 64px;font-size:12.5px;padding:5px 11px}
 .nb-add[aria-pressed=true]{background:#d98a1f;border-color:#d98a1f;color:#1c140c}
+.nb-busy::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;vertical-align:-1px;animation:nbspin .8s linear infinite}@keyframes nbspin{to{transform:rotate(360deg)}}

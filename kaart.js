@@ -8,7 +8,8 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const safeUrl = u => { u = String(u || "").trim(); if (!u) return ""; if (!/^https?:\/\//i.test(u)) u = "https://" + u.replace(/^\/+/, ""); return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : "" };
-  const OVERPASS = ["https://overpass-api.de/api/interpreter"];
+  // twee publieke Overpass-servers tegelijk; de snelste wint
+  const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
   const KIND = {
     pub: {lbl: "Pubs & cafés", chip: "Cafés", one: "Pub / café", col: "#d98a1f", ico: '<path d="M6 4h10v3.5a5 5 0 0 1-10 0z"/><path d="M11 12.5V19M7.5 20h7"/>', g: "pubs"},
     brew: {lbl: "Brouwerijen", chip: "Brouwerijen", one: "Brouwerij", col: "#2f7d4a", ico: '<path d="M5 20V9l4-3v3l4-3v3l4-3v14z"/><path d="M9 15h2M13 15h2"/>', g: "breweries"},
@@ -18,7 +19,7 @@
   let st = {lat: null, lon: null, name: "", r: 3, mine: false, sort: "best", on: {pub: true, brew: true, shop: true}};
   try { const o = JSON.parse(localStorage.getItem("rr-near") || "null"); if (o) st = Object.assign(st, o, {on: Object.assign(st.on, o.on || {})}) } catch (e) {}
   const keep = () => { try { localStorage.setItem("rr-near", JSON.stringify(st)) } catch (e) {} };
-  let places = [], built = false, busy = false, again = false, lastKey = "", tour = [];
+  let offAt = 0, places = [], built = false, busy = false, again = false, lastKey = "", tour = [];
   // bewaarde plaatsen: de laatste 6 zoektochten met hun plekken, zodat de lijst ook werkt met slecht bereik
   let SAVED = []; try { SAVED = JSON.parse(localStorage.getItem("rr-nearsaved") || "[]") } catch (e) {}
   const keepSaved = () => { try { localStorage.setItem("rr-nearsaved", JSON.stringify(SAVED)) } catch (e) { SAVED = SAVED.slice(0, 3); try { localStorage.setItem("rr-nearsaved", JSON.stringify(SAVED)) } catch (e2) {} } };
@@ -44,30 +45,23 @@
   };
   const query = (lat, lon, m) => {
     const a = `(around:${m},${lat.toFixed(5)},${lon.toFixed(5)})`;
-    return `[out:json][timeout:25];(nwr["amenity"~"^(pub|bar|biergarten)$"]${a};nwr["craft"="brewery"]${a};nwr["industrial"="brewery"]${a};nwr["microbrewery"="yes"]${a};nwr["shop"~"^(alcohol|beverages)$"]${a};);out center tags 500;`;
+    return `[out:json][timeout:10];(nwr["amenity"~"^(pub|bar|biergarten)$"]${a};nwr["craft"="brewery"]${a};nwr["industrial"="brewery"]${a};nwr["microbrewery"="yes"]${a};nwr["shop"~"^(alcohol|beverages)$"]${a};);out center tags 500;`;
   };
-  const overpass = async q => {
-    let err;
-    for (const u of OVERPASS) {
-      try {
-        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
-        const r = await fetch(u, {method: "POST", body: "data=" + encodeURIComponent(q), headers: {"Content-Type": "application/x-www-form-urlencoded"}, signal: ctl.signal});
-        clearTimeout(to);
-        if (r.ok) return await r.json();
-        err = new Error("HTTP " + r.status);
-      } catch (e) { err = e }
-    }
-    throw err;
+  const overpass = q => {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 9000);
+    const one = u => fetch(u, {method: "POST", body: "data=" + encodeURIComponent(q), headers: {"Content-Type": "application/x-www-form-urlencoded"}, signal: ctl.signal}).then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)));
+    return Promise.any(OVERPASS.map(one)).finally(() => { clearTimeout(to); ctl.abort() });
   };
   // reserve: Nominatim (ook OpenStreetMap) zoekt per soort binnen een kader rond het punt; max. 1 verzoek per seconde
   const NQ = [["pub", x => x.category === "amenity" && /^(pub|bar|biergarten)$/.test(x.type)], ["bar", x => x.category === "amenity" && /^(pub|bar|biergarten)$/.test(x.type)], ["brewery", x => x.category === "craft" && x.type === "brewery" || x.category === "industrial" && x.type === "brewery"], ["off licence", x => x.category === "shop" && /^(alcohol|beverages)$/.test(x.type)]];
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const nominatim = async (lat, lon, km, step) => {
+  const nominatim = async (lat, lon, km, step, part, stop) => {
     const dLa = km / 111, dLo = km / (111 * Math.cos(lat * Math.PI / 180));
     const box = [lon - dLo, lat + dLa, lon + dLo, lat - dLa].map(v => v.toFixed(5)).join(",");
     const out = []; let okAny = false;
     for (let i = 0; i < NQ.length; i++) {
       if (i) await wait(1100);
+      if (stop && stop.on) break;
       step && step(i);
       try {
         const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=50&extratags=1&addressdetails=1&bounded=1&accept-language=nl&viewbox=${box}&q=${encodeURIComponent(NQ[i][0])}`);
@@ -79,6 +73,7 @@
           t["addr:city"] = a.village || a.town || a.city || a.hamlet || "";
           out.push({type: x.osm_type, id: x.osm_id, lat: +x.lat, lon: +x.lon, tags: t});
         }
+        if (part && !(stop && stop.on)) part({elements: out.slice()});
       } catch (e) { if (!okAny && i === 0) throw e }
     }
     if (!okAny) throw new Error("nominatim");
@@ -195,8 +190,7 @@ ${taps.length ? `<p><b>Veel geschonken:</b> ${taps.map(t => esc(t.n) + (t.c > 1 
     drawSaved();
     if (st.lat == null) { body.innerHTML = ""; return }
     if (msg) { body.innerHTML = head() + `<p class="nb-msg">${msg}</p>`; return }
-    const sv = savedFor(lastKey);
-    const old = sv && sv.off ? `<p class="nb-off">Geen verbinding: je ziet de lijst die bewaard werd op ${new Date(sv.at).toLocaleDateString("nl-BE", {day: "numeric", month: "long"})}.</p>` : "";
+    const old = offAt ? `<p class="nb-off">Geen verbinding: je ziet de lijst die bewaard werd op ${new Date(offAt).toLocaleDateString("nl-BE", {day: "numeric", month: "long"})}.</p>` : pending ? `<p class="nb-off nb-busy">${esc(pending)}</p>` : "";
     const kn = known();
     const list = places.filter(p => p.named && dist(st, p) <= st.r + 0.05).sort((a, b) => dist(st, a) - dist(st, b));
     tour = tour.filter(id => byId(id));
@@ -217,27 +211,45 @@ ${taps.length ? `<p><b>Veel geschonken:</b> ${taps.map(t => esc(t.n) + (t.c > 1 
   };
 
   // ---------- ophalen ----------
+  const toPlaces = j => { const seen = new Set(); return (j.elements || []).map(toPlace).filter(p => p && !seen.has(p.id) && seen.add(p.id)) };
+  const remember = key => {
+    SAVED = [{key, name: st.name || "je locatie", mine: st.mine, lat: st.lat, lon: st.lon, r: st.r, at: Date.now(), places: places.filter(p => p.named)}].concat(SAVED.filter(x => x.key !== key && !(x.name === st.name && !x.mine && !st.mine))).slice(0, 6);
+    keepSaved();
+  };
+  let pending = ""; // tekst onder de lijst zolang er nog bijgeladen wordt
   const load = async quiet => {
     if (st.lat == null) return;
     if (busy) { again = true; return }
     const key = `${st.lat.toFixed(4)},${st.lon.toFixed(4)},${st.r}`;
     if (key === lastKey) { draw(); return }
-    busy = true; if (!quiet) draw("Plekken zoeken…");
+    busy = true;
+    // meteen iets tonen: de bewaarde lijst van (bijna) dezelfde plek, terwijl de verse lijst laadt
+    const near = SAVED.find(x => x.r === st.r && dist(x, st) < 0.3);
+    if (near && !quiet) { places = near.places; lastKey = key; pending = "Lijst bijwerken…"; draw(); quiet = true }
+    else if (!quiet) draw("Plekken zoeken…");
+    const stop = {on: false};
+    const apply = (j, more) => { if (stop.done) return; places = toPlaces(j); lastKey = key; pending = more || ""; draw() };
     try {
-      let j;
       if (navigator.onLine === false) throw new Error("offline");
-      try { j = await overpass(query(st.lat, st.lon, st.r * 1000)) }
-      catch (e) { j = await nominatim(st.lat, st.lon, st.r, i => draw(`Plekken zoeken… (${["cafés", "bars", "brouwerijen", "drankwinkels"][i]})`)) }
-      const seen = new Set();
-      places = (j.elements || []).map(toPlace).filter(p => p && !seen.has(p.id) && seen.add(p.id));
-      lastKey = key; busy = false;
-      SAVED = [{key, name: st.name || "je locatie", mine: st.mine, lat: st.lat, lon: st.lon, r: st.r, at: Date.now(), places: places.filter(p => p.named)}].concat(SAVED.filter(x => x.key !== key && !(x.name === st.name && !x.mine && !st.mine))).slice(0, 6);
-      keepSaved(); if (again) { again = false; load(true) } else draw();
+      const q = query(st.lat, st.lon, st.r * 1000);
+      const ov = overpass(q); let ovDone = false; ov.then(() => { ovDone = true }, () => {});
+      // reserve start na 2,5 s, of meteen als Overpass al faalt; toont de cafés al zodra die binnen zijn
+      const nm = (async () => {
+        await Promise.race([ov.catch(() => {}), wait(2500)]);
+        if (ovDone) throw new Error("niet nodig");
+        return nominatim(st.lat, st.lon, st.r, null, j => { if (!ovDone && j.elements.length) apply(j, "Nog meer plekken laden…") }, stop);
+      })();
+      const j = await Promise.any([ov, nm]);
+      stop.on = true; apply(j); stop.done = true;
+      busy = false; remember(key); drawSaved();
+      // won de reserve, dan alsnog de vollere Overpass-lijst tonen als die nog komt
+      if (!ovDone) ov.then(j2 => { if (lastKey === key && !busy) { places = toPlaces(j2); remember(key); draw() } }, () => {});
+      if (again) { again = false; load(true) }
     } catch (e) {
-      busy = false;
-      const sv = savedFor(key);
+      busy = false; stop.on = true; pending = "";
+      const sv = savedFor(key) || (near && {places: near.places, at: near.at});
       if (again) { again = false; load(true); return }
-      if (sv) { places = sv.places; lastKey = key; sv.off = true; draw(); sv.off = false; return }
+      if (sv) { places = sv.places; lastKey = key; sv.off = true; offAt = sv.at; draw(); sv.off = false; offAt = 0; return }
       draw(navigator.onLine === false ? "Geen internet: dit heeft een verbinding nodig." : `De gegevens zijn even niet bereikbaar. <button type="button" class="nb-retry" data-nretry>Opnieuw proberen</button>`);
     }
   };
@@ -264,13 +276,15 @@ ${taps.length ? `<p><b>Veel geschonken:</b> ${taps.map(t => esc(t.n) + (t.c > 1 
   const pickHit = x => { const box = $("#nbres"); box.hidden = true; box.innerHTML = ""; set(x.lat, x.lon, x.name || String(x.display_name).split(",")[0], false) };
   const locate = () => {
     if (!navigator.geolocation) { $("#nbbody").innerHTML = `<p class="nb-msg">Je toestel geeft geen locatie door. Zoek een plaats.</p>`; return }
-    $("#nbbody").innerHTML = `<p class="nb-msg">Je locatie bepalen…</p>`;
-    navigator.geolocation.getCurrentPosition(async pos => {
+    if (document.querySelector("#nbbody .nb-it")) { pending = "Je locatie bijwerken…"; draw() } else $("#nbbody").innerHTML = `<p class="nb-msg">Je locatie bepalen…</p>`;
+    navigator.geolocation.getCurrentPosition(pos => {
       const lat = pos.coords.latitude, lon = pos.coords.longitude;
-      let name = "";
-      try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&accept-language=nl&lat=${lat}&lon=${lon}`); const j = await r.json(); const a = j.address || {}; name = a.village || a.town || a.city || a.suburb || a.municipality || "" } catch (e) {}
-      set(lat, lon, name || "je locatie", true);
-    }, e => { $("#nbbody").innerHTML = `<p class="nb-msg">${e.code === 1 ? "Geen toestemming voor je locatie. Zet ze aan via Instellingen → Privacy → Locatievoorzieningen → Safari-websites, of zoek een plaats." : "Je locatie kon niet bepaald worden. Zoek een plaats."}</p>` }, {enableHighAccuracy: false, timeout: 12000, maximumAge: 120000});
+      // lijst meteen laden; de plaatsnaam komt er los van bij
+      const was = st.mine && st.lat != null && dist(st, {lat, lon}) < 2 ? st.name : "";
+      set(lat, lon, was || "je locatie", true);
+      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 5000);
+      fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&accept-language=nl&lat=${lat}&lon=${lon}`, {signal: ctl.signal}).then(r => r.json()).then(j => { const a = j.address || {}, n = a.village || a.town || a.city || a.suburb || a.municipality || ""; if (n && st.lat === lat) { st.name = n; keep(); const w = $(".nb-where b"); if (w) w.textContent = n } }).catch(() => {});
+    }, e => { $("#nbbody").innerHTML = `<p class="nb-msg">${e.code === 1 ? "Geen toestemming voor je locatie. Zet ze aan via Instellingen → Privacy → Locatievoorzieningen → Safari-websites, of zoek een plaats." : "Je locatie kon niet bepaald worden. Zoek een plaats."}</p>` }, {enableHighAccuracy: false, timeout: 10000, maximumAge: 300000});
   };
 
   const build = () => {
