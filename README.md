@@ -58,3 +58,6 @@ In "In huis" staat een overzicht: nu drinken, op dronk, laten liggen, zonder adv
 
 ## Kroegentocht en bewaarde plaatsen
 In "In de buurt" kies je cafés met "+ Kroegentocht" of laat je de 4 meest lokale cafés (3 sterren of meer) binnen 1,5 km voorstellen. De stops worden dichtstbijzijnde-eerst geordend en openen als wandelroute in Google Maps (max. 9 stops). De laatste 6 opgezochte plaatsen worden met hun lijst bewaard (`rr-nearsaved`) en werken ook zonder bereik.
+
+## Openingsuren en kroegentocht-planner
+`uren.js` leest het OpenStreetMap-veld `opening_hours` (dagen, dagbereiken, meerdere tijdvakken, na middernacht, `24/7`, `16:00+`; regels voor feestdagen/maanden worden overgeslagen; wat het niet begrijpt toont het niet). Elk café toont "Open · tot …", "Sluit om …" of "Gesloten · opent …", met de klok van het toestel; "Verberg gesloten" filtert. De planner kiest cafés (aantal, personen, max. wandelafstand, tijd per café, vertrekuur) die bij aankomst nog minstens 30 minuten open zijn, meest lokaal eerst, met voorrang voor cafés die binnenkort sluiten en, bij 6+ personen, voor biertuinen/terrassen. "Andere route" geeft een alternatief met een andere eerste stop.

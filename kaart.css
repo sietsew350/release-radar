@@ -72,7 +72,7 @@
 .nb-off{font-size:13px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#d98a1f 14%,transparent);margin:0 0 10px}
 .nb-tour{border:1px solid color-mix(in srgb,#d98a1f 45%,transparent);background:color-mix(in srgb,#d98a1f 9%,var(--card));border-radius:16px;padding:12px 14px;margin:0 0 16px;display:flex;flex-direction:column;gap:10px}
 .nb-tour.empty{flex-direction:row;align-items:center;justify-content:space-between}
-.nb-tour b{display:block;font:700 15px Inter,sans-serif}.nb-tour small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.4}
+.nb-tour>b,.nb-tour>div>b{display:block;font:700 15px Inter,sans-serif}.nb-tour small b{font-weight:700}.nb-tour small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.4}
 .nb-tour ol{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5}.nb-tour ol span{color:#b5701a;font-size:12px;font-weight:600}
 .nb-tour button,.nb-add{flex:none;font:600 13px Inter,sans-serif;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
 .nb-tb{display:flex;gap:8px;align-items:center}
@@ -80,3 +80,31 @@
 .nb-add{margin:-4px 0 10px 64px;font-size:12.5px;padding:5px 11px}
 .nb-add[aria-pressed=true]{background:#d98a1f;border-color:#d98a1f;color:#1c140c}
 .nb-busy::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;vertical-align:-1px;animation:nbspin .8s linear infinite}@keyframes nbspin{to{transform:rotate(360deg)}}
+.nb-tx .nb-oh{font-weight:600;margin-top:3px}
+.nb-oh.open{color:#2f7d4a}.nb-oh.soon{color:#c07a12}.nb-oh.closed{color:#b5384f}.nb-oh.unk{font-weight:400;color:var(--mut)}
+@media (prefers-color-scheme:dark){.nb-oh.open{color:#7fd19b}.nb-oh.closed{color:#ff8f9f}.nb-oh.soon{color:#f0b45a}}
+.nb-sort{flex-wrap:wrap}
+.tp{display:flex;flex-direction:column;gap:8px;padding:10px 0 2px;border-top:1px solid color-mix(in srgb,#d98a1f 30%,transparent)}
+.tp-r{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+.tp-r>span:first-child{color:var(--mut)}
+.tp-step{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.tp-step button{width:34px;height:32px;border:0;background:none;color:inherit;font:600 18px Inter,sans-serif;cursor:pointer}.tp-step button:disabled{opacity:.3}
+.tp-step b{min-width:22px;text-align:center;font:700 15px Inter,sans-serif}
+.tp-seg{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.nb-tour .tp-seg button{padding:6px 10px;font-size:12.5px}
+.nb-tour .tp-seg button[aria-pressed=true]{background:#d98a1f;border-color:#d98a1f;color:#1c140c}
+.tp-seg input{font:500 13px Inter,sans-serif;padding:5px 8px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:inherit}
+.tp-note{margin:2px 0 0;font-size:12.5px;color:var(--mut);line-height:1.4}
+.nb-tour .tp-pp{padding:5px 10px;font-size:12.5px}
+.tp-warn{margin:0;font-size:13px;color:#b5384f;line-height:1.4}
+.nb-tour>.nb-tgo{display:block;width:100%;border:0;cursor:pointer;box-sizing:border-box}
+.tp-list{list-style:none;padding:0!important;margin:4px 0 0!important;display:flex;flex-direction:column;gap:8px}
+.tp-list li{display:flex;gap:10px;align-items:flex-start}
+.tp-t{flex:none;font:700 13px Inter,sans-serif;padding:3px 8px;border-radius:8px;background:color-mix(in srgb,#d98a1f 22%,transparent);margin-top:1px}
+.tp-list b{font:600 14px Inter,sans-serif;display:block}.tp-list small{margin:0}
+.tp-x{font-style:normal;color:#b5384f;font-weight:600}
+.nb-tour .nb-tb{flex-wrap:wrap}.nb-tour .nb-tb .nb-tgo{flex:1}
+.nb-tour .tp-list span{color:inherit;font-size:inherit;font-weight:inherit}.nb-tour .tp-list .tp-t{font-weight:700;font-size:13px}
+
+.nb-tour .nb-tgo{background:#d98a1f;border:0;color:#1c140c;font:700 14px Inter,sans-serif;padding:11px 14px}
+.tp-r>span:first-child{flex:none}.tp-seg{flex-wrap:nowrap}.nb-tour .tp-seg button{padding:6px 9px}

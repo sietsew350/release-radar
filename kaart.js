@@ -16,8 +16,8 @@
     shop: {lbl: "Drankwinkels", chip: "Winkels", one: "Drankwinkel", col: "#b5384f", ico: '<path d="M4 8h16l-1.5 12h-13z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', g: "liquor store"}
   };
   const RADII = [1, 3, 10];
-  let st = {lat: null, lon: null, name: "", r: 3, mine: false, sort: "best", on: {pub: true, brew: true, shop: true}};
-  try { const o = JSON.parse(localStorage.getItem("rr-near") || "null"); if (o) st = Object.assign(st, o, {on: Object.assign(st.on, o.on || {})}) } catch (e) {}
+  let st = {lat: null, lon: null, name: "", r: 3, mine: false, sort: "best", hideClosed: false, tp: {n: 4, km: 2, p: 2, stay: 45, start: ""}, on: {pub: true, brew: true, shop: true}};
+  try { const o = JSON.parse(localStorage.getItem("rr-near") || "null"); if (o) st = Object.assign(st, o, {on: Object.assign(st.on, o.on || {}), tp: Object.assign(st.tp, o.tp || {})}) } catch (e) {}
   const keep = () => { try { localStorage.setItem("rr-near", JSON.stringify(st)) } catch (e) {} };
   let offAt = 0, places = [], built = false, busy = false, again = false, lastKey = "", tour = [];
   // bewaarde plaatsen: de laatste 6 zoektochten met hun plekken, zodat de lijst ook werkt met slecht bereik
@@ -114,7 +114,10 @@
       realAle: t.real_ale === "yes",
       food: t.food === "yes" || !!t.cuisine,
       web: safeUrl(t.website || t["contact:website"] || t.url),
-      sc: k === "pub" ? score(t) : null
+      sc: k === "pub" ? score(t) : null,
+      oh: t.opening_hours || "",
+      big: t.amenity === "biergarten" || t.outdoor_seating === "yes" || t.beer_garden === "yes" || +t.capacity >= 40,
+      small: t.amenity === "bar" || (+t.capacity > 0 && +t.capacity < 25)
     };
   };
 
@@ -130,6 +133,7 @@
 
   // ---------- tekenen ----------
   const known = () => new Set((window.RRK ? RRK.beers() : []).map(b => (b.b || "").toLowerCase()).filter(Boolean));
+  const hours = p => window.RRH && p.oh ? RRH.label(p.oh) : null;
   const stars = v => `<span class="nb-st" style="--v:${v / 5 * 100}%" aria-hidden="true">★★★★★</span>`;
   const row = (p, kn) => {
     const d = dist(st, p);
@@ -137,7 +141,7 @@
     const hit = p.taps.filter(x => kn.has(x.toLowerCase()));
     return `<li class="nb-it"><a class="nb-go" href="${esc(gmaps(p))}" target="_blank" rel="noopener">
 <span class="nb-ic" style="--c:${KIND[p.k].col}"><svg viewBox="0 0 24 24" aria-hidden="true">${KIND[p.k].ico}</svg></span>
-<span class="nb-tx"><b>${esc(p.n)}</b>${bits.length || p.street ? `<small>${esc(bits.concat(p.street ? [p.street] : []).join(" · "))}</small>` : ""}${p.sc && p.sc.why.length ? `<small class="nb-why">${p.sc.why.map(w => `<span${w[0] === "−" ? ' class="neg"' : ""}>${esc(w.replace("− ", ""))}</span>`).join("")}</small>` : ""}${p.taps.length ? `<small class="nb-tap">Schenkt ${p.taps.map(esc).join(", ")}${hit.length ? ` <em>· ken je al</em>` : ""}</small>` : ""}</span>
+<span class="nb-tx"><b>${esc(p.n)}</b>${(o => o ? `<small class="nb-oh ${o.c}">${esc(o.t)}</small>` : p.k === "pub" ? `<small class="nb-oh unk">Uren onbekend</small>` : "")(hours(p))}${bits.length || p.street ? `<small>${esc(bits.concat(p.street ? [p.street] : []).join(" · "))}</small>` : ""}${p.sc && p.sc.why.length ? `<small class="nb-why">${p.sc.why.map(w => `<span${w[0] === "−" ? ' class="neg"' : ""}>${esc(w.replace("− ", ""))}</span>`).join("")}</small>` : ""}${p.taps.length ? `<small class="nb-tap">Schenkt ${p.taps.map(esc).join(", ")}${hit.length ? ` <em>· ken je al</em>` : ""}</small>` : ""}</span>
 <span class="nb-rt">${p.sc ? `<span class="nb-sc" title="Lokaal-score (schatting)"><i>${p.sc.v.toFixed(1).replace(".", ",")}</i>${stars(p.sc.v)}</span>` : ""}<span class="nb-d">${km(d)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></a>
 ${p.k !== "shop" ? `<button type="button" class="nb-add" data-nt="${esc(p.id)}" aria-pressed="${tour.includes(p.id)}">${tour.includes(p.id) ? `✓ In je tocht (${tour.indexOf(p.id) + 1})` : "+ Kroegentocht"}</button>` : ""}${p.web || p.k === "brew" ? `<div class="nb-ex">${p.web ? `<a href="${esc(p.web)}" target="_blank" rel="noopener">Website</a>` : ""}${p.k === "brew" ? `<a href="https://untappd.com/search?q=${encodeURIComponent(p.n)}&type=brewery" target="_blank" rel="noopener">Bieren op Untappd</a>` : ""}</div>` : ""}</li>`;
   };
@@ -173,16 +177,63 @@ ${taps.length ? `<p><b>Veel geschonken:</b> ${taps.map(t => esc(t.n) + (t.c > 1 
     u.searchParams.set("travelmode", "walking");
     return u.toString();
   };
-  const suggestTour = () => { // de 4 meest lokale cafés binnen 1,5 km (of binnen je straal als die kleiner is)
-    const lim = Math.min(1.5, st.r) + 0.05;
-    const l = places.filter(p => p.k === "pub" && p.named && p.sc && p.sc.v >= 3 && dist(st, p) <= lim).sort((a, b) => b.sc.v - a.sc.v || dist(st, a) - dist(st, b)).slice(0, 4);
-    tour = order(l.map(p => p.id)).map(p => p.id);
+  // planner: kiest cafés die bij aankomst open zijn, binnen de wandelafstand, de meest lokale eerst
+  const WALK = 4.5; // km per uur
+  const startDate = () => {
+    const now = new Date(); if (!st.tp.start) return now;
+    const [h, m] = st.tp.start.split(":").map(Number), d = new Date(now); d.setHours(h, m, 0, 0);
+    if (d < now - 3600000) d.setDate(d.getDate() + 1);
+    return d;
   };
+  const hm = d => String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  const jit = (id, k) => { let h = k * 7919; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return (h % 1000) / 1000 };
+  let alt = 0, firsts = [], planMsg = "";
+  const plan = () => {
+    const tp = st.tp, groot = tp.p >= 6;
+    const cands = places.filter(p => p.k === "pub" && p.named && p.sc && p.sc.v >= 2.5 && dist(st, p) <= st.r + 0.05);
+    let cur = st, t = startDate(), walked = 0; const out = [];
+    for (let i = 0; i < tp.n; i++) {
+      let best = null, bv = -1e9;
+      for (const c of cands) {
+        if (out.includes(c) || (i === 0 && firsts.includes(c.id))) continue;
+        const d = dist(cur, c) * 1.3; if (walked + d > tp.km + 0.05) continue;
+        const arrive = new Date(+t + d / WALK * 3600000);
+        const o = window.RRH ? RRH.openFor(c.oh, arrive, tp.stay) : null; if (o === false) continue;
+        const lf = window.RRH ? RRH.left(c.oh, arrive) : null;
+        const v = c.sc.v + (o === null ? -0.4 : 0) + (lf != null && lf < 150 ? 0.6 : 0) + (groot ? (c.big ? .6 : 0) + (c.small ? -.6 : 0) : 0) - 0.9 * d + (alt ? jit(c.id, alt) * 0.9 : 0);
+        if (v > bv) { bv = v; best = c }
+      }
+      if (!best) break;
+      const d = dist(cur, best) * 1.3; walked += d; t = new Date(+t + d / WALK * 3600000 + tp.stay * 60000); out.push(best); cur = best;
+    }
+    if (out.length) firsts.push(out[0].id);
+    tour = out.map(p => p.id);
+    planMsg = !out.length ? `Geen cafés gevonden die open zijn en binnen ${tp.km} km wandelen liggen. Kies een grotere afstand of een later vertrekuur.` : out.length < tp.n ? `Maar ${out.length} van de ${tp.n} cafés passen: de rest is dicht bij aankomst of ligt te ver. Kies een grotere afstand of straal.` : "";
+  };
+  // tijdschema voor de tocht zoals hij nu is (ook als je zelf cafés koos)
+  const schedule = l => {
+    let cur = st, t = startDate(), walked = 0;
+    return {stops: l.map(p => { const d = dist(cur, p) * 1.3; walked += d; const arrive = new Date(+t + d / WALK * 3600000); t = new Date(+arrive + st.tp.stay * 60000); cur = p; return {p, arrive, open: window.RRH ? RRH.openFor(p.oh, arrive, st.tp.stay) : null, close: window.RRH ? RRH.closesAt(p.oh, arrive) : null} }), walked, end: t};
+  };
+  const step = (k, v, min, max) => `<span class="tp-step"><button type="button" data-tp="${k}" data-d="-1" aria-label="Minder" ${v <= min ? "disabled" : ""}>−</button><b>${v}</b><button type="button" data-tp="${k}" data-d="1" aria-label="Meer" ${v >= max ? "disabled" : ""}>+</button></span>`;
+  const seg = (k, vals, cur, fmt) => `<span class="tp-seg">${vals.map(v => `<button type="button" data-tps="${k}" data-val="${v}" aria-pressed="${cur === v}">${fmt(v)}</button>`).join("")}</span>`;
   const tourBar = () => {
-    const l = order(tour);
-    if (!l.length) return `<div class="nb-tour empty"><div><b>Kroegentocht</b><small>Tik bij cafés op <b>+ Kroegentocht</b>, of laat de app er een voorstellen met de meest lokale cafés dichtbij.</small></div><button type="button" data-ntour="sug">Stel een tocht voor</button></div>`;
-    return `<div class="nb-tour"><div><b>Kroegentocht · ${l.length} ${l.length === 1 ? "stop" : "stops"}</b><small>Te voet ca. ${km(walkKm(l))}${st.mine ? " vanaf je locatie" : ""}, dichtstbijzijnde eerst</small><ol>${l.map(p => `<li>${esc(p.n)}${p.sc ? ` <span>★ ${p.sc.v.toFixed(1).replace(".", ",")}</span>` : ""}</li>`).join("")}</ol></div>
-<div class="nb-tb"><a class="nb-tgo" href="${esc(tourUrl(l))}" target="_blank" rel="noopener">Start route in Google Maps</a><button type="button" data-ntour="clear">Wissen</button></div></div>`;
+    const tp = st.tp, l = tour.map(byId).filter(Boolean);
+    const rondje = tp.p > 1 ? (tp.p === tp.n ? `Met ${tp.p} personen en ${tp.n} cafés trakteert iedereen één rondje.` : tp.p <= 8 ? `<button type="button" class="tp-pp" data-ntour="pp">Eén café per persoon (${tp.p})</button>` : "") : "";
+    const opts = `<div class="tp">
+<div class="tp-r"><span>Cafés</span>${step("n", tp.n, 1, 8)}</div>
+<div class="tp-r"><span>Personen</span>${step("p", tp.p, 1, 20)}</div>
+<div class="tp-r"><span>Max. wandelen</span>${seg("km", [1, 2, 3, 5], tp.km, v => v + " km")}</div>
+<div class="tp-r"><span>Per café</span>${seg("stay", [30, 45, 60, 90], tp.stay, v => v === 90 ? "1u30" : v === 60 ? "1 uur" : v + " min")}</div>
+<div class="tp-r"><span>Vertrek</span><span class="tp-seg"><button type="button" data-tpnow aria-pressed="${!tp.start}">Nu</button><input type="time" id="tpstart" value="${esc(tp.start)}" aria-label="Vertrekuur"></span></div>
+${rondje ? `<p class="tp-note">${rondje}</p>` : ""}${tp.p >= 6 ? `<p class="tp-note">Grote groep: cafés met een biertuin of terras krijgen voorrang, kleine bars minder. Bel vooraf om zeker te zijn van plaats.</p>` : ""}</div>`;
+    if (!l.length) return `<div class="nb-tour"><b>Kroegentocht plannen</b><small>De app kiest de meest lokale cafés die open zijn als je aankomt. Je kunt ook zelf cafés toevoegen met <b>+ Kroegentocht</b>.</small>${opts}<button type="button" class="nb-tgo" data-ntour="plan">Plan mijn tocht</button>${planMsg ? `<p class="tp-warn">${esc(planMsg)}</p>` : ""}</div>`;
+    const sc = schedule(l), mins = Math.round(sc.walked / WALK * 60);
+    return `<div class="nb-tour"><b>Kroegentocht · ${l.length} ${l.length === 1 ? "café" : "cafés"}</b><small>${km(sc.walked)} wandelen (ca. ${mins} min)${st.mine ? " vanaf je locatie" : ""} · vertrek ${hm(startDate())} · klaar rond ${hm(sc.end)}</small>
+<ol class="tp-list">${sc.stops.map(x => `<li><span class="tp-t">${hm(x.arrive)}</span><span><b>${esc(x.p.n)}</b><small>${x.p.sc ? `★ ${x.p.sc.v.toFixed(1).replace(".", ",")} · ` : ""}${x.open === false ? `<em class="tp-x">dicht bij aankomst</em>` : x.close ? `open tot ${x.close}` : x.open ? "open" : "uren onbekend"}</small></span></li>`).join("")}</ol>
+${planMsg ? `<p class="tp-warn">${esc(planMsg)}</p>` : ""}
+<div class="nb-tb"><a class="nb-tgo" href="${esc(tourUrl(l))}" target="_blank" rel="noopener">Start route in Google Maps</a></div>
+<div class="nb-tb"><button type="button" data-ntour="alt">Andere route</button><button type="button" data-ntour="opts" aria-expanded="${!!st.tpOpen}">Instellingen</button><button type="button" data-ntour="clear">Wissen</button></div>${st.tpOpen ? opts + `<button type="button" class="nb-tgo" data-ntour="plan">Opnieuw plannen</button>` : ""}</div>`;
   };
   const draw = msg => {
     const body = $("#nbbody"); if (!body) return;
@@ -192,7 +243,7 @@ ${taps.length ? `<p><b>Veel geschonken:</b> ${taps.map(t => esc(t.n) + (t.c > 1 
     if (msg) { body.innerHTML = head() + `<p class="nb-msg">${msg}</p>`; return }
     const old = offAt ? `<p class="nb-off">Geen verbinding: je ziet de lijst die bewaard werd op ${new Date(offAt).toLocaleDateString("nl-BE", {day: "numeric", month: "long"})}.</p>` : pending ? `<p class="nb-off nb-busy">${esc(pending)}</p>` : "";
     const kn = known();
-    const list = places.filter(p => p.named && dist(st, p) <= st.r + 0.05).sort((a, b) => dist(st, a) - dist(st, b));
+    const list = places.filter(p => p.named && dist(st, p) <= st.r + 0.05 && !(st.hideClosed && (hours(p) || {}).c === "closed")).sort((a, b) => dist(st, a) - dist(st, b));
     tour = tour.filter(id => byId(id));
     let h = head() + old + (st.on.pub ? tourBar() : "") + localBeer(list.filter(p => st.on[p.k]));
     let any = false;
@@ -201,7 +252,7 @@ ${taps.length ? `<p><b>Veel geschonken:</b> ${taps.map(t => esc(t.n) + (t.c > 1 
       const l = list.filter(p => p.k === k);
       if (k === "pub" && st.sort === "best") l.sort((a, b) => b.sc.v - a.sc.v || dist(st, a) - dist(st, b));
       h += `<section class="nb-g"><div class="nb-gh"><h3>${KIND[k].lbl} <span>${l.length}</span></h3><a href="${esc(gmapsAll(k))}" target="_blank" rel="noopener">Alles in Google Maps</a></div>`;
-      if (k === "pub" && l.length) h += `<div class="nb-sort" role="group" aria-label="Sorteren"><button type="button" data-ns="best" aria-pressed="${st.sort === "best"}">Meest lokaal</button><button type="button" data-ns="near" aria-pressed="${st.sort === "near"}">Dichtstbij</button></div><p class="nb-legend">★ Lokaal-score: een schatting op 5 uit de kenmerken in OpenStreetMap (gewone kroeg of bar, keten, cocktails, darts, real ale, open overdag). Het zijn geen reviews: tik op een café voor de echte Google-reviews.</p>`;
+      if (k === "pub" && l.length) h += `<div class="nb-sort" role="group" aria-label="Sorteren"><button type="button" data-ns="best" aria-pressed="${st.sort === "best"}">Meest lokaal</button><button type="button" data-ns="near" aria-pressed="${st.sort === "near"}">Dichtstbij</button><button type="button" data-nhide aria-pressed="${st.hideClosed}">Verberg gesloten</button></div>${st.mine ? "" : `<p class="nb-legend">Openingsuren volgens OpenStreetMap, berekend met de klok van je toestel.</p>`}<p class="nb-legend">★ Lokaal-score: een schatting op 5 uit de kenmerken in OpenStreetMap (gewone kroeg of bar, keten, cocktails, darts, real ale, open overdag). Het zijn geen reviews: tik op een café voor de echte Google-reviews.</p>`;
       h += l.length ? `<ul>${l.slice(0, 40).map(p => row(p, kn)).join("")}</ul>${l.length > 40 ? `<p class="small">En nog ${l.length - 40}: kies een kleinere straal of open ze in Google Maps.</p>` : ""}` : `<p class="nb-none">Geen ${KIND[k].lbl.toLowerCase()} gevonden binnen ${st.r} km.</p>`;
       h += `</section>`;
       any = true;
@@ -299,14 +350,27 @@ ${taps.length ? `<p><b>Veel geschonken:</b> ${taps.map(t => esc(t.n) + (t.c > 1 
     else draw();
   };
 
+  const keepScroll = (el, fn) => { const sel = el.dataset.tp ? `[data-tp="${el.dataset.tp}"][data-d="${el.dataset.d}"]` : el.dataset.tps ? `[data-tps="${el.dataset.tps}"][data-val="${el.dataset.val}"]` : "tpnow" in el.dataset ? "[data-tpnow]" : "[data-nhide]", y = el.getBoundingClientRect().top; fn(); const n = document.querySelector(sel); if (n) scrollBy(0, n.getBoundingClientRect().top - y) };
+  document.addEventListener("change", e => { if (e.target.id === "tpstart") { st.tp.start = e.target.value || ""; keep(); keepScroll(e.target.closest(".tp").querySelector("[data-tpnow]"), () => draw()) } });
   document.addEventListener("submit", e => { if (e.target.id === "nbq") { e.preventDefault(); $("#nbqi").blur(); search($("#nbqi").value) } });
   document.addEventListener("click", e => {
-    const host = $("#kaartapp"); const t = e.target.closest("#nbme,[data-nr],[data-nf],[data-ni],[data-nretry],[data-ns],[data-nt],[data-ntour],[data-nsv]"); if (!t || !host || !host.contains(t)) return;
+    const host = $("#kaartapp"); const t = e.target.closest("#nbme,[data-nr],[data-nf],[data-ni],[data-nretry],[data-ns],[data-nt],[data-ntour],[data-nsv],[data-nhide],[data-tp],[data-tps],[data-tpnow]"); if (!t || !host || !host.contains(t)) return;
     if (t.id === "nbme") locate();
     else if (t.dataset.nr) { st.r = +t.dataset.nr; keep(); lastKey = ""; load() }
     else if (t.dataset.nt) { const id = t.dataset.nt, i = tour.indexOf(id); if (i >= 0) tour.splice(i, 1); else if (tour.length >= MAXT) { alert(`Een tocht kan maximaal ${MAXT} stops hebben.`); return } else tour.push(id); tour = order(tour).map(p => p.id); const y = t.getBoundingClientRect().top; draw(); const n = document.querySelector(`[data-nt="${CSS.escape(id)}"]`); if (n) scrollBy(0, n.getBoundingClientRect().top - y) }
-    else if (t.dataset.ntour === "sug") { suggestTour(); draw(); if (!tour.length) { const b = $(".nb-tour small"); if (b) b.textContent = "Geen lokale cafés (3 sterren of meer) gevonden binnen 1,5 km. Kies ze zelf met + Kroegentocht." } }
-    else if (t.dataset.ntour === "clear") { tour = []; draw() }
+    else if (t.dataset.ntour) {
+      const k = t.dataset.ntour, y = t.getBoundingClientRect().top;
+      if (k === "plan") { alt = 0; firsts = []; plan(); st.tpOpen = false }
+      else if (k === "alt") { alt++; plan() }
+      else if (k === "clear") { tour = []; planMsg = ""; firsts = []; alt = 0 }
+      else if (k === "opts") st.tpOpen = !st.tpOpen;
+      else if (k === "pp") st.tp.n = Math.min(8, st.tp.p);
+      keep(); draw(); const box = $(".nb-tour"); if (box && k !== "opts") scrollBy(0, box.getBoundingClientRect().top - Math.min(y, 120));
+    }
+    else if (t.dataset.tp) { const k = t.dataset.tp, lim = k === "n" ? [1, 8] : [1, 20]; st.tp[k] = Math.max(lim[0], Math.min(lim[1], st.tp[k] + +t.dataset.d)); keep(); keepScroll(t, () => draw()) }
+    else if (t.dataset.tps) { st.tp[t.dataset.tps] = +t.dataset.val; keep(); keepScroll(t, () => draw()) }
+    else if ("tpnow" in t.dataset) { st.tp.start = ""; keep(); keepScroll(t, () => draw()) }
+    else if ("nhide" in t.dataset) { st.hideClosed = !st.hideClosed; keep(); keepScroll(t, () => draw()) }
     else if (t.dataset.nsv) openSaved(t.dataset.nsv);
     else if (t.dataset.ns) { st.sort = t.dataset.ns; keep(); draw() }
     else if (t.dataset.nf) { const k = t.dataset.nf; st.on[k] = !st.on[k]; keep(); draw() }
