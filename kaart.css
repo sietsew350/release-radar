@@ -46,7 +46,7 @@
 .nb-tx em{font-style:normal;color:var(--ok);font-weight:600}
 .nb-d{flex:none;display:flex;align-items:center;gap:2px;font:600 13px Inter,sans-serif;color:var(--mut)}
 .nb-d svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.nb-ex{display:flex;gap:14px;padding:0 14px 11px 64px;margin-top:-4px}
+.nb-ex{display:flex;flex-wrap:wrap;row-gap:6px;gap:14px;padding:0 14px 11px 64px;margin-top:-4px}
 .nb-ex a{font:600 13px Inter,sans-serif;color:var(--amber);text-decoration:none}
 .nb-none{margin:0;padding:14px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);font-size:14px}
 .nb-src{margin-top:22px}
@@ -108,3 +108,9 @@
 
 .nb-tour .nb-tgo{background:#d98a1f;border:0;color:#1c140c;font:700 14px Inter,sans-serif;padding:11px 14px}
 .tp-r>span:first-child{flex:none}.tp-seg{flex-wrap:nowrap}.nb-tour .tp-seg button{padding:6px 9px}
+.nb-gset{margin:18px 0 6px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card)}
+.nb-gset summary{cursor:pointer;font:600 14px Inter,sans-serif}.nb-gset summary span{color:var(--mut);font-weight:500}
+.nb-gset p{font-size:13px;color:var(--mut);line-height:1.45;margin:8px 0}
+.nb-gset button[data-ngk]{font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:none;color:inherit}
+.nb-gerr{color:#b5384f!important}
+.nb-tx .nb-gr{color:var(--ink);font-weight:600}

@@ -33,6 +33,7 @@
   <div class="nb-res" id="nbres" hidden></div>
   <div class="nb-saved" id="nbsaved"></div>
   <div id="nbbody"></div>
+  <details class="nb-gset" id="nbgset"><summary>Google-gegevens <span id="nbgstate"></span></summary><div id="nbgbody"></div></details>
   <p class="small nb-src">Gegevens: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-bijdragers, ingevuld door vrijwilligers. Wat er geschonken wordt kan ontbreken of verouderd zijn; Google Maps toont de actuele openingsuren en reviews.</p>
 </div>`;
 
@@ -99,6 +100,12 @@
     v = Math.min(5, Math.max(1, Math.round(v * 2) / 2));
     return {v, why: why.concat(neg.map(x => "− " + x))};
   };
+  // Facebook/Instagram uit OpenStreetMap: volledige link of enkel de accountnaam; alleen echte facebook.com/instagram.com-adressen
+  const social = (v, base, host) => {
+    v = String(v || "").split(";")[0].trim(); if (!v) return "";
+    if (/^https?:\/\//i.test(v) || /^(www\.)?(facebook|fb|instagram)\.com\//i.test(v)) { const u = safeUrl(v); try { return u && host.test(new URL(u).hostname) ? u : "" } catch (e) { return "" } }
+    const h = v.replace(/^@/, ""); return /^[A-Za-z0-9._-]{2,80}$/.test(h) ? base + h : "";
+  };
   const toPlace = e => {
     const t = e.tags || {}, lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
     const k = kindOf(t); if (!k || lat == null) return null;
@@ -114,6 +121,8 @@
       realAle: t.real_ale === "yes",
       food: t.food === "yes" || !!t.cuisine,
       web: safeUrl(t.website || t["contact:website"] || t.url),
+      fb: social(t["contact:facebook"] || t.facebook, "https://www.facebook.com/", /(^|\.)facebook\.com$|(^|\.)fb\.com$/),
+      ig: social(t["contact:instagram"] || t.instagram, "https://www.instagram.com/", /(^|\.)instagram\.com$/),
       sc: k === "pub" ? score(t) : null,
       oh: t.opening_hours || "",
       big: t.amenity === "biergarten" || t.outdoor_seating === "yes" || t.beer_garden === "yes" || +t.capacity >= 40,
@@ -126,10 +135,85 @@
   const km = d => d < 1 ? Math.max(10, Math.round(d * 100) * 10) + " m" : d.toFixed(d < 10 ? 1 : 0).replace(".", ",") + " km";
   // officiële Google Maps-links (geen sleutel nodig): https://developers.google.com/maps/documentation/urls/get-started
   const gmaps = p => {
+    if (p.g && p.g.uri) return p.g.uri;
     const q = p.named ? [p.n, p.street, p.city || (st.mine ? "" : st.name)].filter(Boolean).join(", ") : `${p.lat},${p.lon}`;
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   };
   const gmapsAll = k => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${KIND[k].g} near ${st.mine ? `${st.lat.toFixed(5)},${st.lon.toFixed(5)}` : st.name}`);
+
+  // ---------- Google Places (optioneel, met je eigen sleutel) ----------
+  // Alleen openingsuren, score en aantal reviews (Places API "Nearby Search", Enterprise-velden).
+  // De sleutel staat enkel op dit toestel (rr-gkey); max. GMAX verzoeken per dag; Google-gegevens worden niet bewaard.
+  const GMAX = 30;
+  const gKey = () => { try { return localStorage.getItem("rr-gkey") || "" } catch (e) { return "" } };
+  const gUse = () => { try { const o = JSON.parse(localStorage.getItem("rr-gcount") || "{}"), d = new Date().toISOString().slice(0, 10); return o.d === d ? o.n : 0 } catch (e) { return 0 } };
+  const gCount = () => { try { localStorage.setItem("rr-gcount", JSON.stringify({d: new Date().toISOString().slice(0, 10), n: gUse() + 1})) } catch (e) {} };
+  let gCache = {key: "", list: null}, gErr = "";
+  const GDAY = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+  const two = n => String(n).padStart(2, "0");
+  // Google-periodes omzetten naar het OpenStreetMap-formaat, zodat uren.js ze kan lezen
+  const gHours = h => {
+    const per = h && h.periods; if (!per || !per.length) return "";
+    if (per.length === 1 && per[0].open && !per[0].close) return "24/7";
+    const byDay = {};
+    for (const x of per) { if (!x.open || !x.close) continue; const d = GDAY[x.open.day]; (byDay[d] = byDay[d] || []).push(`${two(x.open.hour)}:${two(x.open.minute)}-${two(x.close.hour === 0 && x.close.minute === 0 && x.close.day !== x.open.day ? 24 : x.close.hour)}:${two(x.close.minute)}`) }
+    return ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map(d => `${d} ${byDay[d] ? byDay[d].join(",") : "off"}`).join("; ");
+  };
+  const gFetch = async (types) => {
+    const r = await fetch("https://places.googleapis.com/v1/places:searchNearby", {method: "POST", headers: {"Content-Type": "application/json", "X-Goog-Api-Key": gKey(), "X-Goog-FieldMask": "places.id,places.displayName,places.location,places.primaryType,places.rating,places.userRatingCount,places.currentOpeningHours,places.googleMapsUri,places.shortFormattedAddress"},
+      body: JSON.stringify({includedTypes: types, maxResultCount: 20, locationRestriction: {circle: {center: {latitude: st.lat, longitude: st.lon}, radius: Math.min(st.r * 1000, 50000)}}})});
+    gCount();
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error((j.error && j.error.message) || "HTTP " + r.status); e.status = r.status; throw e }
+    return j.places || [];
+  };
+  const gWords = s => norm(s).split(" ").filter(w => w.length > 2 && !/^(the|pub|bar|cafe|inn|and|het|den|der|les|zum|zur)$/.test(w));
+  const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const same = (a, b) => { const x = gWords(a), y = new Set(gWords(b)); return x.some(w => y.has(w)) || norm(a) === norm(b) };
+  const osmOnly = p => { if (!p.g) return p; const q = Object.assign({}, p); delete q.g; q.oh = p.ohOsm ?? p.oh; q.sc = p.sc0 || p.sc; delete q.ohOsm; delete q.sc0; return q };
+  const withG = (p, g) => {
+    const rt = g.rating, n = g.userRatingCount || 0;
+    p.g = {rt, n, uri: /^https:\/\/(maps\.google\.com|www\.google\.com|maps\.app\.goo\.gl)\//.test(g.googleMapsUri || "") ? safeUrl(g.googleMapsUri) : ""};
+    if (p.ohOsm === undefined) p.ohOsm = p.oh;
+    const oh = gHours(g.currentOpeningHours); if (oh) { p.oh = oh; p.ohSrc = "Google" }
+    if (p.sc) {
+      if (!p.sc0) p.sc0 = p.sc;
+      let v = p.sc0.v; const why = p.sc0.why.slice();
+      if (rt && n >= 5) { const d = Math.max(-1, Math.min(0.75, (rt - 4.2) * 1.2)); v += d; if (d < -0.3) why.push("− lage Google-score") }
+      if (n > 2500) { v -= 0.5; why.push("− heel veel bezoekers") }
+      p.sc = {v: Math.min(5, Math.max(1, Math.round(v * 2) / 2)), why};
+    }
+  };
+  const gMerge = list => {
+    for (const g of list) {
+      const loc = g.location; if (!loc) continue;
+      const pt = {lat: loc.latitude, lon: loc.longitude}, name = (g.displayName || {}).text || "";
+      let m = places.filter(p => p.k !== "shop" && dist(p, pt) < 0.08 && same(p.n, name)).sort((a, b) => dist(a, pt) - dist(b, pt))[0];
+      if (!m) m = places.find(p => p.k !== "shop" && dist(p, pt) < 0.015);
+      if (m) { withG(m, g); continue }
+      if (!name) continue;
+      const pub = g.primaryType === "pub", p = {id: "g" + g.id, gOnly: true, k: "pub", brewpub: false, lat: pt.lat, lon: pt.lon, type: pub ? "Pub / café" : "Bar", named: true, n: name, street: g.shortFormattedAddress || "", city: "", taps: [], realAle: false, food: false, web: "", oh: "", sc: score({amenity: pub ? "pub" : "bar", name}), big: false, small: !pub};
+      withG(p, g); places.push(p);
+    }
+  };
+  const gEnrich = async key => {
+    if (!gKey() || st.lat == null) return;
+    if (gCache.key === key && gCache.list) { gMerge(gCache.list); draw(); return }
+    if (gUse() >= GMAX) { gErr = `De daglimiet van ${GMAX} Google-verzoeken is bereikt; morgen weer.`; drawG(); return }
+    try {
+      let list;
+      try { list = await gFetch(["pub", "bar"]) } catch (e) { if (e.status === 400 && !/key|API_KEY/i.test(e.message)) list = await gFetch(["bar"]); else throw e }
+      gErr = ""; gCache = {key, list};
+      if (lastKey === key) { gMerge(list); draw() }
+    } catch (e) { gErr = "Google gaf een fout: " + e.message; drawG() }
+  };
+  const drawG = () => {
+    const b = $("#nbgbody"), s = $("#nbgstate"); if (!b) return;
+    const k = gKey();
+    if (s) s.textContent = k ? (gErr ? "· fout" : `· actief (${gUse()}/${GMAX} vandaag)`) : "· uit";
+    b.innerHTML = k ? `<p>Google vult openingsuren, de Google-score en het aantal reviews aan. Hoogstens ${GMAX} verzoeken per dag; vandaag ${gUse()} gebruikt.</p>${gErr ? `<p class="nb-gerr">${esc(gErr)}</p>` : ""}<button type="button" data-ngk="off">Sleutel verwijderen</button>`
+      : `<p>Met een eigen sleutel voor de Google Places API toont de app de echte openingsuren en Google-scores. De sleutel blijft op dit toestel.</p><form id="nbgform" class="nb-q"><input id="nbgkey" type="password" autocomplete="off" placeholder="Plak hier je API-sleutel" aria-label="Google API-sleutel"><button type="submit">Bewaar</button></form>`;
+  };
 
   // ---------- tekenen ----------
   const known = () => new Set((window.RRK ? RRK.beers() : []).map(b => (b.b || "").toLowerCase()).filter(Boolean));
@@ -141,9 +225,9 @@
     const hit = p.taps.filter(x => kn.has(x.toLowerCase()));
     return `<li class="nb-it"><a class="nb-go" href="${esc(gmaps(p))}" target="_blank" rel="noopener">
 <span class="nb-ic" style="--c:${KIND[p.k].col}"><svg viewBox="0 0 24 24" aria-hidden="true">${KIND[p.k].ico}</svg></span>
-<span class="nb-tx"><b>${esc(p.n)}</b>${(o => o ? `<small class="nb-oh ${o.c}">${esc(o.t)}</small>` : p.k === "pub" ? `<small class="nb-oh unk">Uren onbekend</small>` : "")(hours(p))}${bits.length || p.street ? `<small>${esc(bits.concat(p.street ? [p.street] : []).join(" · "))}</small>` : ""}${p.sc && p.sc.why.length ? `<small class="nb-why">${p.sc.why.map(w => `<span${w[0] === "−" ? ' class="neg"' : ""}>${esc(w.replace("− ", ""))}</span>`).join("")}</small>` : ""}${p.taps.length ? `<small class="nb-tap">Schenkt ${p.taps.map(esc).join(", ")}${hit.length ? ` <em>· ken je al</em>` : ""}</small>` : ""}</span>
+<span class="nb-tx"><b>${esc(p.n)}</b>${(o => o ? `<small class="nb-oh ${o.c}">${esc(o.t)}</small>` : p.k === "pub" ? `<small class="nb-oh unk">Uren onbekend</small>` : "")(hours(p))}${bits.length || p.street ? `<small>${esc(bits.concat(p.street ? [p.street] : []).join(" · "))}</small>` : ""}${p.g && p.g.rt ? `<small class="nb-gr">Google ★ ${String(p.g.rt).replace(".", ",")} · ${p.g.n.toLocaleString("nl-BE")} ${p.g.n === 1 ? "review" : "reviews"}</small>` : ""}${p.sc && p.sc.why.length ? `<small class="nb-why">${p.sc.why.map(w => `<span${w[0] === "−" ? ' class="neg"' : ""}>${esc(w.replace("− ", ""))}</span>`).join("")}</small>` : ""}${p.taps.length ? `<small class="nb-tap">Schenkt ${p.taps.map(esc).join(", ")}${hit.length ? ` <em>· ken je al</em>` : ""}</small>` : ""}</span>
 <span class="nb-rt">${p.sc ? `<span class="nb-sc" title="Lokaal-score (schatting)"><i>${p.sc.v.toFixed(1).replace(".", ",")}</i>${stars(p.sc.v)}</span>` : ""}<span class="nb-d">${km(d)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span></a>
-${p.k !== "shop" ? `<button type="button" class="nb-add" data-nt="${esc(p.id)}" aria-pressed="${tour.includes(p.id)}">${tour.includes(p.id) ? `✓ In je tocht (${tour.indexOf(p.id) + 1})` : "+ Kroegentocht"}</button>` : ""}${p.web || p.k === "brew" ? `<div class="nb-ex">${p.web ? `<a href="${esc(p.web)}" target="_blank" rel="noopener">Website</a>` : ""}${p.k === "brew" ? `<a href="https://untappd.com/search?q=${encodeURIComponent(p.n)}&type=brewery" target="_blank" rel="noopener">Bieren op Untappd</a>` : ""}</div>` : ""}</li>`;
+${p.k !== "shop" ? `<button type="button" class="nb-add" data-nt="${esc(p.id)}" aria-pressed="${tour.includes(p.id)}">${tour.includes(p.id) ? `✓ In je tocht (${tour.indexOf(p.id) + 1})` : "+ Kroegentocht"}</button>` : ""}${(ex => ex.length ? `<div class="nb-ex">${ex.join("")}</div>` : "")([p.web ? `<a href="${esc(p.web)}" target="_blank" rel="noopener">Website</a>` : "", p.fb ? `<a href="${esc(p.fb)}" target="_blank" rel="noopener">Facebook</a>` : "", p.ig ? `<a href="${esc(p.ig)}" target="_blank" rel="noopener">Instagram</a>` : "", p.k === "pub" ? `<a href="https://untappd.com/search?q=${encodeURIComponent(p.n)}&type=venue" target="_blank" rel="noopener">Op tap (Untappd)</a>` : "", p.k === "brew" ? `<a href="https://untappd.com/search?q=${encodeURIComponent(p.n)}&type=brewery" target="_blank" rel="noopener">Bieren op Untappd</a>` : ""].filter(Boolean))}</li>`;
   };
   const localBeer = list => {
     const brews = list.filter(p => p.k === "brew" && p.named);
@@ -238,7 +322,7 @@ ${planMsg ? `<p class="tp-warn">${esc(planMsg)}</p>` : ""}
   const draw = msg => {
     const body = $("#nbbody"); if (!body) return;
     const intro = $("#nbintro"); if (intro) intro.hidden = st.lat != null;
-    drawSaved();
+    drawSaved(); drawG();
     if (st.lat == null) { body.innerHTML = ""; return }
     if (msg) { body.innerHTML = head() + `<p class="nb-msg">${msg}</p>`; return }
     const old = offAt ? `<p class="nb-off">Geen verbinding: je ziet de lijst die bewaard werd op ${new Date(offAt).toLocaleDateString("nl-BE", {day: "numeric", month: "long"})}.</p>` : pending ? `<p class="nb-off nb-busy">${esc(pending)}</p>` : "";
@@ -252,7 +336,7 @@ ${planMsg ? `<p class="tp-warn">${esc(planMsg)}</p>` : ""}
       const l = list.filter(p => p.k === k);
       if (k === "pub" && st.sort === "best") l.sort((a, b) => b.sc.v - a.sc.v || dist(st, a) - dist(st, b));
       h += `<section class="nb-g"><div class="nb-gh"><h3>${KIND[k].lbl} <span>${l.length}</span></h3><a href="${esc(gmapsAll(k))}" target="_blank" rel="noopener">Alles in Google Maps</a></div>`;
-      if (k === "pub" && l.length) h += `<div class="nb-sort" role="group" aria-label="Sorteren"><button type="button" data-ns="best" aria-pressed="${st.sort === "best"}">Meest lokaal</button><button type="button" data-ns="near" aria-pressed="${st.sort === "near"}">Dichtstbij</button><button type="button" data-nhide aria-pressed="${st.hideClosed}">Verberg gesloten</button></div>${st.mine ? "" : `<p class="nb-legend">Openingsuren volgens OpenStreetMap, berekend met de klok van je toestel.</p>`}<p class="nb-legend">★ Lokaal-score: een schatting op 5 uit de kenmerken in OpenStreetMap (gewone kroeg of bar, keten, cocktails, darts, real ale, open overdag). Het zijn geen reviews: tik op een café voor de echte Google-reviews.</p>`;
+      if (k === "pub" && l.length) h += `<div class="nb-sort" role="group" aria-label="Sorteren"><button type="button" data-ns="best" aria-pressed="${st.sort === "best"}">Meest lokaal</button><button type="button" data-ns="near" aria-pressed="${st.sort === "near"}">Dichtstbij</button><button type="button" data-nhide aria-pressed="${st.hideClosed}">Verberg gesloten</button></div>${st.mine ? "" : `<p class="nb-legend">Openingsuren volgens OpenStreetMap, berekend met de klok van je toestel.</p>`}<p class="nb-legend">★ Lokaal-score: een schatting op 5 uit de kenmerken in OpenStreetMap (gewone kroeg of bar, keten, cocktails, darts, real ale, open overdag). ${gKey() ? "Met je Google-sleutel telt ook de Google-score mee (en heel veel reviews telt licht negatief: vaak toeristisch). Uren komen dan van Google." : "Het zijn geen reviews: tik op een café voor de echte Google-reviews."}</p>`;
       h += l.length ? `<ul>${l.slice(0, 40).map(p => row(p, kn)).join("")}</ul>${l.length > 40 ? `<p class="small">En nog ${l.length - 40}: kies een kleinere straal of open ze in Google Maps.</p>` : ""}` : `<p class="nb-none">Geen ${KIND[k].lbl.toLowerCase()} gevonden binnen ${st.r} km.</p>`;
       h += `</section>`;
       any = true;
@@ -264,7 +348,7 @@ ${planMsg ? `<p class="tp-warn">${esc(planMsg)}</p>` : ""}
   // ---------- ophalen ----------
   const toPlaces = j => { const seen = new Set(); return (j.elements || []).map(toPlace).filter(p => p && !seen.has(p.id) && seen.add(p.id)) };
   const remember = key => {
-    SAVED = [{key, name: st.name || "je locatie", mine: st.mine, lat: st.lat, lon: st.lon, r: st.r, at: Date.now(), places: places.filter(p => p.named)}].concat(SAVED.filter(x => x.key !== key && !(x.name === st.name && !x.mine && !st.mine))).slice(0, 6);
+    SAVED = [{key, name: st.name || "je locatie", mine: st.mine, lat: st.lat, lon: st.lon, r: st.r, at: Date.now(), places: places.filter(p => p.named && !p.gOnly).map(osmOnly)}].concat(SAVED.filter(x => x.key !== key && !(x.name === st.name && !x.mine && !st.mine))).slice(0, 6);
     keepSaved();
   };
   let pending = ""; // tekst onder de lijst zolang er nog bijgeladen wordt
@@ -292,7 +376,7 @@ ${planMsg ? `<p class="tp-warn">${esc(planMsg)}</p>` : ""}
       })();
       const j = await Promise.any([ov, nm]);
       stop.on = true; apply(j); stop.done = true;
-      busy = false; remember(key); drawSaved();
+      busy = false; remember(key); drawSaved(); gEnrich(key);
       // won de reserve, dan alsnog de vollere Overpass-lijst tonen als die nog komt
       if (!ovDone) ov.then(j2 => { if (lastKey === key && !busy) { places = toPlaces(j2); remember(key); draw() } }, () => {});
       if (again) { again = false; load(true) }
@@ -352,9 +436,11 @@ ${planMsg ? `<p class="tp-warn">${esc(planMsg)}</p>` : ""}
 
   const keepScroll = (el, fn) => { const sel = el.dataset.tp ? `[data-tp="${el.dataset.tp}"][data-d="${el.dataset.d}"]` : el.dataset.tps ? `[data-tps="${el.dataset.tps}"][data-val="${el.dataset.val}"]` : "tpnow" in el.dataset ? "[data-tpnow]" : "[data-nhide]", y = el.getBoundingClientRect().top; fn(); const n = document.querySelector(sel); if (n) scrollBy(0, n.getBoundingClientRect().top - y) };
   document.addEventListener("change", e => { if (e.target.id === "tpstart") { st.tp.start = e.target.value || ""; keep(); keepScroll(e.target.closest(".tp").querySelector("[data-tpnow]"), () => draw()) } });
+  document.addEventListener("submit", e => { if (e.target.id === "nbgform") { e.preventDefault(); const v = $("#nbgkey").value.trim(); if (!/^[A-Za-z0-9_\-]{20,}$/.test(v)) { alert("Dat lijkt geen geldige API-sleutel."); return } try { localStorage.setItem("rr-gkey", v) } catch (x) {} gErr = ""; gCache = {key: "", list: null}; drawG(); gEnrich(lastKey) } });
   document.addEventListener("submit", e => { if (e.target.id === "nbq") { e.preventDefault(); $("#nbqi").blur(); search($("#nbqi").value) } });
   document.addEventListener("click", e => {
-    const host = $("#kaartapp"); const t = e.target.closest("#nbme,[data-nr],[data-nf],[data-ni],[data-nretry],[data-ns],[data-nt],[data-ntour],[data-nsv],[data-nhide],[data-tp],[data-tps],[data-tpnow]"); if (!t || !host || !host.contains(t)) return;
+    const host = $("#kaartapp"); const gk = e.target.closest("[data-ngk]"); if (gk) { if (confirm("Google-sleutel van dit toestel verwijderen?")) { try { localStorage.removeItem("rr-gkey") } catch (x) {} gCache = {key: "", list: null}; places = places.filter(p => !p.gOnly).map(osmOnly); draw() } return }
+    const t = e.target.closest("#nbme,[data-nr],[data-nf],[data-ni],[data-nretry],[data-ns],[data-nt],[data-ntour],[data-nsv],[data-nhide],[data-tp],[data-tps],[data-tpnow]"); if (!t || !host || !host.contains(t)) return;
     if (t.id === "nbme") locate();
     else if (t.dataset.nr) { st.r = +t.dataset.nr; keep(); lastKey = ""; load() }
     else if (t.dataset.nt) { const id = t.dataset.nt, i = tour.indexOf(id); if (i >= 0) tour.splice(i, 1); else if (tour.length >= MAXT) { alert(`Een tocht kan maximaal ${MAXT} stops hebben.`); return } else tour.push(id); tour = order(tour).map(p => p.id); const y = t.getBoundingClientRect().top; draw(); const n = document.querySelector(`[data-nt="${CSS.escape(id)}"]`); if (n) scrollBy(0, n.getBoundingClientRect().top - y) }
