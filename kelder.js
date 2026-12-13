@@ -42,7 +42,8 @@
   // ---------- echte flesfoto's (data/images.json: id -> foto-URL van de webshop) ----------
   let IMG = {};
   fetch("data/images.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).then(j => { IMG = j || {}; if (RR.D) render() }).catch(() => {});
-  const photo = b => IMG[b.id] ? `<div class="photo"><img src="${esc(RR.safeUrl(IMG[b.id]))}" alt="Foto van ${esc(b.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>` : "";
+  const picOf = b => IMG[b.id] || b.img || "";
+  const photo = b => picOf(b) ? `<div class="photo"><img src="${esc(RR.safeUrl(picOf(b)))}" alt="Foto van ${esc(b.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>` : "";
   // foto laadt niet: weghalen, dan blijft de getekende fles zichtbaar
   document.addEventListener("error", e => { const t = e.target; if (t && t.tagName === "IMG" && t.closest) { const w = t.closest(".photo,.dphoto"); if (w) w.remove() } }, true);
 
@@ -144,12 +145,14 @@
 ${pre.id ? "" : `<label class="chk"><input type="checkbox" name="huis" ${pre.drink ? "" : "checked"}> In mijn kelder (in huis)</label>
 <label>Aantal flessen<input name="cnt" type="number" min="1" value="1" inputmode="numeric"></label>
 <label class="chk"><input type="checkbox" name="drink" ${pre.drink ? "checked" : ""}> Al gedronken</label>`}
-<input type="hidden" name="ean" value="${esc(pre.ean || "")}"><input type="hidden" name="eid" value="${esc(pre.id || "")}">
-<button class="go2" type="submit">Bewaren</button>${pre.note ? `<p class="note">${esc(pre.note)}</p>` : ""}</form>`);
+<input type="hidden" name="ean" value="${esc(pre.ean || "")}"><input type="hidden" name="eid" value="${esc(pre.id || "")}"><input type="hidden" name="x" value="${esc(JSON.stringify(pre.x || {}))}">
+<button class="go2" type="submit">Bewaren</button><button class="look" type="button" data-a="look">Gegevens opzoeken</button><p class="note" id="bfnote">${esc(pre.note || "Tip: vul de naam in en tik op Gegevens opzoeken om stijl, alcohol en meer aan te vullen.")}</p></form>`);
 
   const submitForm = f => {
     const d = Object.fromEntries(new FormData(f)); if (!d.n.trim()) return;
-    const fields = {n: d.n.trim(), b: d.b.trim(), style: d.style.trim(), abv: d.abv.trim(), vol: d.vol.trim(), price: d.price.trim()};
+    let x = {}; try { x = JSON.parse(d.x || "{}") } catch (e) {}
+    const fields = {n: d.n.trim(), b: d.b.trim(), style: d.style.trim(), abv: d.abv.trim(), vol: volume(d.vol), price: d.price.trim()};
+    for (const k of ["wd", "ibu", "rt", "rs", "rn", "ut", "img"]) if (x[k]) fields[k] = x[k];
     if (d.eid) { const b = beers.find(x => x.id === d.eid); if (b) Object.assign(b, fields); saveBeers(); close(); refresh(); return }
     const id = "c-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     beers.push({id, ...fields, ean: d.ean, src: d.ean ? "scan" : "zelf", added: today()}); saveBeers();
@@ -162,8 +165,8 @@ ${pre.id ? "" : `<label class="chk"><input type="checkbox" name="huis" ${pre.dri
   const details = id => {
     const b = all().get(id); if (!b) return; const d = drunk[id];
     const stars = d ? `<p class="note">Jouw score</p><div class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-a="star" data-id="${esc(id)}" data-s="${i}" class="${d.s && num(d.s) >= i - .25 ? "on" : ""}" aria-label="${i} ster">★</button>`).join("")}</div>` : "";
-    open(`<div class="det2">${IMG[id] ? `<div class="dphoto"><img src="${esc(RR.safeUrl(IMG[id]))}" alt="" referrerpolicy="no-referrer" decoding="async"></div>` : ""}<h3>${esc(b.n)}</h3><dl>
-${b.b ? `<dt>Brouwerij</dt><dd>${esc(b.b)}</dd>` : ""}${RR.ok(b.style) ? `<dt>Stijl</dt><dd>${esc(b.style)}</dd>` : ""}${RR.ok(b.abv) ? `<dt>Alcohol</dt><dd>${esc(b.abv)}</dd>` : ""}${RR.ok(b.vol) ? `<dt>Inhoud</dt><dd>${esc(b.vol)}</dd>` : ""}
+    open(`<div class="det2">${picOf(b) ? `<div class="dphoto"><img src="${esc(RR.safeUrl(picOf(b)))}" alt="" referrerpolicy="no-referrer" decoding="async"></div>` : ""}<h3>${esc(b.n)}</h3><dl>
+${b.b ? `<dt>Brouwerij</dt><dd>${esc(b.b)}</dd>` : ""}${RR.ok(b.style) ? `<dt>Stijl</dt><dd>${esc(b.style)}</dd>` : ""}${RR.ok(b.abv) ? `<dt>Alcohol</dt><dd>${esc(b.abv)}</dd>` : ""}${RR.ok(b.vol) ? `<dt>Inhoud</dt><dd>${esc(b.vol)}</dd>` : ""}${b.ibu ? `<dt>Bitterheid</dt><dd>${esc(b.ibu)} IBU</dd>` : ""}${b.rt ? `<dt>Score</dt><dd>${esc(String(b.rt).replace(".", ","))} / 5${b.rs ? ` op ${esc(b.rs)}` : ""}${b.rn ? ` <small>(${Number(b.rn).toLocaleString("nl-BE")} beoordelingen)</small>` : ""}</dd>` : ""}${b.ut ? `<dt>Untappd</dt><dd><a href="https://untappd.com/beer/${esc(b.ut)}" target="_blank" rel="noopener">Bekijk op Untappd</a></dd>` : ""}
 <dt>In huis</dt><dd>${cnt(id)} ${cnt(id) === 1 ? "fles" : "flessen"}</dd>
 ${d ? `<dt>Gedronken</dt><dd>${d.d ? new Date(d.d + "T12:00:00").toLocaleDateString("nl-BE", {day: "numeric", month: "long", year: "numeric"}) : "ja"}${d.c > 1 ? ` · ${d.c} keer` : ""}${d.src === "untappd" ? " · uit Untappd" : ""}</dd>` : ""}
 ${b.ean ? `<dt>Barcode</dt><dd>${esc(b.ean)}</dd>` : ""}</dl>${stars}${cnt(id) || KEEP[id] || b.keep ? keepEdit(b) : ""}
@@ -192,16 +195,92 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
     catch (e) { if (m) m.textContent = "Geen barcode gevonden op de foto. Probeer van dichterbij, of vul het bier zelf in." }
   };
   const lookup = async code => {
-    open(`<h3>Opzoeken…</h3><p class="msg">Barcode ${esc(code)} zoeken in Open Food Facts…</p>`);
+    open(`<h3>Opzoeken…</h3><p class="msg">Barcode ${esc(code)} opzoeken…</p>`);
     const known = beers.find(b => b.ean === code); if (known) { details(known.id); return }
+    let pre = {ean: code}, src = [];
     try {
-      const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_nl,product_name_fr,brands,quantity,nutriments,categories`);
+      const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_nl,product_name_fr,brands,quantity,nutriments,categories_tags`);
       const j = await r.json(); const p = j && j.status === 1 && j.product;
-      if (!p) { form({ean: code, note: `Barcode ${code} staat niet in Open Food Facts. Vul het bier zelf in.`}); return }
-      const ab = p.nutriments && (p.nutriments.alcohol_100g ?? p.nutriments.alcohol_value ?? p.nutriments.alcohol);
-      form({ean: code, n: p.product_name_nl || p.product_name || p.product_name_fr || "", b: String(p.brands || "").split(",")[0].trim(), vol: p.quantity || "", abv: ab ? String(ab).replace(".", ",") + "%" : "", note: "Gevonden in Open Food Facts. Controleer de gegevens en tik op Bewaren."});
-    } catch (e) { form({ean: code, note: "Opzoeken lukte niet (geen internet?). Vul het bier zelf in."}) }
+      if (p) {
+        const ab = p.nutriments && (p.nutriments.alcohol_100g ?? p.nutriments.alcohol_value ?? p.nutriments.alcohol);
+        Object.assign(pre, {n: p.product_name_nl || p.product_name || p.product_name_fr || "", b: String(p.brands || "").split(",")[0].trim(), vol: volume(p.quantity), abv: ab ? pct(ab) : "", style: styleFromTags(p.categories_tags)});
+        src.push("Open Food Facts");
+      }
+    } catch (e) {}
+    if (!pre.n) { form({...pre, note: src.length ? "Gevonden zonder naam. Vul de naam in en tik op Gegevens opzoeken." : `Barcode ${code} staat niet in Open Food Facts. Vul de naam in en tik op Gegevens opzoeken, of vul alles zelf in.`}); return }
+    open(`<h3>Opzoeken…</h3><p class="msg">${esc(pre.n)} gevonden. Stijl, alcohol en meer opzoeken…</p>`);
+    const more = await enrich(pre);
+    form({...more.pre, note: noteFor(src.concat(more.src))});
   };
+
+  // ---------- gegevens aanvullen (alleen lege velden; niets verzinnen) ----------
+  const pct = v => { const n = parseFloat(String(v).replace(",", ".")); return isFinite(n) && n > 0 && n < 70 ? String(+n.toFixed(1)).replace(".", ",") + "%" : "" };
+  const volume = q => {
+    const m = String(q || "").toLowerCase().replace(",", ".").match(/([\d.]+)\s*(ml|cl|l)\b/); if (!m) return String(q || "").trim();
+    const cl = m[2] === "ml" ? +m[1] / 10 : m[2] === "l" ? +m[1] * 100 : +m[1];
+    return isFinite(cl) && cl > 0 ? String(+cl.toFixed(1)).replace(".", ",") + " cl" : String(q).trim();
+  };
+  const STYLES = [[/quadrupel|quadruple/, "Quadrupel"], [/tripel|triple/, "Tripel"], [/dubbel|dubbel|double-beer|dubbels/, "Dubbel"], [/imperial-stout/, "Imperial stout"], [/stout/, "Stout"], [/porter/, "Porter"], [/gueuze|geuze/, "Geuze"], [/kriek/, "Kriek"], [/lambic|lambiek/, "Lambiek"], [/saison/, "Saison"], [/neipa|new-england/, "NEIPA"], [/ipa|india-pale/, "IPA"], [/witbier|wheat|white-beer|blanche/, "Witbier"], [/oud-bruin|flanders-red|red-ale|rouge/, "Vlaams rood-bruin"], [/sour|zuur/, "Zuur bier"], [/amber/, "Amber"], [/blond|blonde/, "Blond"], [/pils|pilsner|lager/, "Pils"], [/trappist/, "Trappist"], [/abbey|abdij/, "Abdijbier"]];
+  const styleFromTags = tags => { const t = (tags || []).filter(x => /beer|bier|biere|ale|lager|stout|porter|lambic|gueuze|kriek|saison|pils/.test(x)).join(" "); for (const [re, n] of STYLES) if (re.test(t)) return n; return "" };
+  const WD = "https://www.wikidata.org/w/api.php?origin=*&format=json&";
+  const wdGet = async q => { const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000); try { const r = await fetch(WD + q, {signal: ctl.signal}); return r.ok ? await r.json() : null } finally { clearTimeout(to) } };
+  const BEERY = /bier|beer|bière|biere|ale\b|stout|porter|trappist|brouw|brew|lambiek|lambic|geuze|gueuze|kriek|tripel|dubbel|saison|pils|ipa\b/i;
+  const GENERIC = /^(bier|beer|biermerk|beer brand|merk|brand|product|alcoholische drank|alcoholic beverage|drank|drink|trappistenbier|trappist beer|abdijbier|abbey beer|speciaalbier|belgisch bier|belgian beer)$/i;
+  const words = s => norm(s).split(" ").filter(w => w.length >= 3 && !/^(the|les|des|van|het|bier|beer|biere|brouwerij|brasserie|brewery|cl|ml)$/.test(w));
+  const wikidata = async (n, b) => {
+    const q = b && !norm(n).includes(norm(b)) ? `${b} ${n}` : n;
+    let hits = [];
+    for (const lang of ["nl", "en"]) {
+      const j = await wdGet(`action=wbsearchentities&type=item&limit=7&language=${lang}&uselang=nl&search=${encodeURIComponent(q)}`);
+      hits = (j && j.search || []).filter(h => BEERY.test(h.description || "")); if (hits.length) break;
+    }
+    const want = words(n);
+    const hit = hits.find(h => { const l = words(h.label + " " + (h.aliases || []).join(" ") + " " + (h.match && h.match.text || "")); return want.length && want.every(w => l.includes(w)) }) || hits.find(h => { const l = words(h.label); return want.some(w => l.includes(w)) });
+    if (!hit) return null;
+    const e = await wdGet(`action=wbgetentities&props=claims&ids=${hit.id}`); const c = e && e.entities && e.entities[hit.id] && e.entities[hit.id].claims; if (!c) return null;
+    const vals = p => (c[p] || []).map(x => x.mainsnak && x.mainsnak.datavalue && x.mainsnak.datavalue.value).filter(v => v != null);
+    const ids = [...vals("P31").map(v => v.id), ...vals("P176").map(v => v.id), ...(c.P444 || []).flatMap(x => (x.qualifiers && x.qualifiers.P447 || []).map(q => q.datavalue && q.datavalue.value.id))].filter(Boolean);
+    const L = {}; if (ids.length) { const l = await wdGet(`action=wbgetentities&props=labels&languages=nl|en&ids=${[...new Set(ids)].slice(0, 40).join("|")}`); for (const [k, v] of Object.entries(l && l.entities || {})) L[k] = (v.labels.nl || v.labels.en || {}).value || "" }
+    const style = vals("P31").map(v => L[v.id]).find(x => x && !GENERIC.test(x)) || "";
+    const abv = vals("P2665").map(v => pct(v.amount))[0] || "";
+    const ibu = vals("P6088").map(v => Math.round(parseFloat(v.amount)))[0] || "";
+    const brew = vals("P176").map(v => L[v.id]).find(Boolean) || "";
+    let rt = "", rs = "", rn = "";
+    for (const x of c.P444 || []) { const v = x.mainsnak.datavalue && x.mainsnak.datavalue.value; const m = /^([\d.]+)\/5$/.exec(v || ""); if (!m) continue; const src = (x.qualifiers && x.qualifiers.P447 || []).map(q => q.datavalue && L[q.datavalue.value.id]).find(Boolean) || ""; const cnt = (x.qualifiers && x.qualifiers.P7887 || []).map(q => q.datavalue && parseInt(q.datavalue.value.amount)).find(Boolean) || ""; if (!rt || /untappd/i.test(src)) { rt = m[1]; rs = src; rn = cnt } }
+    const ut = vals("P13423")[0] || "";
+    const img = vals("P18")[0] ? "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(vals("P18")[0].replace(/ /g, "_")) + "?width=600" : "";
+    return {wd: hit.id, label: hit.label, style: style ? style.charAt(0).toUpperCase() + style.slice(1) : "", abv, ibu, brew, rt, rs, rn, ut: /^\d+$/.test(ut) ? ut : "", img};
+  };
+  const fromReleases = n => { const k = norm(n); return (RR.D ? RR.D.releases : []).find(r => norm(r.n) === k || norm(r.b + " " + r.n) === k) };
+  const enrich = async pre => {
+    pre = {...pre}; const src = []; const x = Object.assign({}, pre.x);
+    const rel = pre.n && fromReleases(pre.n);
+    if (rel) { for (const f of ["abv", "vol"]) if (!pre[f] && RR.ok(rel[f])) pre[f] = rel[f]; if (!pre.b) pre.b = rel.b; if (!pre.price && RR.ok(rel.price)) pre.price = rel.price; src.push("de releaselijst" + (rel.shop && rel.shop.n ? ` (prijs bij ${rel.shop.n})` : "")) }
+    try {
+      const w = pre.n && await wikidata(pre.n, pre.b);
+      if (w) {
+        const filled = [];
+        if (!pre.style && w.style) { pre.style = w.style; filled.push("stijl") }
+        if (!pre.abv && w.abv) { pre.abv = w.abv; filled.push("alcohol") }
+        if (!pre.b && w.brew) { pre.b = w.brew; filled.push("brouwerij") }
+        Object.assign(x, {wd: w.wd}, w.ibu ? {ibu: w.ibu} : {}, w.rt ? {rt: w.rt, rs: w.rs, rn: w.rn} : {}, w.ut ? {ut: w.ut} : {}, w.img ? {img: w.img} : {});
+        if (w.ibu) filled.push("bitterheid"); if (w.rt) filled.push("score"); if (w.img) filled.push("foto");
+        src.push(`Wikidata${filled.length ? " (" + filled.join(", ") + ")" : ""}`);
+      }
+    } catch (e) {}
+    pre.x = x; return {pre, src};
+  };
+  const lookForm = async btn => {
+    const f = btn.closest("form"), note = $("#bfnote"), v = k => f.elements[k] ? f.elements[k].value.trim() : "";
+    if (!v("n")) { note.textContent = "Vul eerst de naam van het bier in."; f.elements.n.focus(); return }
+    btn.disabled = true; note.textContent = "Opzoeken…";
+    let x = {}; try { x = JSON.parse(v("x") || "{}") } catch (e) {}
+    const {pre, src} = await enrich({n: v("n"), b: v("b"), style: v("style"), abv: v("abv"), vol: v("vol"), price: v("price"), x});
+    for (const k of ["b", "style", "abv", "vol", "price"]) if (f.elements[k] && !f.elements[k].value.trim() && pre[k]) f.elements[k].value = pre[k];
+    f.elements.x.value = JSON.stringify(pre.x || {});
+    note.textContent = noteFor(src); btn.disabled = false;
+  };
+  const noteFor = src => src.length ? `Gevonden via ${src.join(" en ")}. Controleer de gegevens en tik op Bewaren.` : "Niets extra gevonden. Vul aan wat je weet en tik op Bewaren.";
 
   // ---------- Untappd-import ----------
   const parseCSV = t => { const rows = []; let row = [], f = "", q = false; for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++ } else q = false } else f += c } else if (c === '"') q = true; else if (c === ",") { row.push(f); f = "" } else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = "" } else f += c } if (f || row.length) { row.push(f); rows.push(row) } const hd = (rows.shift() || []).map(h => h.trim().toLowerCase()); return rows.filter(r => r.length > 1).map(r => Object.fromEntries(hd.map((h, i) => [h, r[i]]))) };
@@ -236,7 +315,7 @@ ${b.rel ? "" : `<button class="cel-btn" data-a="edit" data-id="${esc(id)}">Bewer
     if (t.dataset.tab && t.closest("#kelderapp")) { TAB = t.dataset.tab; CUR = 0; render(); return }
     if (t.classList.contains("cub") || t.classList.contains("kgo")) { goSlide(+t.dataset.i); if (t.classList.contains("kgo")) { const c = $("#car"); if (c) c.scrollIntoView({behavior: "smooth", block: "center"}) } return }
     const a = t.dataset.a, id = t.dataset.id; if (!a || !(t.closest("#kelderapp") || t.closest(".sheet"))) return;
-    if (a === "add") addMenu(); else if (a === "close") close(); else if (a === "scan") scan(); else if (a === "form") { stopScan(); form() } else if (a === "untappd") untappd();
+    if (a === "add") addMenu(); else if (a === "close") close(); else if (a === "scan") scan(); else if (a === "form") { stopScan(); form() } else if (a === "untappd") untappd(); else if (a === "look") lookForm(t);
     else if (a === "more") { CAPN += 120; render() }
     else if (a === "det") details(id);
     else if (a === "plus") { got[id] = cnt(id) + 1; refresh(); if (!sheet.hidden) details(id) }

@@ -120,3 +120,7 @@ body[data-view=kelder] .tabbar button[aria-current=true]{color:#fbe3b8}
 .kin input{width:100%}
 .kin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}.kin label{display:grid;gap:4px;font-size:13px;color:#6b5a48}
 .kin input{min-height:44px;border:1px solid #ead8bf;border-radius:10px;padding:0 12px;font:16px Inter,sans-serif;background:#fff;color:#1d1208}
+.frm .look{min-height:46px;border:1.5px solid #1d1208;border-radius:12px;background:transparent;color:#1d1208;font:700 15px Inter,sans-serif;cursor:pointer;margin-top:8px;width:100%}
+.frm .look:disabled{opacity:.5}
+.det2 dd small{color:#6b5a48}
+.det2 dd a{color:#b86f0e;font-weight:600}
