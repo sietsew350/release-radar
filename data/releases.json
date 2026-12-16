@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-16",
  "calendar": [
   {
    "id": "k-wvl",
@@ -8,7 +8,7 @@
    "title": "Westvleteren: nieuwe bakken in de abdijwebshop",
    "brewery": "Westvleteren",
    "status": "bevestigd",
-   "note": "Elke dag komt er een beperkte hoeveelheid vrij, alleen voor geregistreerde particulieren.",
+   "note": "Elke dag komt er een beperkte hoeveelheid vrij, alleen voor geregistreerde particulieren. Afhalen kan niet op 18, 20, 24, 25, 27 en 31 december en van 1 tot 3 januari.",
    "url": "https://www.trappistwestvleteren.be/en/beer-sales"
   },
   {
@@ -98,28 +98,6 @@
    "note": "Jaarlijkse reeks; batch 11 (Talisker) kwam uit in oktober 2026."
   },
   {
-   "id": "k-abt12",
-   "when": "12 dec 2026",
-   "sort": "2026-12-12",
-   "title": "St.Bernardus Abt 12 Day",
-   "brewery": "St. Bernardus",
-   "status": "jaarlijks",
-   "note": "Elk jaar op 12 december viert de brouwerij Abt 12 Day (in 2025 met een quiz). Een programma voor 2026 is op 9 december nog niet aangekondigd.",
-   "url": "https://www.sintbernardus.be/en/update-en"
-  },
-  {
-   "id": "k-ober26",
-   "when": "12–13 dec 2026",
-   "sort": "2026-12-12",
-   "title": "Kerstbierfestival Essen",
-   "brewery": "O.B.E.R. (Heuvelhal, Essen)",
-   "status": "bevestigd",
-   "note": "Zo'n 200 Belgische kerst- en winterbieren, waarvan 20 van het vat, in proefglazen van 15 cl. De voorverkoop is snel uitverkocht; zaterdagavond kan je volgens de organisatie vanaf 18 u nog aan de kassa betalen.",
-   "url": "https://en.kerstbierfestival.be/",
-   "date": "2026-12-13",
-   "kind": "deadline"
-  },
-  {
    "id": "k-horalfest27",
    "when": "2027 (datum nog onbekend)",
    "sort": "2027-06-01",
@@ -150,9 +128,167 @@
    "status": "verwacht",
    "note": "Verhuisde van februari naar september; de editie 2026 was op 12 en 13 september. De datum voor 2027 is nog niet officieel, agenda's noemen 11–12 of 12–13 september.",
    "url": "https://www.beleven.org/feest/bierfestival_brugge"
+  },
+  {
+   "id": "k-ttf8",
+   "when": "1–2 mei 2027",
+   "sort": "2027-05-01",
+   "title": "3 Fonteinen: Twisting the Fate VIII",
+   "brewery": "3 Fonteinen (Lot, Beersel)",
+   "status": "bevestigd",
+   "note": "Weekend met experimentele lambiekblends, samenwerkingen en kelderschatten. Sommige bieren zijn alleen ter plaatse te krijgen, zolang de voorraad strekt.",
+   "url": "https://www.3fonteinen.be/events/twisting-the-fate-viii",
+   "date": "2027-05-01",
+   "kind": "drop"
   }
  ],
  "releases": [
+  {
+   "id": "cantnath",
+   "b": "Cantillon",
+   "n": "Pack Nath 2024/2025 (3 × 75 cl)",
+   "date": "2026-12-16",
+   "dateLabel": "nieuw",
+   "abv": "6%",
+   "vol": "3 × 75 cl",
+   "price": "€54,95",
+   "ut": "–",
+   "stock": "laatste 2 bij Bières Gourmet",
+   "d": "Pack met Gueuze 2024, Nath 2025 (gebotteld in 2026) en Kriek 2025. Maximaal 2 per bestelling.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/other-fruit-lambic/7514-cantillon-pack-nath-2024-2025-3x75cl.html",
+    "c": "BE",
+    "p": "€54,95"
+   },
+   "s": "Nath",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "alvgoat",
+   "b": "Alvinne",
+   "n": "× Holy Goat Three Headed Goat",
+   "date": "2026-12-16",
+   "dateLabel": "nieuw",
+   "abv": "5,5%",
+   "vol": "33 cl",
+   "price": "€5,28",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Vlaams roodbruin, drie jaar gerijpt op Margaux-vaten van Château Siran. Samenwerking met Holy Goat.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/oud-bruin/7493-alvinne-holy-goat-three-headed-goat.html",
+    "c": "BE",
+    "p": "€5,28"
+   },
+   "s": "Goat",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "alvbillie",
+   "b": "Alvinne",
+   "n": "Smokin' Billie (Billie's 2026 special)",
+   "date": "2026-12-16",
+   "dateLabel": "nieuw",
+   "abv": "8%",
+   "vol": "33 cl",
+   "price": "€5,28",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Gerookt zuur bier met gerookte ananas, perzik, mango en kaki, plus verse abrikoos en rabarber.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/sour-w-fruits/7492-alvinne-smokin-billie.html",
+    "c": "BE",
+    "p": "€5,28"
+   },
+   "s": "Smok",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "alvsigma",
+   "b": "Alvinne",
+   "n": "Sigma Bosbes",
+   "date": "2026-12-16",
+   "dateLabel": "nieuw",
+   "abv": "8%",
+   "vol": "33 cl",
+   "price": "€4,87",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Donker zuur bier met blauwe bessen.",
+   "t": [
+    "zuur",
+    "donker"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/oud-bruin/7491-alvinne-sigma-bosbes.html",
+    "c": "BE",
+    "p": "€4,87"
+   },
+   "s": "Σ",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "alvchar",
+   "b": "Alvinne",
+   "n": "L'Alchimiste des Chartreux",
+   "date": "2026-12-16",
+   "dateLabel": "nieuw",
+   "abv": "5,5%",
+   "vol": "33 cl",
+   "price": "€4,87",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Nieuw van Alvinne bij Bières Gourmet; de shop geeft nog geen beschrijving.",
+   "t": [],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/biere/7490-alvinne-l-alchimiste-des-chartreux.html",
+    "c": "BE",
+    "p": "€4,87"
+   },
+   "s": "Alch",
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "srcbillie",
+   "b": "La Source (Brussel)",
+   "n": "Billie's Reserva",
+   "date": "2026-12-16",
+   "dateLabel": "nieuw",
+   "abv": "16,5%",
+   "vol": "33 cl",
+   "price": "€7,77",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Zware imperial stout met cederhout en vanille, geïnfuseerd op rum.",
+   "t": [
+    "donker"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/imperial-stout/7482-la-source-billie-s-reserva.html",
+    "c": "BE",
+    "p": "€7,77"
+   },
+   "s": "Res",
+   "checked": "2026-12-16"
+  },
   {
    "id": "rodevo",
    "b": "Rodenbach",
@@ -175,7 +311,7 @@
     "c": "BE",
     "p": "€10,85"
    },
-   "checked": "2026-12-08",
+   "checked": "2026-12-16",
    "s": "Evo"
   },
   {
@@ -201,7 +337,7 @@
     "x": "verzendt alleen binnen België; ook in geschenkdoos",
     "p": "€19,90"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-16",
    "s": "XII"
   },
   {
@@ -214,7 +350,7 @@
    "vol": "75 cl",
    "price": "€17,75",
    "ut": "–",
-   "stock": "op voorraad (51 flessen in de brouwerijshop)",
+   "stock": "op voorraad (33 flessen in de brouwerijshop)",
    "d": "Gulden Draak gerijpt op Laphroaig-vaten van Islay: rokerig, turfachtig en vol. Derde batch, met een nieuw etiket.",
    "t": [
     "smaak",
@@ -226,7 +362,7 @@
     "c": "BE",
     "p": "€17,75"
    },
-   "checked": "2026-12-09",
+   "checked": "2026-12-16",
    "s": "Lap"
   },
   {
@@ -251,7 +387,7 @@
     "c": "BE",
     "p": "€23,25"
    },
-   "checked": "2026-12-08",
+   "checked": "2026-12-16",
    "s": "Mus"
   },
   {
@@ -277,7 +413,7 @@
     "p": "€21,17"
    },
    "keep": "volgens de shop met mooi bewaarpotentieel",
-   "checked": "2026-12-08",
+   "checked": "2026-12-16",
    "s": "Her"
   },
   {
@@ -311,9 +447,9 @@
    "n": "Oude Kerstkriek 2026 (assemblage 33)",
    "date": "2026-12-04",
    "dateLabel": "nieuw",
-   "abv": "–",
-   "vol": "–",
-   "price": "€26,55",
+   "abv": "6,5%",
+   "vol": "75 cl",
+   "price": "€28,55",
    "ut": "–",
    "stock": "op voorraad",
    "d": "Kerstversie van de Oude Kriek: vijf maanden zure kersen, steranijs en ceylonkaneel op lambiek, 300 g kersen per fles.",
@@ -325,10 +461,10 @@
     "n": "Bières Gourmet",
     "u": "https://www.bieresgourmet.be/en/other-fruit-lambic/7474-3-fonteinen-oude-kerstkriek-2026-25-26-assemblage-n-33.html",
     "c": "BE",
-    "p": "€26,55"
+    "p": "€28,55"
    },
    "s": "KK26",
-   "checked": "2026-12-08"
+   "checked": "2026-12-16"
   },
   {
    "id": "3fpruim",
@@ -336,11 +472,11 @@
    "n": "× MBCB 2026 Pruim Jubileum (assemblage 35)",
    "date": "2026-12-04",
    "dateLabel": "nieuw",
-   "abv": "–",
-   "vol": "–",
-   "price": "€26,55",
+   "abv": "5,9%",
+   "vol": "75 cl",
+   "price": "€28,55",
    "ut": "–",
-   "stock": "op voorraad (947 flessen gebotteld)",
+   "stock": "laatste 4 bij Bières Gourmet (947 gebotteld)",
    "d": "Lambiek met Belgische Jubileum-pruimen, meer dan zeven maanden gemacereerd. Gemaakt voor het Mikkeller Beer Celebration 2026.",
    "t": [
     "zuur",
@@ -350,10 +486,10 @@
     "n": "Bières Gourmet",
     "u": "https://www.bieresgourmet.be/en/other-fruit-lambic/7475-3-fonteinen-x-mbcb-2026-pruim-jubileum-23-24-assemblage-n-35.html",
     "c": "BE",
-    "p": "€26,55"
+    "p": "€28,55"
    },
    "s": "Pr",
-   "checked": "2026-12-08"
+   "checked": "2026-12-16"
   },
   {
    "id": "tilcoing",
@@ -361,8 +497,8 @@
    "n": "Coing 2025-2026",
    "date": "2026-12-04",
    "dateLabel": "nieuw",
-   "abv": "–",
-   "vol": "–",
+   "abv": "6,3%",
+   "vol": "75 cl",
    "price": "€18,97",
    "ut": "–",
    "stock": "laatste 4 bij Bières Gourmet",
@@ -378,7 +514,7 @@
     "p": "€18,97"
    },
    "s": "Coi",
-   "checked": "2026-12-09"
+   "checked": "2026-12-16"
   },
   {
    "id": "gcsym",
@@ -402,7 +538,7 @@
     "p": "€9,95"
    },
    "s": "Sym",
-   "checked": "2026-12-09"
+   "checked": "2026-12-16"
   },
   {
    "id": "boeriris",
@@ -414,7 +550,7 @@
    "vol": "magnum",
    "price": "€75,00",
    "ut": "–",
-   "stock": "op voorraad",
+   "stock": "laatste 3 bij Bières Gourmet",
    "d": "Magnum met een blend van oude lambieken, gerijpt op palo cortado-sherryvaten.",
    "t": [
     "zuur",
@@ -427,7 +563,7 @@
     "p": "€75,00"
    },
    "s": "Iris",
-   "checked": "2026-12-08"
+   "checked": "2026-12-16"
   },
   {
    "id": "boerarm",
@@ -452,7 +588,7 @@
     "p": "€29,95"
    },
    "s": "Arm",
-   "checked": "2026-12-08"
+   "checked": "2026-12-16"
   },
   {
    "id": "keescardhu",
@@ -482,11 +618,11 @@
   {
    "id": "wvl",
    "b": "Westvleteren",
-   "n": "Blond, 8 en 12 (per bak van 12)",
+   "n": "Blond, 8 en 12 (per bak van 24)",
    "date": "2026-12-01",
    "dateLabel": "doorlopend",
    "abv": "5,8–10,2%",
-   "vol": "12 × 33 cl",
+   "vol": "24 × 33 cl",
    "price": "€48–58 per bak",
    "ut": "–",
    "stock": "dagelijks beperkt",
@@ -501,7 +637,7 @@
     "c": "BE"
    },
    "s": "XII",
-   "checked": "2026-12-01"
+   "checked": "2026-12-16"
   },
   {
    "id": "dolle26",
@@ -526,7 +662,7 @@
     "p": "€5,25"
    },
    "s": "SN26",
-   "checked": "2026-12-03"
+   "checked": "2026-12-16"
   },
   {
    "id": "delph",
@@ -534,8 +670,8 @@
    "n": "Cuvée Delphine 2024",
    "date": "2026-11-26",
    "dateLabel": "nieuw",
-   "abv": "–",
-   "vol": "–",
+   "abv": "13%",
+   "vol": "33 cl",
    "price": "€5,21",
    "ut": "–",
    "stock": "op voorraad",
@@ -546,12 +682,12 @@
    ],
    "shop": {
     "n": "Bières Gourmet",
-    "u": "https://www.bieresgourmet.be/en/8_de-struise-brouwers",
+    "u": "https://www.bieresgourmet.be/en/imperial-stout/7388-struise-cuvee-delphine-2024.html",
     "c": "BE",
     "p": "€5,21"
    },
    "s": "Del",
-   "checked": "2026-12-02"
+   "checked": "2026-12-16"
   },
   {
    "id": "str",
@@ -570,12 +706,12 @@
    ],
    "shop": {
     "n": "Bières Gourmet",
-    "u": "https://www.bieresgourmet.be/en/8_de-struise-brouwers",
+    "u": "https://www.bieresgourmet.be/en/imperial-stout/7387-struise-black-albert-2026.html",
     "c": "BE",
     "p": "€4,49"
    },
    "s": "BA",
-   "checked": "2026-12-02"
+   "checked": "2026-12-16"
   },
   {
    "id": "alvo",
@@ -654,18 +790,24 @@
    "date": "2026-11-15",
    "dateLabel": "seizoen 2026",
    "abv": "9,5%",
-   "vol": "75 / 150 cl",
-   "price": "–",
+   "vol": "37,5 / 75 / 150 cl",
+   "price": "€4,07 (37,5 cl)",
    "ut": "3,80",
-   "stock": "drankenhandel",
+   "stock": "op voorraad (37,5 cl)",
    "d": "Sterke saison, oorspronkelijk een nieuwjaarsgeschenk voor de beste klanten.",
    "t": [
     "smaak"
    ],
-   "shop": null,
+   "shop": {
+    "n": "Belgian Beer Factory",
+    "u": "https://www.belgianbeerfactory.com/en/go/product/24335258",
+    "c": "BE",
+    "p": "€4,07",
+    "x": "fles van 37,5 cl; jaargang niet vermeld"
+   },
    "local": "dh",
    "s": "BV",
-   "checked": "2026-12-01"
+   "checked": "2026-12-16"
   },
   {
    "id": "lt35",
@@ -695,7 +837,7 @@
     "c": "NL"
    },
    "s": "35",
-   "checked": "2026-12-01"
+   "checked": "2026-12-16"
   },
   {
    "id": "scal",
@@ -788,7 +930,7 @@
     "p": "€17,00"
    },
    "s": "Her",
-   "checked": "2026-12-08",
+   "checked": "2026-12-16",
    "keep": "volgens de brouwerij blijft het bier evolueren en kan het nog tien jaar verrassen"
   },
   {
@@ -845,7 +987,7 @@
    "dateLabel": "2026",
    "abv": "10%",
    "vol": "150 cl",
-   "price": "€25,50",
+   "price": "€27,99",
    "ut": "–",
    "stock": "laatste 4 bij Bier & Wijnhuis",
    "d": "De jaarlijkse magnum, dit jaar voor 80 jaar brouwerij. Etiket geïnspireerd op Mondriaan.",
@@ -857,10 +999,10 @@
     "n": "Bier & Wijnhuis",
     "u": "https://www.bierenwijnhuis.be/bieren/1125-sint-bernardus-abt-12-magnum-edition-2026-150cl.html",
     "c": "BE",
-    "p": "€25,50"
+    "p": "€27,99"
    },
    "s": "80",
-   "checked": "2026-12-09"
+   "checked": "2026-12-16"
   },
   {
    "id": "shw",
@@ -1034,18 +1176,23 @@
    "dateLabel": "2026",
    "abv": "10,5%",
    "vol": "75 cl",
-   "price": "–",
+   "price": "€23,50",
    "ut": "–",
-   "stock": "drankenhandel",
+   "stock": "laatste 6 bij Bier & Wijnhuis",
    "d": "Editie 2026 is gerijpt op bourbonvaten: extra diepte en complexiteit bovenop de Grande Réserve. Zwarte fles, kan jaren bewaren.",
    "t": [
     "donker",
     "ltd"
    ],
-   "shop": null,
+   "shop": {
+    "n": "Bier & Wijnhuis",
+    "u": "https://www.bierenwijnhuis.be/bieren/1090-chimay-grande-reserve-bourbon-aged-2026.html",
+    "c": "BE",
+    "p": "€23,50"
+   },
    "local": "dh",
    "s": "GR",
-   "checked": "2026-12-01",
+   "checked": "2026-12-16",
    "keep": "zwarte fles, gemaakt om jaren te rijpen"
   },
   {
@@ -1071,7 +1218,7 @@
     "p": "€11,20"
    },
    "s": "HOR",
-   "checked": "2026-12-08"
+   "checked": "2026-12-16"
   },
   {
    "id": "chcol26",
@@ -1142,7 +1289,7 @@
     "p": "€72"
    },
    "s": "GC15",
-   "checked": "2026-12-01"
+   "checked": "2026-12-16"
   },
   {
    "id": "cant",
@@ -1283,7 +1430,7 @@
     "p": "€9,75 (33 cl)"
    },
    "s": "SN",
-   "checked": "2026-12-03"
+   "checked": "2026-12-16"
   },
   {
    "id": "dba",
@@ -1307,7 +1454,7 @@
     "c": "BE"
    },
    "s": "#10",
-   "checked": "2026-12-01"
+   "checked": "2026-12-16"
   },
   {
    "id": "moer",
