@@ -19,7 +19,8 @@
    "min": 10,
    "tekst": "Langs de molens op de Kruisvest, met een stop in een bruin café.",
    "plek": "Kruisvest Brugge",
-   "url": "https://www.visitbruges.be"
+   "url": "https://www.visitbruges.be",
+   "k": "Brugse vesten"
   },
   {
    "id": "lissewege",
@@ -60,7 +61,8 @@
    "min": 50,
    "tekst": "Wandelen door de Westhoek, het ruigste duingebied van onze kust.",
    "plek": "Duinreservaat De Westhoek De Panne",
-   "url": "https://www.natuurenbos.be"
+   "url": "https://www.natuurenbos.be",
+   "k": "Duinen De Panne"
   },
   {
    "id": "kemmel",
@@ -111,7 +113,8 @@
    "tekst": "Uitwaaien langs zee. Het park is het hele jaar vrij toegankelijk.",
    "plek": "Domein Raversyde Oostende",
    "url": "https://www.raversyde.be",
-   "let": "Het bunkermuseum zelf is in de winter meestal dicht."
+   "let": "Het bunkermuseum zelf is in de winter meestal dicht.",
+   "k": "Raversijde"
   },
   {
    "id": "patershol",
@@ -121,7 +124,8 @@
    "min": 45,
    "tekst": "Graslei, Patershol en dan lang tafelen.",
    "plek": "Patershol Gent",
-   "url": "https://visit.gent.be"
+   "url": "https://visit.gent.be",
+   "k": "Gent te voet"
   },
   {
    "id": "leie",
@@ -131,7 +135,8 @@
    "min": 45,
    "tekst": "Van de Broeltorens over het Buda-eiland, met koffie aan het water.",
    "plek": "Broeltorens Kortrijk",
-   "url": "https://www.toerismekortrijk.be"
+   "url": "https://www.toerismekortrijk.be",
+   "k": "Leie in Kortrijk"
   },
   {
    "id": "brusk",
@@ -143,7 +148,8 @@
    "plek": "BRUSK Brugge",
    "url": "https://bruskbrugge.be",
    "let": "Ongeveer €20 per persoon.",
-   "tot": "2027-03-14"
+   "tot": "2027-03-14",
+   "k": "BRUSK"
   },
   {
    "id": "designgent",
@@ -154,7 +160,8 @@
    "tekst": "Sinds oktober heropend, met een nieuwe vleugel. Expo Public Matters tot 11 april 2027.",
    "plek": "Design Museum Gent",
    "url": "https://www.designmuseumgent.be",
-   "tot": "2027-04-11"
+   "tot": "2027-04-11",
+   "k": "Design Museum"
   },
   {
    "id": "msk",
@@ -174,7 +181,8 @@
    "min": 55,
    "tekst": "Indrukwekkend museum in de Lakenhallen. Daarna warm worden op de Grote Markt.",
    "plek": "In Flanders Fields Museum",
-   "url": "https://www.inflandersfields.be"
+   "url": "https://www.inflandersfields.be",
+   "k": "In Flanders Fields"
   },
   {
    "id": "texture",
@@ -185,7 +193,8 @@
    "tekst": "Museum over vlas en de Leie, met een expo over damast.",
    "plek": "Texture Kortrijk",
    "url": "https://www.texturekortrijk.be",
-   "let": "Op maandag gesloten."
+   "let": "Op maandag gesloten.",
+   "k": "Texture"
   },
   {
    "id": "abby",
@@ -195,7 +204,8 @@
    "min": 45,
    "tekst": "Speelse, laagdrempelige kunst in een oude abdij.",
    "plek": "Abby Kortrijk",
-   "url": "https://www.abbykortrijk.be"
+   "url": "https://www.abbykortrijk.be",
+   "k": "Abby Kortrijk"
   },
   {
    "id": "gaanderijen",
@@ -207,7 +217,8 @@
    "plek": "Venetiaanse Gaanderijen Oostende",
    "url": "https://www.muzee.be",
    "let": "Op maandag gesloten.",
-   "tot": "2027-01-03"
+   "tot": "2027-01-03",
+   "k": "Gaanderijen"
   },
   {
    "id": "napoleon",
@@ -218,7 +229,8 @@
    "tekst": "Dikke muren die hun verhaal fluisteren, met een brasserie erbij.",
    "plek": "Fort Napoleon Oostende",
    "url": "https://www.visitoostende.be/en/fort-napoleon",
-   "let": "Kijk de openingsdagen na."
+   "let": "Kijk de openingsdagen na.",
+   "k": "Fort Napoleon"
   },
   {
    "id": "permeke",
@@ -229,7 +241,8 @@
    "tekst": "Huis, ateliers en beeldentuin van Constant Permeke.",
    "plek": "Permekemuseum Jabbeke",
    "url": "https://www.permekemuseum.be",
-   "let": "In de winter doorgaans van woensdag tot zondag."
+   "let": "In de winter doorgaans van woensdag tot zondag.",
+   "k": "Permekemuseum"
   }
  ]
 }
