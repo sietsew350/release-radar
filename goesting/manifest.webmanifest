@@ -1,0 +1,23 @@
+{
+ "name": "Goesting",
+ "short_name": "Goesting",
+ "description": "Elke ochtend bij de koffie: een weetje, een uitstap, een bier en je planten.",
+ "lang": "nl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#111413",
+ "theme_color": "#111413",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+[
+ {
+  "id": "monstera",
+  "naam": "Gatenplant (Monstera)",
+  "zomer": 10,
+  "winter": 18,
+  "water": "Water als de bovenste 5 cm droog is. Goed laten uitlekken.",
+  "tip": "Veel licht. Draai de plant elke maand.",
+  "mest": 42
+ },
+ {
+  "id": "pilea",
+  "naam": "Pannenkoekenplanten",
+  "zomer": 8,
+  "winter": 12,
+  "water": "Water als de bovenste 3 cm droog is. Liever te weinig dan te veel.",
+  "tip": "Draai ze elke week, anders groeien ze scheef.",
+  "mest": 42
+ },
+ {
+  "id": "nanouk",
+  "naam": "Vaderplant Nanouk",
+  "zomer": 7,
+  "winter": 11,
+  "water": "Water als de bovenste 2 cm droog is.",
+  "tip": "Bij te weinig licht vervaagt de kleur.",
+  "mest": 42
+ },
+ {
+  "id": "pothos",
+  "naam": "Duivelsklimop",
+  "zomer": 10,
+  "winter": 16,
+  "water": "Water als de helft van de pot droog is.",
+  "tip": "Verdraagt weinig licht, maar groeit dan traag.",
+  "mest": 42
+ },
+ {
+  "id": "satijn",
+  "naam": "Satijnpothos",
+  "zomer": 10,
+  "winter": 16,
+  "water": "Water als de bovenste helft droog is.",
+  "tip": "Droger houden dan een duivelsklimop.",
+  "mest": 42
+ },
+ {
+  "id": "maranta",
+  "naam": "Gebedsplant",
+  "zomer": 6,
+  "winter": 9,
+  "water": "Licht vochtig houden, liefst met lauw regenwater.",
+  "tip": "Bruine puntjes wijzen op droge lucht of kalkrijk water.",
+  "mest": 42
+ },
+ {
+  "id": "dracaena",
+  "naam": "Drakenboom",
+  "zomer": 12,
+  "winter": 20,
+  "water": "Water als de bovenste 5 cm droog is.",
+  "tip": "Regenwater helpt tegen bruine puntjes.",
+  "mest": 56
+ },
+ {
+  "id": "fittonia",
+  "naam": "Mozaïekplant",
+  "zomer": 5,
+  "winter": 8,
+  "water": "Licht vochtig houden. Hangt ze slap, dan heeft ze dorst.",
+  "tip": "Houdt van vocht en matig licht.",
+  "mest": 42
+ },
+ {
+  "id": "ficus",
+  "naam": "Treurvijg",
+  "zomer": 10,
+  "winter": 16,
+  "water": "Water als de bovenste 3 cm droog is.",
+  "tip": "Verplaats hem zo weinig mogelijk.",
+  "mest": 56
+ },
+ {
+  "id": "calathea",
+  "naam": "Pauwenplant",
+  "zomer": 6,
+  "winter": 9,
+  "water": "Licht vochtig houden, liefst met lauw regenwater.",
+  "tip": "Geen fel licht.",
+  "mest": 42
+ },
+ {
+  "id": "begonia",
+  "naam": "Stippelbegonia",
+  "zomer": 8,
+  "winter": 13,
+  "water": "Water als de bovenste 2 tot 3 cm droog is. Niet op de bladeren gieten.",
+  "tip": "Veel licht nodig.",
+  "mest": 42
+ },
+ {
+  "id": "alocasia",
+  "naam": "Olifantsoor",
+  "zomer": 8,
+  "winter": 14,
+  "water": "Water als de bovenste 3 tot 4 cm droog is. In de winter bijna droog.",
+  "tip": "Bladeren laten vallen in de winter is rust.",
+  "mest": 42
+ },
+ {
+  "id": "anthurium",
+  "naam": "Flamingoplant",
+  "zomer": 8,
+  "winter": 12,
+  "water": "Water als de bovenste 3 cm droog is, met lauw water.",
+  "tip": "Houdt van helder licht en warmte.",
+  "mest": 42
+ }
+]

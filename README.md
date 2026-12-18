@@ -75,3 +75,12 @@ Sierlijke of gebogen letters lukken niet altijd. Dan kan je de gelezen tekst als
 
 ## Toegankelijkheid
 Vensters in de kelder sluiten met Escape en houden de focus vast. Na een tabwissel gaat de focus naar de titel. Knoppen zijn minstens 44 px groot. Onder **Weergave** kan je **Grotere tekst** aanzetten.
+
+# Goesting
+
+Aparte webapp in de map `goesting/`: elke dag een weetje, een uitstap voor droog of nat weer, bier en planten. Adres: `/release-radar/goesting/`.
+
+- `data/uitstappen.json`, `data/weetjes.json`, `data/planten.json`: de inhoud. De bieren komen uit `data/releases.json` van Release Radar.
+- Hartjes, planten, reizen en lijstjes staan alleen op het toestel (`goesting-v1`). Hartjes deel je met een link; die zitten in het deel na `#` en gaan niet naar een server.
+- Weer: Open-Meteo. Verhoog `V` in `goesting/sw.js` bij een wijziging aan de afbeeldingen.
+- Testen: `node goesting/test.mjs`.
