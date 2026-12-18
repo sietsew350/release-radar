@@ -1,206 +1,1628 @@
 [
- {
-  "t": "film",
-  "w": "het station van Goathland Zweinsveld was in de eerste Harry Potter-film?",
-  "u": "Het ligt in de North York Moors, aan de lijn van de stoomtreinen uit Pickering.",
-  "k": "Goathland is Zweinsveld in Harry Potter"
- },
- {
-  "t": "brugge",
-  "w": "er onder Brugge een bierleiding van ruim drie kilometer loopt?",
-  "u": "Sinds 2016 stroomt het bier van De Halve Maan zo naar de bottelarij buiten het centrum.",
-  "k": "Onder Brugge loopt een bierleiding"
- },
- {
-  "t": "planten",
-  "w": "een jonge Monstera nog geen gaten in zijn bladeren heeft?",
-  "u": "De insnijdingen komen pas als de plant ouder wordt en genoeg licht krijgt.",
-  "k": "Een jonge Monstera heeft geen gaten"
- },
- {
-  "t": "bier",
-  "w": "hop familie is van hennep?",
-  "u": "Ze horen allebei bij de Cannabaceae.",
-  "k": "Hop is familie van hennep"
- },
- {
-  "t": "brugge",
-  "w": "de Azoren ooit de Vlaamse Eilanden genoemd werden?",
-  "u": "In de vijftiende eeuw trokken er heel wat kolonisten uit onze streken naartoe.",
-  "k": "De Azoren heetten ooit Vlaams"
- },
- {
-  "t": "film",
-  "w": "de perronscènes van Perron 9¾ tussen sporen 4 en 5 gefilmd zijn?",
-  "u": "J.K. Rowling haalde bij het schrijven King's Cross en Euston door elkaar.",
-  "k": "Perron 9¾ is spoor 4 en 5 in de film"
- },
- {
-  "t": "bier",
-  "w": "Westmalle zijn Tripel in 1934 op de markt bracht?",
-  "u": "Het recept is sinds 1956 nagenoeg hetzelfde gebleven.",
-  "k": "Westmalle Tripel bestaat sinds 1934"
- },
- {
-  "t": "planten",
-  "w": "een gebedsplant 's avonds haar bladeren opvouwt?",
-  "u": "Daar komt haar naam vandaan. Overdag gaan ze weer open.",
-  "k": "Een Maranta vouwt 's avonds dicht"
- },
- {
-  "t": "brugge",
-  "w": "het woord beurs uit Brugge komt?",
-  "u": "Kooplui verzamelden er voor de herberg van de familie Van der Beurze.",
-  "k": "Het woord beurs komt uit Brugge"
- },
- {
-  "t": "muziek",
-  "w": "de saxofoon uitgevonden is door een Belg?",
-  "u": "Adolphe Sax uit Dinant kreeg er in 1846 een patent op.",
-  "k": "De saxofoon komt uit België"
- },
- {
-  "t": "planten",
-  "w": "de begonia genoemd is naar een Franse bestuurder?",
-  "u": "Michel Bégon was een verwoed plantenliefhebber uit de zeventiende eeuw.",
-  "k": "Begonia komt van de heer Bégon"
- },
- {
-  "t": "bier",
-  "w": "geuze een mengeling is van jonge en oude lambiek?",
-  "u": "De jonge lambiek brengt de suikers mee die de fles laten bruisen.",
-  "k": "Geuze is jonge en oude lambiek"
- },
- {
-  "t": "brugge",
-  "w": "het Belfort van Brugge 366 treden telt?",
-  "u": "Wie boven is, staat op ongeveer tachtig meter hoogte.",
-  "k": "Het Belfort telt 366 treden"
- },
- {
-  "t": "natuur",
-  "w": "een ooievaar geen echte stem heeft?",
-  "u": "Hij klappert met zijn snavel om zich te laten horen.",
-  "k": "Een ooievaar heeft geen stem"
- },
- {
-  "t": "film",
-  "w": "de Shambles in York vaak de echte Wegisweg genoemd wordt?",
-  "u": "J.K. Rowling zei zelf dat ze die straat nooit als voorbeeld gebruikte.",
-  "k": "York heeft zijn eigen Wegisweg"
- },
- {
-  "t": "eten",
-  "w": "de praline in Brussel is uitgevonden?",
-  "u": "Jean Neuhaus maakte in 1912 de eerste gevulde chocolade.",
-  "k": "De praline komt uit Brussel"
- },
- {
-  "t": "planten",
-  "w": "de pannenkoekenplant de wereld rondging via stekjes?",
-  "u": "Een Noorse missionaris nam er in de jaren veertig een mee uit China en deelde uit.",
-  "k": "De Pilea reisde rond als stekje"
- },
- {
-  "t": "brugge",
-  "w": "het eerste gedrukte boek in het Engels uit onze streek komt?",
-  "u": "William Caxton drukte het rond 1473, volgens de meeste historici in Brugge.",
-  "k": "Brugge drukte een eerste Engels boek"
- },
- {
-  "t": "bier",
-  "w": "La Trappe Isid'or genoemd is naar broeder Isidorus?",
-  "u": "Hij was de eerste brouwer van de abdij Koningshoeven in Tilburg.",
-  "k": "Isid'or was een echte broeder"
- },
- {
-  "t": "natuur",
-  "w": "vlas maar een halve dag bloeit?",
-  "u": "De blauwe blaadjes gaan 's ochtends open en vallen rond de middag al af.",
-  "k": "Vlas bloeit maar een halve dag"
- },
- {
-  "t": "muziek",
-  "w": "Marvin Gaye in Oostende aan Sexual Healing werkte?",
-  "u": "Hij woonde er in 1981 en 1982 om tot rust te komen.",
-  "k": "Marvin Gaye woonde in Oostende"
- },
- {
-  "t": "brugge",
-  "w": "de Damse Vaart er kwam in opdracht van Napoleon?",
-  "u": "Hij wilde een waterweg van Brugge naar de Schelde, buiten bereik van de Britse vloot.",
-  "k": "Napoleon wilde de Damse Vaart"
- },
- {
-  "t": "planten",
-  "w": "de vrucht van een Monstera eetbaar is, maar alleen als ze rijp is?",
-  "u": "Vandaar de naam deliciosa. Onrijp prikt ze hevig in je mond.",
-  "k": "Een rijpe Monstera geeft fruit"
- },
- {
-  "t": "bier",
-  "w": "de Belgische biercultuur sinds 2016 op een UNESCO-lijst staat?",
-  "u": "Ze is erkend als immaterieel cultureel erfgoed.",
-  "k": "Ons bier staat op een UNESCO-lijst"
- },
- {
-  "t": "film",
-  "w": "Harry zijn eerste vliegles kreeg bij Alnwick Castle?",
-  "u": "Het kasteel ligt in Northumberland, in het noorden van Engeland.",
-  "k": "Harry leerde vliegen bij Alnwick"
- },
- {
-  "t": "brugge",
-  "w": "de zwanen in Brugge volgens de legende een straf zijn?",
-  "u": "Na de moord op Pieter Lanchals in 1488 moest de stad voor altijd langhalzen houden.",
-  "k": "Zwanen zijn een straf voor Brugge"
- },
- {
-  "t": "natuur",
-  "w": "een banaan een bes is en een aardbei niet?",
-  "u": "Botanisch telt uit welk deel van de bloem de vrucht groeit.",
-  "k": "Een banaan is een bes"
- },
- {
-  "t": "eten",
-  "w": "witloof bij toeval ontdekt is in Brussel?",
-  "u": "Rond 1830 liepen cichoreiwortels in een donkere kelder uit tot witte kroppen.",
-  "k": "Witloof is per toeval ontdekt"
- },
- {
-  "t": "film",
-  "w": "Zweinstein in het Engels Hogwarts heet en Zweinsveld Hogsmeade?",
-  "u": "Vertaler Wiebe Buddingh' bedacht bijna alle Nederlandse namen.",
-  "k": "Zweinsveld is Hogsmeade in het Engels"
- },
- {
-  "t": "brugge",
-  "w": "de Madonna van Michelangelo in Brugge Italië nog tijdens zijn leven verliet?",
-  "u": "Dat is zeldzaam. Ze staat in de Onze-Lieve-Vrouwekerk.",
-  "k": "Brugge heeft een echte Michelangelo"
- },
- {
-  "t": "bier",
-  "w": "een trappist binnen of vlak bij de muren van een trappistenabdij gebrouwen moet zijn?",
-  "u": "De opbrengst gaat naar de abdij en naar goede doelen.",
-  "k": "Trappist komt van bij een abdij"
- },
- {
-  "t": "natuur",
-  "w": "sommige bamboe bijna een meter per dag kan groeien?",
-  "u": "Geen enkele andere plant is zo snel.",
-  "k": "Bamboe groeit tot een meter per dag"
- },
- {
-  "t": "film",
-  "w": "het viaduct van de Zweinstein-expres 21 bogen telt?",
-  "u": "Het Glenfinnan Viaduct ligt in de Schotse Hooglanden.",
-  "k": "Harry's viaduct telt 21 bogen"
- },
- {
-  "t": "muziek",
-  "w": "de mondharmonica in de tune van Sesamstraat van Toots Thielemans is?",
-  "u": "Hij speelde ze in voor de Amerikaanse versie.",
-  "k": "Toots speelt in de tune van Sesamstraat"
- }
+{
+"t": "film",
+"w": "het station van Goathland Zweinsveld was in de eerste Harry Potter-film?",
+"u": "Het ligt in de North York Moors, aan de lijn van de stoomtreinen uit Pickering.",
+"k": "Goathland is Zweinsveld in Harry Potter"
+},
+{
+"t": "film",
+"w": "de perronscènes van Perron 9¾ tussen sporen 4 en 5 gefilmd zijn?",
+"u": "J.K. Rowling haalde bij het schrijven King's Cross en Euston door elkaar.",
+"k": "Perron 9¾ is spoor 4 en 5 in de film"
+},
+{
+"t": "x",
+"k": "Een googol is een 1 met 100 nullen",
+"u": "Google is een verschrijving van dat woord.",
+"w": "Een googol is een 1 met 100 nullen"
+},
+{
+"t": "x",
+"k": "23 mensen, twee dezelfde verjaardag",
+"u": "De kans daarop is al net iets meer dan de helft.",
+"w": "23 mensen, twee dezelfde verjaardag"
+},
+{
+"t": "muziek",
+"w": "de mondharmonica in de tune van Sesamstraat van Toots Thielemans is?",
+"u": "Hij speelde ze in voor de Amerikaanse versie.",
+"k": "Toots speelt in de tune van Sesamstraat"
+},
+{
+"t": "x",
+"k": "Het zwaarste dier zingt het laagst",
+"u": "Blauwe vinvissen hoor je honderden kilometers ver.",
+"w": "Het zwaarste dier zingt het laagst"
+},
+{
+"t": "bier",
+"w": "hop familie is van hennep?",
+"u": "Ze horen allebei bij de Cannabaceae.",
+"k": "Hop is familie van hennep"
+},
+{
+"t": "x",
+"k": "Een dag op Venus overtreft een jaar",
+"u": "De planeet draait trager om haar as dan om de zon.",
+"w": "Een dag op Venus overtreft een jaar"
+},
+{
+"t": "x",
+"k": "Mieren slapen in korte dutjes",
+"u": "Werksters doen er honderden per dag, telkens van ongeveer een minuut.",
+"w": "Mieren slapen in korte dutjes"
+},
+{
+"t": "natuur",
+"w": "een banaan een bes is en een aardbei niet?",
+"u": "Botanisch telt uit welk deel van de bloem de vrucht groeit.",
+"k": "Een banaan is een bes"
+},
+{
+"t": "x",
+"k": "De Mona Lisa werd beroemd door een dief",
+"u": "Toen ze in 1911 verdween, stond elke krant er vol van.",
+"w": "De Mona Lisa werd beroemd door een dief"
+},
+{
+"t": "brugge",
+"w": "de Madonna van Michelangelo in Brugge Italië nog tijdens zijn leven verliet?",
+"u": "Dat is zeldzaam. Ze staat in de Onze-Lieve-Vrouwekerk.",
+"k": "Brugge heeft een echte Michelangelo"
+},
+{
+"t": "x",
+"k": "De Schelde keert twee keer per dag",
+"u": "Het getij duwt het water vanuit zee tot in Gent.",
+"w": "De Schelde keert twee keer per dag"
+},
+{
+"t": "x",
+"k": "Spaghetti breekt nooit in twee",
+"u": "Meestal krijg je drie stukken of meer. Fysici wonnen er een prijs mee.",
+"w": "Spaghetti breekt nooit in twee"
+},
+{
+"t": "x",
+"k": "Clownvissen wisselen van geslacht",
+"u": "Sterft het vrouwtje, dan neemt het grootste mannetje over.",
+"w": "Clownvissen wisselen van geslacht"
+},
+{
+"t": "x",
+"k": "Pinda's groeien onder de grond",
+"u": "Het zijn geen noten maar peulvruchten, familie van de erwt.",
+"w": "Pinda's groeien onder de grond"
+},
+{
+"t": "x",
+"k": "Bijen kennen het begrip nul",
+"u": "In een proef begrepen ze dat niets minder is dan één.",
+"w": "Bijen kennen het begrip nul"
+},
+{
+"t": "x",
+"k": "In de ruimte hoort niemand je",
+"u": "Er is geen lucht om trillingen door te geven.",
+"w": "In de ruimte hoort niemand je"
+},
+{
+"t": "x",
+"k": "Een klavertje vier is zeldzaam",
+"u": "De kans om er één te vinden is ongeveer 1 op 5000.",
+"w": "Een klavertje vier is zeldzaam"
+},
+{
+"t": "x",
+"k": "Een paus zette een dode terecht",
+"u": "In 897 moest het lijk van paus Formosus voor de rechter verschijnen.",
+"w": "Een paus zette een dode terecht"
+},
+{
+"t": "x",
+"k": "Vlinders proeven met hun poten",
+"u": "Zo weten ze of een blad geschikt is om eitjes op te leggen.",
+"w": "Vlinders proeven met hun poten"
+},
+{
+"t": "x",
+"k": "Mammoeten leefden nog bij de piramides",
+"u": "Op het eiland Wrangel hielden ze het vol tot zo'n 4000 jaar geleden.",
+"w": "Mammoeten leefden nog bij de piramides"
+},
+{
+"t": "x",
+"k": "Australië verloor van de emoes",
+"u": "In 1932 trok het leger met machinegeweren tegen de vogels op, zonder succes.",
+"w": "Australië verloor van de emoes"
+},
+{
+"t": "x",
+"k": "Christchurch had een echte tovenaar",
+"u": "De stad in Nieuw-Zeeland betaalde hem jarenlang om de mensen te vermaken.",
+"w": "Christchurch had een echte tovenaar"
+},
+{
+"t": "x",
+"k": "Gapen is besmettelijk",
+"u": "Zelfs honden nemen het over van hun baasje.",
+"w": "Gapen is besmettelijk"
+},
+{
+"t": "x",
+"k": "IJsland heeft amper muggen",
+"u": "Lang was het een van de weinige plekken zonder. In 2025 doken er enkele op.",
+"w": "IJsland heeft amper muggen"
+},
+{
+"t": "x",
+"k": "Een groenlandhaai kan 400 jaar worden",
+"u": "Er zwemmen er nu dus die ouder zijn dan België.",
+"w": "Een groenlandhaai kan 400 jaar worden"
+},
+{
+"t": "x",
+"k": "Een walvistong weegt als een olifant",
+"u": "Die van de blauwe vinvis haalt zo'n drie ton.",
+"w": "Een walvistong weegt als een olifant"
+},
+{
+"t": "x",
+"k": "De duurste koffie komt uit poep",
+"u": "Civetkatten eten de bessen en laten de bonen achter.",
+"w": "De duurste koffie komt uit poep"
+},
+{
+"t": "x",
+"k": "Een paling zwemt naar de Sargassozee",
+"u": "Ook die uit onze polders. Niemand zag hem er ooit paren.",
+"w": "Een paling zwemt naar de Sargassozee"
+},
+{
+"t": "film",
+"w": "Zweinstein in het Engels Hogwarts heet en Zweinsveld Hogsmeade?",
+"u": "Vertaler Wiebe Buddingh' bedacht bijna alle Nederlandse namen.",
+"k": "Zweinsveld is Hogsmeade in het Engels"
+},
+{
+"t": "x",
+"k": "Een Brusselse galerij is uit 1847",
+"u": "De Sint-Hubertusgalerijen horen bij de oudste winkelgalerijen van Europa.",
+"w": "Een Brusselse galerij is uit 1847"
+},
+{
+"t": "x",
+"k": "Pinguïns geven steentjes cadeau",
+"u": "Adéliepinguïns veroveren zo een partner, die het steentje in het nest legt.",
+"w": "Pinguïns geven steentjes cadeau"
+},
+{
+"t": "x",
+"k": "Romeinen wasten met urine",
+"u": "De ammoniak erin haalde vlekken uit kleren.",
+"w": "Romeinen wasten met urine"
+},
+{
+"t": "x",
+"k": "Croissants komen uit Wenen",
+"u": "Hun voorloper is de kipferl, een Oostenrijks halvemaantje.",
+"w": "Croissants komen uit Wenen"
+},
+{
+"t": "x",
+"k": "Zweinsteins eten was eerst echt",
+"u": "Onder de filmlampen ging het snel ruiken, dus werd veel nagemaakt.",
+"w": "Zweinsteins eten was eerst echt"
+},
+{
+"t": "x",
+"k": "Dementors staan voor depressie",
+"u": "J.K. Rowling baseerde ze op haar eigen donkere periode.",
+"w": "Dementors staan voor depressie"
+},
+{
+"t": "x",
+"k": "Er ligt een golfbal op de maan",
+"u": "Alan Shepard sloeg er in 1971 twee weg met een omgebouwde club.",
+"w": "Er ligt een golfbal op de maan"
+},
+{
+"t": "x",
+"k": "Jan van Eyck stierf in Brugge",
+"u": "In 1441. Hij maakte olieverf beroemd, maar vond ze niet uit.",
+"w": "Jan van Eyck stierf in Brugge"
+},
+{
+"t": "x",
+"k": "Boston had een stroopramp",
+"u": "In 1919 raasde een golf melasse door de stad, met 21 doden.",
+"w": "Boston had een stroopramp"
+},
+{
+"t": "x",
+"k": "Bohemian Rhapsody was te lang",
+"u": "Zes minuten was volgens velen niets voor de radio. Het werd een wereldhit.",
+"w": "Bohemian Rhapsody was te lang"
+},
+{
+"t": "x",
+"k": "De vork was ooit een schande",
+"u": "In de elfde eeuw vonden geestelijken ze een belediging van God.",
+"w": "De vork was ooit een schande"
+},
+{
+"t": "x",
+"k": "Straatsburg danste zich ziek",
+"u": "In 1518 dansten tientallen mensen dagenlang, en niemand weet zeker waarom.",
+"w": "Straatsburg danste zich ziek"
+},
+{
+"t": "x",
+"k": "Appels, pruimen en rozen zijn familie",
+"u": "Ze horen alle drie bij de rozenfamilie.",
+"w": "Appels, pruimen en rozen zijn familie"
+},
+{
+"t": "planten",
+"w": "de vrucht van een Monstera eetbaar is, maar alleen als ze rijp is?",
+"u": "Vandaar de naam deliciosa. Onrijp prikt ze hevig in je mond.",
+"k": "Een rijpe Monstera geeft fruit"
+},
+{
+"t": "x",
+"k": "Een pinguïn is generaal in Noorwegen",
+"u": "Nils Olav woont in de zoo van Edinburgh en kreeg al vaker promotie.",
+"w": "Een pinguïn is generaal in Noorwegen"
+},
+{
+"t": "x",
+"k": "Een kolibrie kan achteruit vliegen",
+"u": "Geen enkele andere vogel doet hem dat zo vlot na.",
+"w": "Een kolibrie kan achteruit vliegen"
+},
+{
+"t": "x",
+"k": "Popcorn is duizenden jaren oud",
+"u": "Archeologen vonden in Peru gepofte mais van ruim 6000 jaar.",
+"w": "Popcorn is duizenden jaren oud"
+},
+{
+"t": "x",
+"k": "De Smurfen ontstonden door zout",
+"u": "Peyo vergat het woord en vroeg Franquin om de schtroumpf door te geven.",
+"w": "De Smurfen ontstonden door zout"
+},
+{
+"t": "x",
+"k": "De Eiffeltoren groeit in de zomer",
+"u": "Door de warmte zet het ijzer uit, tot zo'n vijftien centimeter.",
+"w": "De Eiffeltoren groeit in de zomer"
+},
+{
+"t": "x",
+"k": "Je bent 's ochtends langer",
+"u": "Overdag worden de schijfjes in je rug samengedrukt, tot één centimeter.",
+"w": "Je bent 's ochtends langer"
+},
+{
+"t": "x",
+"k": "Romeins beton herstelt zichzelf",
+"u": "Kalkbrokjes vullen scheurtjes zodra er water bij komt.",
+"w": "Romeins beton herstelt zichzelf"
+},
+{
+"t": "x",
+"k": "Manneken Pis heeft duizend pakjes",
+"u": "Zijn garderobe heeft een eigen museum.",
+"w": "Manneken Pis heeft duizend pakjes"
+},
+{
+"t": "x",
+"k": "Geluid reist sneller in water",
+"u": "Ruim vier keer sneller dan door de lucht.",
+"w": "Geluid reist sneller in water"
+},
+{
+"t": "x",
+"k": "Simon Stevin gaf ons het woord wiskunde",
+"u": "Hij bedacht ook evenwijdig en driehoek, gewoon in het Nederlands.",
+"w": "Simon Stevin gaf ons het woord wiskunde"
+},
+{
+"t": "x",
+"k": "Happy Birthday was lang betalend",
+"u": "Pas in 2016 kwam het lied vrij van rechten in de VS.",
+"w": "Happy Birthday was lang betalend"
+},
+{
+"t": "x",
+"k": "Papier plooi je zelden acht keer",
+"u": "Het record is twaalf, met een heel lange rol wc-papier.",
+"w": "Papier plooi je zelden acht keer"
+},
+{
+"t": "x",
+"k": "De laserzwaarden zoemen als een tv",
+"u": "Het geluid komt van een filmprojector en een oude beeldbuis.",
+"w": "De laserzwaarden zoemen als een tv"
+},
+{
+"t": "x",
+"k": "Bliksem kan van zand glas maken",
+"u": "Zo ontstaan grillige buisjes die fulgurieten heten.",
+"w": "Bliksem kan van zand glas maken"
+},
+{
+"t": "x",
+"k": "De kusttram is de langste ter wereld",
+"u": "De lijn loopt 67 kilometer van Knokke tot De Panne.",
+"w": "De kusttram is de langste ter wereld"
+},
+{
+"t": "x",
+"k": "Diamanten kunnen branden",
+"u": "Het is pure koolstof. Bij genoeg hitte en zuurstof blijft er gas over.",
+"w": "Diamanten kunnen branden"
+},
+{
+"t": "x",
+"k": "Een kakkerlak leeft even zonder kop",
+"u": "Hij ademt via gaatjes in zijn lijf en sterft pas later, van de dorst.",
+"w": "Een kakkerlak leeft even zonder kop"
+},
+{
+"t": "x",
+"k": "Regendruppels zijn geen traantjes",
+"u": "Grote druppels lijken op een platgedrukt hamburgerbroodje.",
+"w": "Regendruppels zijn geen traantjes"
+},
+{
+"t": "x",
+"k": "Haaien zijn ouder dan bomen",
+"u": "Haaien zwemmen al meer dan 400 miljoen jaar rond, bomen kwamen later.",
+"w": "Haaien zijn ouder dan bomen"
+},
+{
+"t": "x",
+"k": "Elke schudbeurt kaarten is uniek",
+"u": "Er zijn meer volgordes dan atomen op aarde.",
+"w": "Elke schudbeurt kaarten is uniek"
+},
+{
+"t": "planten",
+"w": "de begonia genoemd is naar een Franse bestuurder?",
+"u": "Michel Bégon was een verwoed plantenliefhebber uit de zeventiende eeuw.",
+"k": "Begonia komt van de heer Bégon"
+},
+{
+"t": "brugge",
+"w": "de Azoren ooit de Vlaamse Eilanden genoemd werden?",
+"u": "In de vijftiende eeuw trokken er heel wat kolonisten uit onze streken naartoe.",
+"k": "De Azoren heetten ooit Vlaams"
+},
+{
+"t": "x",
+"k": "Kaas is het meest gestolen eten",
+"u": "Dat bleek uit een onderzoek bij winkels over de hele wereld.",
+"w": "Kaas is het meest gestolen eten"
+},
+{
+"t": "x",
+"k": "Een garnaal schiet met bellen",
+"u": "De pistoolgarnaal klapt zijn schaar luider dicht dan een geweerschot.",
+"w": "Een garnaal schiet met bellen"
+},
+{
+"t": "x",
+"k": "Je bestaat uit sterrenstof",
+"u": "De koolstof en het ijzer in je lijf zijn ooit in sterren gemaakt.",
+"w": "Je bestaat uit sterrenstof"
+},
+{
+"t": "x",
+"k": "Het apenstaartje is eeuwenoud",
+"u": "Handelaars gebruikten het teken al in de zestiende eeuw.",
+"w": "Het apenstaartje is eeuwenoud"
+},
+{
+"t": "x",
+"k": "Pluto had nog geen rondje af",
+"u": "Tussen zijn ontdekking in 1930 en zijn degradatie in 2006.",
+"w": "Pluto had nog geen rondje af"
+},
+{
+"t": "x",
+"k": "Wifi betekent eigenlijk niets",
+"u": "Een reclamebureau bedacht de naam omdat hij lekker klonk.",
+"w": "Wifi betekent eigenlijk niets"
+},
+{
+"t": "x",
+"k": "Munt is niet echt koud",
+"u": "Menthol prikkelt de zenuwen die kou doorgeven.",
+"w": "Munt is niet echt koud"
+},
+{
+"t": "x",
+"k": "Harry Potter kreeg twaalf weigeringen",
+"u": "Daarna zei Bloomsbury ja, mee dankzij de dochter van de uitgever.",
+"w": "Harry Potter kreeg twaalf weigeringen"
+},
+{
+"t": "eten",
+"w": "de praline in Brussel is uitgevonden?",
+"u": "Jean Neuhaus maakte in 1912 de eerste gevulde chocolade.",
+"k": "De praline komt uit Brussel"
+},
+{
+"t": "x",
+"k": "Een kat was burgemeester in Alaska",
+"u": "Stubbs droeg de eretitel twintig jaar lang in Talkeetna.",
+"w": "Een kat was burgemeester in Alaska"
+},
+{
+"t": "x",
+"k": "Flamingo's vormen een flamboyance",
+"u": "Dat is toch de officiële Engelse verzamelnaam.",
+"w": "Flamingo's vormen een flamboyance"
+},
+{
+"t": "x",
+"k": "Een narwal draagt een tand",
+"u": "Zijn hoorn is een gedraaide hoektand van soms drie meter.",
+"w": "Een narwal draagt een tand"
+},
+{
+"t": "muziek",
+"w": "de saxofoon uitgevonden is door een Belg?",
+"u": "Adolphe Sax uit Dinant kreeg er in 1846 een patent op.",
+"k": "De saxofoon komt uit België"
+},
+{
+"t": "x",
+"k": "Japan telt miljoenen automaten",
+"u": "Je vindt er alles, van warme soep tot paraplu's.",
+"w": "Japan telt miljoenen automaten"
+},
+{
+"t": "brugge",
+"w": "het woord beurs uit Brugge komt?",
+"u": "Kooplui verzamelden er voor de herberg van de familie Van der Beurze.",
+"k": "Het woord beurs komt uit Brugge"
+},
+{
+"t": "x",
+"k": "Wortels waren niet altijd oranje",
+"u": "Eeuwenlang waren ze vooral paars, wit of geel.",
+"w": "Wortels waren niet altijd oranje"
+},
+{
+"t": "x",
+"k": "Het hart van een spitsmuis klopt razend",
+"u": "Bij de kleinste soort tot ruim duizend slagen per minuut.",
+"w": "Het hart van een spitsmuis klopt razend"
+},
+{
+"t": "x",
+"k": "De noordse stern reist pool tot pool",
+"u": "Elk jaar legt ze zo'n 70.000 kilometer af.",
+"w": "De noordse stern reist pool tot pool"
+},
+{
+"t": "film",
+"w": "de Shambles in York vaak de echte Wegisweg genoemd wordt?",
+"u": "J.K. Rowling zei zelf dat ze die straat nooit als voorbeeld gebruikte.",
+"k": "York heeft zijn eigen Wegisweg"
+},
+{
+"t": "x",
+"k": "Frietjes zijn niet Frans",
+"u": "Over de oorsprong ruziën Belgen en Fransen nog altijd.",
+"w": "Frietjes zijn niet Frans"
+},
+{
+"t": "x",
+"k": "Saturnus zou op water drijven",
+"u": "De planeet is gemiddeld lichter dan water. Een groot genoeg bad bestaat niet.",
+"w": "Saturnus zou op water drijven"
+},
+{
+"t": "x",
+"k": "Warm water bevriest soms sneller",
+"u": "Dat heet het Mpemba-effect. Over de oorzaak wordt nog altijd gediscussieerd.",
+"w": "Warm water bevriest soms sneller"
+},
+{
+"t": "x",
+"k": "Op de maan blijven voetstappen staan",
+"u": "Er is geen wind of regen om ze uit te wissen.",
+"w": "Op de maan blijven voetstappen staan"
+},
+{
+"t": "x",
+"k": "De Mona Lisa hing bij Napoleon",
+"u": "Ze sierde een tijd zijn slaapkamer in de Tuilerieën.",
+"w": "De Mona Lisa hing bij Napoleon"
+},
+{
+"t": "x",
+"k": "Napoleon was niet klein",
+"u": "Hij was rond de 1,69 meter, normaal voor zijn tijd.",
+"w": "Napoleon was niet klein"
+},
+{
+"t": "x",
+"k": "Een slak kan jaren slapen",
+"u": "Sommige soorten overleven zo tot drie jaar droogte.",
+"w": "Een slak kan jaren slapen"
+},
+{
+"t": "planten",
+"w": "een gebedsplant 's avonds haar bladeren opvouwt?",
+"u": "Daar komt haar naam vandaan. Overdag gaan ze weer open.",
+"k": "Een Maranta vouwt 's avonds dicht"
+},
+{
+"t": "x",
+"k": "De grootste levende struik is een zwam",
+"u": "Een honingzwam in Oregon beslaat ruim negen vierkante kilometer.",
+"w": "De grootste levende struik is een zwam"
+},
+{
+"t": "x",
+"k": "Kippen stammen af van dinosauriërs",
+"u": "Vogels zijn de enige dino's die de inslag overleefden.",
+"w": "Kippen stammen af van dinosauriërs"
+},
+{
+"t": "x",
+"k": "Beethoven telde zijn bonen",
+"u": "Volgens zijn secretaris gingen er precies zestig in elke kop koffie.",
+"w": "Beethoven telde zijn bonen"
+},
+{
+"t": "x",
+"k": "Kraaien onthouden gezichten",
+"u": "Wie hen kwaad deed, wordt jaren later nog uitgescholden.",
+"w": "Kraaien onthouden gezichten"
+},
+{
+"t": "x",
+"k": "Baarle ligt in twee landen tegelijk",
+"u": "De grens loopt er dwars door huizen en een terras.",
+"w": "Baarle ligt in twee landen tegelijk"
+},
+{
+"t": "x",
+"k": "Een Belg vond de rolschaats uit",
+"u": "Jean-Joseph Merlin uit Hoei reed ermee een feest binnen, en in een spiegel.",
+"w": "Een Belg vond de rolschaats uit"
+},
+{
+"t": "x",
+"k": "Nintendo begon met speelkaarten",
+"u": "Het bedrijf startte in 1889 in Kyoto, lang voor de eerste spelcomputer.",
+"w": "Nintendo begon met speelkaarten"
+},
+{
+"t": "x",
+"k": "Niezen met open ogen kan wel",
+"u": "Je lichaam knippert alleen bijna altijd vanzelf.",
+"w": "Niezen met open ogen kan wel"
+},
+{
+"t": "x",
+"k": "Een specht heeft een lange tong",
+"u": "Ze krult helemaal rond zijn schedel.",
+"w": "Een specht heeft een lange tong"
+},
+{
+"t": "x",
+"k": "Een wolk weegt honderden tonnen",
+"u": "Een gewone stapelwolk bevat zo'n 500 ton water in piepkleine druppels.",
+"w": "Een wolk weegt honderden tonnen"
+},
+{
+"t": "x",
+"k": "Bijen dansen de weg",
+"u": "Met een kwispeldans tonen ze richting en afstand van bloemen.",
+"w": "Bijen dansen de weg"
+},
+{
+"t": "x",
+"k": "Je lichaam glimt een beetje",
+"u": "Mensen zenden zwak licht uit, zo'n duizend keer te zwak om te zien.",
+"w": "Je lichaam glimt een beetje"
+},
+{
+"t": "x",
+"k": "Je hersenen verbruiken een lampje",
+"u": "Ze werken op ongeveer twintig watt.",
+"w": "Je hersenen verbruiken een lampje"
+},
+{
+"t": "brugge",
+"w": "er onder Brugge een bierleiding van ruim drie kilometer loopt?",
+"u": "Sinds 2016 stroomt het bier van De Halve Maan zo naar de bottelarij buiten het centrum.",
+"k": "Onder Brugge loopt een bierleiding"
+},
+{
+"t": "x",
+"k": "Vingers rimpelen met een reden",
+"u": "Met rimpels in natte vingers heb je meer grip.",
+"w": "Vingers rimpelen met een reden"
+},
+{
+"t": "x",
+"k": "Je bent voor de helft bacterie",
+"u": "In aantal cellen is het ongeveer gelijkspel.",
+"w": "Je bent voor de helft bacterie"
+},
+{
+"t": "x",
+"k": "Schotland koos de eenhoorn als dier",
+"u": "Ze staat al eeuwen op het koninklijke wapen.",
+"w": "Schotland koos de eenhoorn als dier"
+},
+{
+"t": "x",
+"k": "Het vogelbekdier geeft licht",
+"u": "Onder uv-licht kleurt zijn vacht blauwgroen. Waarom weet niemand.",
+"w": "Het vogelbekdier geeft licht"
+},
+{
+"t": "x",
+"k": "Na 42 keer plooien raak je de maan",
+"u": "Als het kon: de dikte verdubbelt telkens.",
+"w": "Na 42 keer plooien raak je de maan"
+},
+{
+"t": "x",
+"k": "Wasabi is meestal geen wasabi",
+"u": "In de tube zit vooral mierikswortel met groene kleurstof.",
+"w": "Wasabi is meestal geen wasabi"
+},
+{
+"t": "planten",
+"w": "een jonge Monstera nog geen gaten in zijn bladeren heeft?",
+"u": "De insnijdingen komen pas als de plant ouder wordt en genoeg licht krijgt.",
+"k": "Een jonge Monstera heeft geen gaten"
+},
+{
+"t": "x",
+"k": "Ieper gooit katten van de toren",
+"u": "Vandaag van pluche, om de drie jaar op de Kattenstoet.",
+"w": "Ieper gooit katten van de toren"
+},
+{
+"t": "x",
+"k": "T. rex leefde dichter bij ons",
+"u": "Tussen hem en de stegosaurus zit meer tijd dan tussen hem en jou.",
+"w": "T. rex leefde dichter bij ons"
+},
+{
+"t": "x",
+"k": "Zeepaardjes: papa is zwanger",
+"u": "Het mannetje draagt de eitjes in zijn buidel.",
+"w": "Zeepaardjes: papa is zwanger"
+},
+{
+"t": "x",
+"k": "De langste oorlog kostte geen leven",
+"u": "Nederland en de Scilly-eilanden sloten pas in 1986 vrede, na 335 jaar.",
+"w": "De langste oorlog kostte geen leven"
+},
+{
+"t": "bier",
+"w": "de Belgische biercultuur sinds 2016 op een UNESCO-lijst staat?",
+"u": "Ze is erkend als immaterieel cultureel erfgoed.",
+"k": "Ons bier staat op een UNESCO-lijst"
+},
+{
+"t": "x",
+"k": "Echte uilen speelden Hedwig",
+"u": "Er waren er meerdere, allemaal mannetjes omdat die witter zijn.",
+"w": "Echte uilen speelden Hedwig"
+},
+{
+"t": "x",
+"k": "Alan Rickman kende Sneeps geheim",
+"u": "Rowling vertelde hem al vroeg een detail over het personage.",
+"w": "Alan Rickman kende Sneeps geheim"
+},
+{
+"t": "x",
+"k": "Antarctica is een woestijn",
+"u": "Er valt zo weinig neerslag dat ze de grootste ter wereld is.",
+"w": "Antarctica is een woestijn"
+},
+{
+"t": "x",
+"k": "Het kan vissen regenen",
+"u": "Windhozen zuigen ze soms op en laten ze verderop vallen.",
+"w": "Het kan vissen regenen"
+},
+{
+"t": "x",
+"k": "De eerste computerbug was een mot",
+"u": "In 1947 plakten ingenieurs ze met tape in hun logboek.",
+"w": "De eerste computerbug was een mot"
+},
+{
+"t": "x",
+"k": "Simon Stevin maakte een zeilwagen",
+"u": "De Bruggeling reed rond 1602 sneller dan een paard langs het strand.",
+"w": "Simon Stevin maakte een zeilwagen"
+},
+{
+"t": "x",
+"k": "Bananen zijn licht radioactief",
+"u": "Dat komt door het kalium dat erin zit. Je kan ze gerust eten.",
+"w": "Bananen zijn licht radioactief"
+},
+{
+"t": "x",
+"k": "Kippenvel is een restje vacht",
+"u": "Bij onze behaarde voorouders hield het warm en oogde het groter.",
+"w": "Kippenvel is een restje vacht"
+},
+{
+"t": "x",
+"k": "De ruimte ruikt naar gebraden vlees",
+"u": "Astronauten merkten die geur op hun pak na een ruimtewandeling.",
+"w": "De ruimte ruikt naar gebraden vlees"
+},
+{
+"t": "x",
+"k": "De geest in Aladdin was te grappig",
+"u": "Robin Williams improviseerde uren materiaal bij elkaar.",
+"w": "De geest in Aladdin was te grappig"
+},
+{
+"t": "x",
+"k": "De maan drijft van ons weg",
+"u": "Elk jaar bijna vier centimeter, ongeveer zo snel als je nagels groeien.",
+"w": "De maan drijft van ons weg"
+},
+{
+"t": "x",
+"k": "Een storm stal een heel strand",
+"u": "In 1984 verdween het zand van Dooagh in Ierland. In 2017 kwam het terug.",
+"w": "Een storm stal een heel strand"
+},
+{
+"t": "x",
+"k": "Een vlo springt 150 keer zijn lengte",
+"u": "Voor een mens zou dat een sprong over een hoge toren zijn.",
+"w": "Een vlo springt 150 keer zijn lengte"
+},
+{
+"t": "x",
+"k": "Bijna alle atomen zijn leeg",
+"u": "Was de kern een knikker, dan vlogen de elektronen rond een voetbalstadion.",
+"w": "Bijna alle atomen zijn leeg"
+},
+{
+"t": "x",
+"k": "België zat 541 dagen zonder regering",
+"u": "Na de verkiezingen van 2010 was dat toen een wereldrecord.",
+"w": "België zat 541 dagen zonder regering"
+},
+{
+"t": "x",
+"k": "Parmezaan dient als onderpand",
+"u": "Een Italiaanse bank bewaart honderdduizenden kazen voor leningen.",
+"w": "Parmezaan dient als onderpand"
+},
+{
+"t": "x",
+"k": "Witte chocolade bevat geen cacaomassa",
+"u": "Alleen cacaoboter, suiker en melk.",
+"w": "Witte chocolade bevat geen cacaomassa"
+},
+{
+"t": "x",
+"k": "Gent had de eerste vegetarische dag",
+"u": "In 2009 lanceerde de stad als eerste een wekelijkse veggiedag.",
+"w": "Gent had de eerste vegetarische dag"
+},
+{
+"t": "x",
+"k": "Het regent diamanten op Neptunus",
+"u": "Dat denken onderzoekers: de druk perst koolstof samen tot kristal.",
+"w": "Het regent diamanten op Neptunus"
+},
+{
+"t": "x",
+"k": "Zwammen lijken meer op ons dan planten",
+"u": "Dieren en schimmels delen een jongere voorouder.",
+"w": "Zwammen lijken meer op ons dan planten"
+},
+{
+"t": "x",
+"k": "Uien bevatten een traanfabriek",
+"u": "Bij het snijden ontstaat een gas dat zuur vormt op je oog.",
+"w": "Uien bevatten een traanfabriek"
+},
+{
+"t": "x",
+"k": "Wombats poepen kubusjes",
+"u": "Hun darmen persen de keutels in blokjes, die zo niet wegrollen van rotsen.",
+"w": "Wombats poepen kubusjes"
+},
+{
+"t": "x",
+"k": "Het langste concert eindigt in 2640",
+"u": "In Halberstadt speelt een orgel een stuk van John Cage, noot per noot.",
+"w": "Het langste concert eindigt in 2640"
+},
+{
+"t": "x",
+"k": "Baby's hebben meer botten dan jij",
+"u": "Ze hebben er bijna 300. Veel daarvan groeien later samen tot 206.",
+"w": "Baby's hebben meer botten dan jij"
+},
+{
+"t": "x",
+"k": "Een Belg vond bakeliet uit",
+"u": "Leo Baekeland uit Gent maakte in 1907 de eerste echte kunststof.",
+"w": "Een Belg vond bakeliet uit"
+},
+{
+"t": "x",
+"k": "De Everest is niet de langste berg",
+"u": "Gemeten vanaf de zeebodem wint Mauna Kea op Hawaï.",
+"w": "De Everest is niet de langste berg"
+},
+{
+"t": "x",
+"k": "Canada telt de meeste meren",
+"u": "Volgens schattingen meer dan alle andere landen samen.",
+"w": "Canada telt de meeste meren"
+},
+{
+"t": "x",
+"k": "Koeien hebben beste vriendinnen",
+"u": "Onderzoek toont dat ze rustiger zijn naast een vertrouwde koe.",
+"w": "Koeien hebben beste vriendinnen"
+},
+{
+"t": "x",
+"k": "Een ananas is een bundel bloemen",
+"u": "Tientallen vruchtjes groeien samen tot één geheel.",
+"w": "Een ananas is een bundel bloemen"
+},
+{
+"t": "x",
+"k": "De eerste sms was een kerstwens",
+"u": "Op 3 december 1992 stond er gewoon Merry Christmas.",
+"w": "De eerste sms was een kerstwens"
+},
+{
+"t": "bier",
+"w": "Westmalle zijn Tripel in 1934 op de markt bracht?",
+"u": "Het recept is sinds 1956 nagenoeg hetzelfde gebleven.",
+"k": "Westmalle Tripel bestaat sinds 1934"
+},
+{
+"t": "x",
+"k": "Gras ruikt naar alarm",
+"u": "De geur van gemaaid gras zijn stoffen die planten bij schade loslaten.",
+"w": "Gras ruikt naar alarm"
+},
+{
+"t": "x",
+"k": "Glas is geen trage vloeistof",
+"u": "Oude ruiten zijn onderaan dikker door hoe ze gemaakt werden.",
+"w": "Glas is geen trage vloeistof"
+},
+{
+"t": "x",
+"k": "Een axolotl groeit zijn poot terug",
+"u": "Ook stukken van zijn hart en hersenen kan hij herstellen.",
+"w": "Een axolotl groeit zijn poot terug"
+},
+{
+"t": "x",
+"k": "Plastic Bertrand zong het niet zelf",
+"u": "De stem in Ça plane pour moi is van producer Lou Deprijck.",
+"w": "Plastic Bertrand zong het niet zelf"
+},
+{
+"t": "x",
+"k": "Chocolade was ooit geld",
+"u": "Voor de Azteken was een kalkoen zo'n honderd cacaobonen waard.",
+"w": "Chocolade was ooit geld"
+},
+{
+"t": "x",
+"k": "Duiven onderscheiden Monet en Picasso",
+"u": "Japanse onderzoekers leerden hen schilderijen te herkennen.",
+"w": "Duiven onderscheiden Monet en Picasso"
+},
+{
+"t": "x",
+"k": "Je kan jezelf moeilijk kietelen",
+"u": "Je hersenen voorspellen de aanraking en dempen ze.",
+"w": "Je kan jezelf moeilijk kietelen"
+},
+{
+"t": "x",
+"k": "In Gent flikkert het bij een geboorte",
+"u": "Lantaarns op Sint-Veerleplein gloeien op als er een baby is.",
+"w": "In Gent flikkert het bij een geboorte"
+},
+{
+"t": "x",
+"k": "De kortste oorlog duurde 38 minuten",
+"u": "Zanzibar gaf zich in 1896 over aan de Britten.",
+"w": "De kortste oorlog duurde 38 minuten"
+},
+{
+"t": "x",
+"k": "Eén bij maakt amper honing",
+"u": "In haar hele leven zo'n twaalfde van een theelepel.",
+"w": "Eén bij maakt amper honing"
+},
+{
+"t": "x",
+"k": "Je darmen denken zelf mee",
+"u": "Ze tellen honderden miljoenen zenuwcellen. Daarom heten ze je tweede brein.",
+"w": "Je darmen denken zelf mee"
+},
+{
+"t": "bier",
+"w": "La Trappe Isid'or genoemd is naar broeder Isidorus?",
+"u": "Hij was de eerste brouwer van de abdij Koningshoeven in Tilburg.",
+"k": "Isid'or was een echte broeder"
+},
+{
+"t": "x",
+"k": "Koffie was in Zweden verboden",
+"u": "In de achttiende eeuw zelfs meermaals.",
+"w": "Koffie was in Zweden verboden"
+},
+{
+"t": "x",
+"k": "Een lepel neutronenster is loodzwaar",
+"u": "Die zou miljarden tonnen wegen, zo dicht zit de materie opeen.",
+"w": "Een lepel neutronenster is loodzwaar"
+},
+{
+"t": "x",
+"k": "111 111 111 in het kwadraat is mooi",
+"u": "Je krijgt 12345678987654321.",
+"w": "111 111 111 in het kwadraat is mooi"
+},
+{
+"t": "x",
+"k": "Een boer verzette de Belgische grens",
+"u": "In 2021 schoof hij een grenspaal opzij, en zo werd ons land wat groter.",
+"w": "Een boer verzette de Belgische grens"
+},
+{
+"t": "x",
+"k": "Een aardbei draagt haar zaadjes buiten",
+"u": "Elk pitje is botanisch gezien een apart vruchtje.",
+"w": "Een aardbei draagt haar zaadjes buiten"
+},
+{
+"t": "x",
+"k": "Psycho toonde als eerste een toilet",
+"u": "In 1960 was een doorspoelend wc'tje op het scherm gewaagd.",
+"w": "Psycho toonde als eerste een toilet"
+},
+{
+"t": "x",
+"k": "Er is een nul-eurobiljet",
+"u": "Je koopt het als souvenir, voor een paar euro.",
+"w": "Er is een nul-eurobiljet"
+},
+{
+"t": "x",
+"k": "Noorderlicht kan je ook hier zien",
+"u": "In mei 2024 kleurde de lucht roze tot boven West-Vlaanderen.",
+"w": "Noorderlicht kan je ook hier zien"
+},
+{
+"t": "x",
+"k": "Een koala kan sporen nalaten",
+"u": "Zijn vingerafdrukken lijken verbluffend op die van ons.",
+"w": "Een koala kan sporen nalaten"
+},
+{
+"t": "x",
+"k": "Pluto is zowat zo groot als Rusland",
+"u": "Het oppervlak van de dwergplaneet is maar een tikje groter.",
+"w": "Pluto is zowat zo groot als Rusland"
+},
+{
+"t": "x",
+"k": "Rowling en Harry zijn samen jarig",
+"u": "Ze vieren allebei op 31 juli.",
+"w": "Rowling en Harry zijn samen jarig"
+},
+{
+"t": "bier",
+"w": "geuze een mengeling is van jonge en oude lambiek?",
+"u": "De jonge lambiek brengt de suikers mee die de fles laten bruisen.",
+"k": "Geuze is jonge en oude lambiek"
+},
+{
+"t": "x",
+"k": "Toy Story 2 was bijna gewist",
+"u": "Een medewerkster had thuis toevallig nog een kopie.",
+"w": "Toy Story 2 was bijna gewist"
+},
+{
+"t": "x",
+"k": "Vikingen droegen geen hoorns",
+"u": "Dat beeld komt vooral uit opera's van de negentiende eeuw.",
+"w": "Vikingen droegen geen hoorns"
+},
+{
+"t": "x",
+"k": "Oxford is ouder dan het Azteekse rijk",
+"u": "Er werd al lesgegeven in 1096, Tenochtitlan ontstond pas rond 1325.",
+"w": "Oxford is ouder dan het Azteekse rijk"
+},
+{
+"t": "x",
+"k": "Een oorwurm stopt soms door kauwgom",
+"u": "Kauwen stoort het innerlijke zingen, bleek uit Brits onderzoek.",
+"w": "Een oorwurm stopt soms door kauwgom"
+},
+{
+"t": "x",
+"k": "Een flamingo is niet roze geboren",
+"u": "De kleur komt van stoffen in algen en garnalen die hij eet.",
+"w": "Een flamingo is niet roze geboren"
+},
+{
+"t": "x",
+"k": "Een tomaat was voor de rechter groente",
+"u": "In 1893 besliste het Amerikaanse hooggerechtshof dat, voor de belasting.",
+"w": "Een tomaat was voor de rechter groente"
+},
+{
+"t": "x",
+"k": "Varkens stonden ooit terecht",
+"u": "In de middeleeuwen kregen dieren soms een echt proces, met een advocaat.",
+"w": "Varkens stonden ooit terecht"
+},
+{
+"t": "x",
+"k": "De gierzwaluw landt bijna nooit",
+"u": "Hij slaapt, eet en paart in de lucht, soms tien maanden lang.",
+"w": "De gierzwaluw landt bijna nooit"
+},
+{
+"t": "natuur",
+"w": "vlas maar een halve dag bloeit?",
+"u": "De blauwe blaadjes gaan 's ochtends open en vallen rond de middag al af.",
+"k": "Vlas bloeit maar een halve dag"
+},
+{
+"t": "x",
+"k": "Een Belg bedacht de oerknal",
+"u": "Priester Georges Lemaître stelde in 1931 een oeratoom voor.",
+"w": "Een Belg bedacht de oerknal"
+},
+{
+"t": "x",
+"k": "Er bestaat een onsterfelijke kwal",
+"u": "Turritopsis dohrnii kan van volwassen dier weer poliep worden.",
+"w": "Er bestaat een onsterfelijke kwal"
+},
+{
+"t": "x",
+"k": "De eerste webcam filmde een koffiepot",
+"u": "Zo zagen onderzoekers in Cambridge of er nog koffie was.",
+"w": "De eerste webcam filmde een koffiepot"
+},
+{
+"t": "x",
+"k": "Bomen ruilen suiker ondergronds",
+"u": "Dat kan via schimmeldraden die hun wortels verbinden.",
+"w": "Bomen ruilen suiker ondergronds"
+},
+{
+"t": "x",
+"k": "Einstein zakte nooit voor wiskunde",
+"u": "Hij was er op zijn vijftiende al ver mee vooruit.",
+"w": "Einstein zakte nooit voor wiskunde"
+},
+{
+"t": "x",
+"k": "Tulpen waren een huis waard",
+"u": "Rond 1637 betaalde men in Holland fortuinen voor één bol.",
+"w": "Tulpen waren een huis waard"
+},
+{
+"t": "x",
+"k": "Pepers zijn niet echt heet",
+"u": "Capsaïcine misleidt de zenuwen die warmte voelen.",
+"w": "Pepers zijn niet echt heet"
+},
+{
+"t": "x",
+"k": "De eerste YouTubevideo toont olifanten",
+"u": "Een oprichter staat negentien seconden in de zoo van San Diego.",
+"w": "De eerste YouTubevideo toont olifanten"
+},
+{
+"t": "brugge",
+"w": "de Damse Vaart er kwam in opdracht van Napoleon?",
+"u": "Hij wilde een waterweg van Brugge naar de Schelde, buiten bereik van de Britse vloot.",
+"k": "Napoleon wilde de Damse Vaart"
+},
+{
+"t": "x",
+"k": "Olifanten kunnen niet springen",
+"u": "Minstens één poot blijft altijd op de grond, ook als ze rennen.",
+"w": "Olifanten kunnen niet springen"
+},
+{
+"t": "x",
+"k": "Het bloed in Psycho was chocolade",
+"u": "In zwart-wit oogde siroop beter dan nepbloed.",
+"w": "Het bloed in Psycho was chocolade"
+},
+{
+"t": "x",
+"k": "Schorpioenen lichten op",
+"u": "Onder uv-licht gloeien ze felblauw.",
+"w": "Schorpioenen lichten op"
+},
+{
+"t": "x",
+"k": "Garnalen dragen hun hart in hun kop",
+"u": "Eigenlijk zit het in het kopborststuk, onder hetzelfde schild.",
+"w": "Garnalen dragen hun hart in hun kop"
+},
+{
+"t": "x",
+"k": "Een luiaard houdt lang zijn adem in",
+"u": "Tot veertig minuten, langer dan de meeste dolfijnen.",
+"w": "Een luiaard houdt lang zijn adem in"
+},
+{
+"t": "x",
+"k": "Vanille komt van een orchidee",
+"u": "De bloem gaat één dag open en wordt meestal met de hand bestoven.",
+"w": "Vanille komt van een orchidee"
+},
+{
+"t": "x",
+"k": "Bluetooth is naar een Viking genoemd",
+"u": "Koning Harald Blauwtand verenigde stammen, zoals de techniek toestellen.",
+"w": "Bluetooth is naar een Viking genoemd"
+},
+{
+"t": "x",
+"k": "Cola dankt zijn kleur aan karamel",
+"u": "Zonder die kleurstof zou ze er veel bleker uitzien.",
+"w": "Cola dankt zijn kleur aan karamel"
+},
+{
+"t": "x",
+"k": "Lego maakt de meeste banden ter wereld",
+"u": "Miniatuurbandjes, maar dan wel honderden miljoenen per jaar.",
+"w": "Lego maakt de meeste banden ter wereld"
+},
+{
+"t": "x",
+"k": "Een eekhoorn vergeet zijn noten",
+"u": "Zo plant hij elk jaar ongewild heel wat bomen.",
+"w": "Een eekhoorn vergeet zijn noten"
+},
+{
+"t": "x",
+"k": "Een komkommer is bijna al water",
+"u": "Voor ongeveer 95 procent, meer dan een watermeloen.",
+"w": "Een komkommer is bijna al water"
+},
+{
+"t": "x",
+"k": "Een dorp in Wales telt 58 letters",
+"u": "Llanfairpwll is de korte versie van de naam.",
+"w": "Een dorp in Wales telt 58 letters"
+},
+{
+"t": "x",
+"k": "Een beer vocht mee in het leger",
+"u": "Wojtek droeg voor de Polen munitie bij Monte Cassino.",
+"w": "Een beer vocht mee in het leger"
+},
+{
+"t": "x",
+"k": "Planten voelen een rups eten",
+"u": "Ze reageren op de trilling van het kauwen en maken dan bittere stoffen.",
+"w": "Planten voelen een rups eten"
+},
+{
+"t": "x",
+"k": "Van Gogh verkocht weinig werk",
+"u": "Eén zekere verkoop is De rode wijngaard, aan de Belgische Anna Boch.",
+"w": "Van Gogh verkocht weinig werk"
+},
+{
+"t": "x",
+"k": "Zonlicht is acht minuten oud",
+"u": "Zo lang doet het licht erover om van de zon tot bij ons te komen.",
+"w": "Zonlicht is acht minuten oud"
+},
+{
+"t": "x",
+"k": "Mercator kwam uit Rupelmonde",
+"u": "Zijn wereldkaart uit 1569 bepaalt nog altijd hoe we landen zien.",
+"w": "Mercator kwam uit Rupelmonde"
+},
+{
+"t": "x",
+"k": "Londen overstroomde ooit met bier",
+"u": "In 1814 barstte een vat en spoelde een golf bier door de straten.",
+"w": "Londen overstroomde ooit met bier"
+},
+{
+"t": "x",
+"k": "Een stad slikt levende visjes",
+"u": "Op Krakelingen in Geraardsbergen gaat er een grondeling met wijn binnen.",
+"w": "Een stad slikt levende visjes"
+},
+{
+"t": "brugge",
+"w": "het eerste gedrukte boek in het Engels uit onze streek komt?",
+"u": "William Caxton drukte het rond 1473, volgens de meeste historici in Brugge.",
+"k": "Brugge drukte een eerste Engels boek"
+},
+{
+"t": "x",
+"k": "Mozart schreef een canon over billen",
+"u": "Leck mich im Arsch bestaat echt, en ja, het betekent dat.",
+"w": "Mozart schreef een canon over billen"
+},
+{
+"t": "x",
+"k": "Frankrijk heeft de meeste tijdzones",
+"u": "Twaalf, dankzij alle eilanden en gebieden overzee.",
+"w": "Frankrijk heeft de meeste tijdzones"
+},
+{
+"t": "x",
+"k": "Luke, I am your father bestaat niet",
+"u": "De echte zin begint met: Nee, ik ben je vader.",
+"w": "Luke, I am your father bestaat niet"
+},
+{
+"t": "x",
+"k": "Ketchup was ooit een medicijn",
+"u": "Rond 1830 verkocht een Amerikaanse arts ze als pil tegen maagklachten.",
+"w": "Ketchup was ooit een medicijn"
+},
+{
+"t": "x",
+"k": "Antwerpen had een wolkenkrabber",
+"u": "De Boerentoren uit 1932 geldt als de eerste van Europa.",
+"w": "Antwerpen had een wolkenkrabber"
+},
+{
+"t": "x",
+"k": "Oostduinkerke vist nog te paard",
+"u": "De garnaalvissers staan sinds 2013 op een UNESCO-lijst.",
+"w": "Oostduinkerke vist nog te paard"
+},
+{
+"t": "x",
+"k": "Een uil kan zijn ogen niet draaien",
+"u": "Daarom draait zijn kop tot 270 graden.",
+"w": "Een uil kan zijn ogen niet draaien"
+},
+{
+"t": "x",
+"k": "De Dode Zee is het laagste punt op land",
+"u": "Haar oever ligt meer dan 430 meter onder de zeespiegel.",
+"w": "De Dode Zee is het laagste punt op land"
+},
+{
+"t": "eten",
+"w": "witloof bij toeval ontdekt is in Brussel?",
+"u": "Rond 1830 liepen cichoreiwortels in een donkere kelder uit tot witte kroppen.",
+"k": "Witloof is per toeval ontdekt"
+},
+{
+"t": "x",
+"k": "Er zijn meer bomen dan sterren hier",
+"u": "De aarde telt zo'n 3 biljoen bomen, de Melkweg hoogstens 400 miljard sterren.",
+"w": "Er zijn meer bomen dan sterren hier"
+},
+{
+"t": "x",
+"k": "De Grote Zaal bestaat bijna echt",
+"u": "Ze is geïnspireerd op de eetzaal van Christ Church in Oxford.",
+"w": "De Grote Zaal bestaat bijna echt"
+},
+{
+"t": "x",
+"k": "Je ziet altijd je eigen neus",
+"u": "Je hersenen halen hem gewoon uit het beeld.",
+"w": "Je ziet altijd je eigen neus"
+},
+{
+"t": "x",
+"k": "De Sahara voedt het Amazonewoud",
+"u": "Woestijnstof waait over de oceaan en bemest er de grond.",
+"w": "De Sahara voedt het Amazonewoud"
+},
+{
+"t": "x",
+"k": "Schapen herkennen foto's van mensen",
+"u": "In een proef haalden ze bekende gezichten er vlot uit.",
+"w": "Schapen herkennen foto's van mensen"
+},
+{
+"t": "x",
+"k": "Er zijn bloedrode watervallen",
+"u": "In Antarctica kleurt ijzer in zout water de Blood Falls rood.",
+"w": "Er zijn bloedrode watervallen"
+},
+{
+"t": "natuur",
+"w": "sommige bamboe bijna een meter per dag kan groeien?",
+"u": "Geen enkele andere plant is zo snel.",
+"k": "Bamboe groeit tot een meter per dag"
+},
+{
+"t": "x",
+"k": "Noorwegen gaf een berg bijna cadeau",
+"u": "Het idee was een geschenk voor honderd jaar Finland. Het ging niet door.",
+"w": "Noorwegen gaf een berg bijna cadeau"
+},
+{
+"t": "x",
+"k": "Honing bederft bijna nooit",
+"u": "Er zit te weinig water in voor bacteriën en schimmels.",
+"w": "Honing bederft bijna nooit"
+},
+{
+"t": "x",
+"k": "Astronauten worden langer",
+"u": "Zonder zwaartekracht rekt hun rug enkele centimeters uit.",
+"w": "Astronauten worden langer"
+},
+{
+"t": "x",
+"k": "Zeesterren hebben geen hersenen",
+"u": "Ook geen bloed: ze pompen zeewater door hun lijf.",
+"w": "Zeesterren hebben geen hersenen"
+},
+{
+"t": "x",
+"k": "Een octopus heeft drie harten",
+"u": "Twee pompen bloed naar de kieuwen, één naar de rest van het lichaam.",
+"w": "Een octopus heeft drie harten"
+},
+{
+"t": "x",
+"k": "IJsberen hebben een zwarte huid",
+"u": "De haren zelf zijn doorzichtig en lijken wit.",
+"w": "IJsberen hebben een zwarte huid"
+},
+{
+"t": "x",
+"k": "Istanbul ligt op twee continenten",
+"u": "Je neemt er de ferry van Europa naar Azië.",
+"w": "Istanbul ligt op twee continenten"
+},
+{
+"t": "brugge",
+"w": "het Belfort van Brugge 366 treden telt?",
+"u": "Wie boven is, staat op ongeveer tachtig meter hoogte.",
+"k": "Het Belfort telt 366 treden"
+},
+{
+"t": "x",
+"k": "Je maag maakt telkens nieuw slijm",
+"u": "Zonder die laag zou het zuur je eigen maagwand aantasten.",
+"w": "Je maag maakt telkens nieuw slijm"
+},
+{
+"t": "natuur",
+"w": "een ooievaar geen echte stem heeft?",
+"u": "Hij klappert met zijn snavel om zich te laten horen.",
+"k": "Een ooievaar heeft geen stem"
+},
+{
+"t": "x",
+"k": "Goud komt uit botsende sterren",
+"u": "Veel van het goud in je ring ontstond lang voor de aarde.",
+"w": "Goud komt uit botsende sterren"
+},
+{
+"t": "x",
+"k": "Zaventem barst van de chocolade",
+"u": "De luchthaven geldt als een van de grootste chocoladeverkopers ter wereld.",
+"w": "Zaventem barst van de chocolade"
+},
+{
+"t": "x",
+"k": "Een meer in Tanzania verkalkt dieren",
+"u": "In Natron blijven dode vogels als standbeelden bewaard.",
+"w": "Een meer in Tanzania verkalkt dieren"
+},
+{
+"t": "x",
+"k": "De T. rex klinkt als een babyolifant",
+"u": "In Jurassic Park mengde men die met een tijger en een alligator.",
+"w": "De T. rex klinkt als een babyolifant"
+},
+{
+"t": "x",
+"k": "Schotland heeft 421 woorden voor sneeuw",
+"u": "Een van de leukste is skelf: een grote vlok.",
+"w": "Schotland heeft 421 woorden voor sneeuw"
+},
+{
+"t": "x",
+"k": "Audrey Hepburn kwam uit Elsene",
+"u": "Ze werd in 1929 geboren in de Brusselse Keienveldstraat.",
+"w": "Audrey Hepburn kwam uit Elsene"
+},
+{
+"t": "x",
+"k": "Aalst verkleedt zich drie dagen lang",
+"u": "De ajuinen kiezen voor carnaval zelfs hun eigen prins.",
+"w": "Aalst verkleedt zich drie dagen lang"
+},
+{
+"t": "x",
+"k": "Je neus en oren lijken te groeien",
+"u": "Vooral doordat huid en kraakbeen met de jaren uitzakken.",
+"w": "Je neus en oren lijken te groeien"
+},
+{
+"t": "x",
+"k": "Vanop de maan zie je geen Chinese Muur",
+"u": "Ze is lang, maar veel te smal.",
+"w": "Vanop de maan zie je geen Chinese Muur"
+},
+{
+"t": "film",
+"w": "het viaduct van de Zweinstein-expres 21 bogen telt?",
+"u": "Het Glenfinnan Viaduct ligt in de Schotse Hooglanden.",
+"k": "Harry's viaduct telt 21 bogen"
+},
+{
+"t": "x",
+"k": "De Sahara was ooit groen",
+"u": "Nog geen 10.000 jaar geleden zwommen er nijlpaarden.",
+"w": "De Sahara was ooit groen"
+},
+{
+"t": "x",
+"k": "Een hart klopt 100.000 keer per dag",
+"u": "Over een heel leven zijn dat er meer dan 2,5 miljard.",
+"w": "Een hart klopt 100.000 keer per dag"
+},
+{
+"t": "planten",
+"w": "de pannenkoekenplant de wereld rondging via stekjes?",
+"u": "Een Noorse missionaris nam er in de jaren veertig een mee uit China en deelde uit.",
+"k": "De Pilea reisde rond als stekje"
+},
+{
+"t": "x",
+"k": "Op Mars is de zonsondergang blauw",
+"u": "Fijn stof in de lucht laat rond de zon vooral blauw licht door.",
+"w": "Op Mars is de zonsondergang blauw"
+},
+{
+"t": "x",
+"k": "Alaska is zowel westelijk als oostelijk",
+"u": "Enkele eilanden liggen net over de 180ste lengtegraad.",
+"w": "Alaska is zowel westelijk als oostelijk"
+},
+{
+"t": "film",
+"w": "Harry zijn eerste vliegles kreeg bij Alnwick Castle?",
+"u": "Het kasteel ligt in Northumberland, in het noorden van Engeland.",
+"k": "Harry leerde vliegen bij Alnwick"
+},
+{
+"t": "x",
+"k": "Een giraf slaapt amper",
+"u": "In het wild vaak minder dan twee uur per dag, in korte dutjes.",
+"w": "Een giraf slaapt amper"
+},
+{
+"t": "x",
+"k": "Octopusbloed is blauw",
+"u": "Het vervoert zuurstof met koper, waar ons bloed ijzer gebruikt.",
+"w": "Octopusbloed is blauw"
+},
+{
+"t": "x",
+"k": "De geur van regen heet petrichor",
+"u": "Ze komt vrij als druppels op droge grond vallen.",
+"w": "De geur van regen heet petrichor"
+},
+{
+"t": "x",
+"k": "Een stokstaartje geeft les",
+"u": "Jongen leren van hun ouders schorpioenen aanpakken, eerst dode.",
+"w": "Een stokstaartje geeft les"
+},
+{
+"t": "x",
+"k": "Zeeotters slapen hand in hand",
+"u": "Zo drijven ze niet uit elkaar terwijl ze op hun rug dutten.",
+"w": "Zeeotters slapen hand in hand"
+},
+{
+"t": "muziek",
+"w": "Marvin Gaye in Oostende aan Sexual Healing werkte?",
+"u": "Hij woonde er in 1981 en 1982 om tot rust te komen.",
+"k": "Marvin Gaye woonde in Oostende"
+},
+{
+"t": "x",
+"k": "Jupiter heeft een storm van eeuwen",
+"u": "De Grote Rode Vlek is breder dan de hele aarde.",
+"w": "Jupiter heeft een storm van eeuwen"
+},
+{
+"t": "x",
+"k": "Brugge was ooit een wereldhaven",
+"u": "Schepen kwamen via het Zwin, tot dat verzandde.",
+"w": "Brugge was ooit een wereldhaven"
+},
+{
+"t": "bier",
+"w": "een trappist binnen of vlak bij de muren van een trappistenabdij gebrouwen moet zijn?",
+"u": "De opbrengst gaat naar de abdij en naar goede doelen.",
+"k": "Trappist komt van bij een abdij"
+},
+{
+"t": "x",
+"k": "Koffie werd ontdekt door geiten",
+"u": "Zo gaat de legende van herder Kaldi, wiens kudde begon te dansen.",
+"w": "Koffie werd ontdekt door geiten"
+},
+{
+"t": "x",
+"k": "Bliksem is heter dan de zon",
+"u": "Een inslag haalt zo'n 30.000 graden, vijf keer het oppervlak van de zon.",
+"w": "Bliksem is heter dan de zon"
+},
+{
+"t": "x",
+"k": "Cleopatra leefde dichter bij de maan",
+"u": "Tussen haar en de maanlanding zit minder tijd dan tussen haar en de piramide van Cheops.",
+"w": "Cleopatra leefde dichter bij de maan"
+},
+{
+"t": "brugge",
+"w": "de zwanen in Brugge volgens de legende een straf zijn?",
+"u": "Na de moord op Pieter Lanchals in 1488 moest de stad voor altijd langhalzen houden.",
+"k": "Zwanen zijn een straf voor Brugge"
+},
+{
+"t": "x",
+"k": "Vrijdag de 13de komt elk jaar voor",
+"u": "Minstens één keer, en hoogstens drie keer.",
+"w": "Vrijdag de 13de komt elk jaar voor"
+},
+{
+"t": "x",
+"k": "Katten proeven geen zoet",
+"u": "Het gen voor die smaak werkt bij hen niet.",
+"w": "Katten proeven geen zoet"
+},
+{
+"t": "x",
+"k": "Het Lam Gods is vaak gestolen",
+"u": "Eén paneel, De rechtvaardige rechters, is sinds 1934 zoek.",
+"w": "Het Lam Gods is vaak gestolen"
+}
 ]
