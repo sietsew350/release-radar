@@ -7,9 +7,9 @@
 },
 {
 "t": "film",
-"w": "de perronscènes van Perron 9¾ tussen sporen 4 en 5 gefilmd zijn?",
+"w": "Perron 9¾ werd op spoor 4 en 5 gefilmd",
 "u": "J.K. Rowling haalde bij het schrijven King's Cross en Euston door elkaar.",
-"k": "Perron 9¾ is spoor 4 en 5 in de film"
+"k": "Perron 9¾ werd op spoor 4 en 5 gefilmd"
 },
 {
 "t": "x",
@@ -19,9 +19,9 @@
 },
 {
 "t": "x",
-"k": "23 mensen, twee dezelfde verjaardag",
-"u": "De kans daarop is al net iets meer dan de helft.",
-"w": "23 mensen, twee dezelfde verjaardag"
+"k": "Van 23 mensen verjaren er vaak 2 samen",
+"u": "De kans op een dubbele verjaardag is al net iets meer dan de helft.",
+"w": "Van 23 mensen verjaren er vaak 2 samen"
 },
 {
 "t": "muziek",
@@ -43,9 +43,9 @@
 },
 {
 "t": "x",
-"k": "Een dag op Venus overtreft een jaar",
+"k": "Een Venusdag duurt langer dan een jaar",
 "u": "De planeet draait trager om haar as dan om de zon.",
-"w": "Een dag op Venus overtreft een jaar"
+"w": "Een Venusdag duurt langer dan een jaar"
 },
 {
 "t": "x",
@@ -55,8 +55,8 @@
 },
 {
 "t": "natuur",
-"w": "een banaan een bes is en een aardbei niet?",
-"u": "Botanisch telt uit welk deel van de bloem de vrucht groeit.",
+"w": "Een banaan is een bes",
+"u": "Voor plantkundigen toch. Een aardbei is er dan weer geen.",
 "k": "Een banaan is een bes"
 },
 {
@@ -67,21 +67,21 @@
 },
 {
 "t": "brugge",
-"w": "de Madonna van Michelangelo in Brugge Italië nog tijdens zijn leven verliet?",
-"u": "Dat is zeldzaam. Ze staat in de Onze-Lieve-Vrouwekerk.",
+"w": "Brugge heeft een echte Michelangelo",
+"u": "Zijn Madonna met Kind staat in de Onze-Lieve-Vrouwekerk.",
 "k": "Brugge heeft een echte Michelangelo"
 },
 {
 "t": "x",
-"k": "De Schelde keert twee keer per dag",
-"u": "Het getij duwt het water vanuit zee tot in Gent.",
-"w": "De Schelde keert twee keer per dag"
+"k": "De Schelde stroomt soms achteruit",
+"u": "Twee keer per dag duwt de vloed het water vanuit zee tot in Gent.",
+"w": "De Schelde stroomt soms achteruit"
 },
 {
 "t": "x",
-"k": "Spaghetti breekt nooit in twee",
-"u": "Meestal krijg je drie stukken of meer. Fysici wonnen er een prijs mee.",
-"w": "Spaghetti breekt nooit in twee"
+"k": "Spaghetti breekt zelden in twee",
+"u": "Meestal krijg je drie stukken of meer. Het onderzoek won een Ig Nobelprijs.",
+"w": "Spaghetti breekt zelden in twee"
 },
 {
 "t": "x",
@@ -115,9 +115,9 @@
 },
 {
 "t": "x",
-"k": "Een paus zette een dode terecht",
-"u": "In 897 moest het lijk van paus Formosus voor de rechter verschijnen.",
-"w": "Een paus zette een dode terecht"
+"k": "Een paus voerde proces tegen een lijk",
+"u": "In 897 liet Stefanus VI zijn dode voorganger Formosus opgraven en veroordelen.",
+"w": "Een paus voerde proces tegen een lijk"
 },
 {
 "t": "x",
@@ -127,9 +127,9 @@
 },
 {
 "t": "x",
-"k": "Mammoeten leefden nog bij de piramides",
+"k": "Mammoeten en farao's waren tijdgenoten",
 "u": "Op het eiland Wrangel hielden ze het vol tot zo'n 4000 jaar geleden.",
-"w": "Mammoeten leefden nog bij de piramides"
+"w": "Mammoeten en farao's waren tijdgenoten"
 },
 {
 "t": "x",
@@ -169,9 +169,9 @@
 },
 {
 "t": "x",
-"k": "De duurste koffie komt uit poep",
+"k": "Dure koffie komt soms uit poep",
 "u": "Civetkatten eten de bessen en laten de bonen achter.",
-"w": "De duurste koffie komt uit poep"
+"w": "Dure koffie komt soms uit poep"
 },
 {
 "t": "x",
@@ -181,15 +181,15 @@
 },
 {
 "t": "film",
-"w": "Zweinstein in het Engels Hogwarts heet en Zweinsveld Hogsmeade?",
-"u": "Vertaler Wiebe Buddingh' bedacht bijna alle Nederlandse namen.",
-"k": "Zweinsveld is Hogsmeade in het Engels"
+"w": "Perkamentus heet eigenlijk Dumbledore",
+"u": "Vertaler Wiebe Buddingh' bedacht bijna alle Nederlandse namen in Harry Potter.",
+"k": "Perkamentus heet eigenlijk Dumbledore"
 },
 {
 "t": "x",
-"k": "Een Brusselse galerij is uit 1847",
-"u": "De Sint-Hubertusgalerijen horen bij de oudste winkelgalerijen van Europa.",
-"w": "Een Brusselse galerij is uit 1847"
+"k": "Winkelen zoals in 1847 kan in Brussel",
+"u": "De Sint-Hubertusgalerijen horen bij de oudste overdekte winkelstraten van Europa.",
+"w": "Winkelen zoals in 1847 kan in Brussel"
 },
 {
 "t": "x",
@@ -211,9 +211,9 @@
 },
 {
 "t": "x",
-"k": "Zweinsteins eten was eerst echt",
+"k": "Het eten op Zweinstein was eerst echt",
 "u": "Onder de filmlampen ging het snel ruiken, dus werd veel nagemaakt.",
-"w": "Zweinsteins eten was eerst echt"
+"w": "Het eten op Zweinstein was eerst echt"
 },
 {
 "t": "x",
@@ -223,9 +223,9 @@
 },
 {
 "t": "x",
-"k": "Er ligt een golfbal op de maan",
-"u": "Alan Shepard sloeg er in 1971 twee weg met een omgebouwde club.",
-"w": "Er ligt een golfbal op de maan"
+"k": "Er liggen twee golfballen op de maan",
+"u": "Alan Shepard sloeg ze in 1971 weg met een omgebouwde club.",
+"w": "Er liggen twee golfballen op de maan"
 },
 {
 "t": "x",
@@ -338,13 +338,13 @@
 {
 "t": "x",
 "k": "Papier plooi je zelden acht keer",
-"u": "Het record is twaalf, met een heel lange rol wc-papier.",
+"u": "Een Amerikaanse scholiere haalde in 2002 twaalf, met een papier van 1,2 kilometer.",
 "w": "Papier plooi je zelden acht keer"
 },
 {
 "t": "x",
 "k": "De laserzwaarden zoemen als een tv",
-"u": "Het geluid komt van een filmprojector en een oude beeldbuis.",
+"u": "In Star Wars hoor je een filmprojector, gemengd met het gezoem van een oude tv.",
 "w": "De laserzwaarden zoemen als een tv"
 },
 {
@@ -355,9 +355,9 @@
 },
 {
 "t": "x",
-"k": "De kusttram is de langste ter wereld",
-"u": "De lijn loopt 67 kilometer van Knokke tot De Panne.",
-"w": "De kusttram is de langste ter wereld"
+"k": "Onze kusttram rijdt 67 kilometer ver",
+"u": "Van Knokke tot De Panne, een van de langste tramlijnen ter wereld.",
+"w": "Onze kusttram rijdt 67 kilometer ver"
 },
 {
 "t": "x",
@@ -385,9 +385,9 @@
 },
 {
 "t": "x",
-"k": "Elke schudbeurt kaarten is uniek",
-"u": "Er zijn meer volgordes dan atomen op aarde.",
-"w": "Elke schudbeurt kaarten is uniek"
+"k": "Jouw geschudde kaarten zijn uniek",
+"u": "Vrijwel zeker toch: er zijn meer volgordes dan atomen op aarde.",
+"w": "Jouw geschudde kaarten zijn uniek"
 },
 {
 "t": "planten",
@@ -464,7 +464,7 @@
 {
 "t": "x",
 "k": "Flamingo's vormen een flamboyance",
-"u": "Dat is toch de officiële Engelse verzamelnaam.",
+"u": "Zo heet een groep in het Engels, naar hun felle kleuren.",
 "w": "Flamingo's vormen een flamboyance"
 },
 {
@@ -517,9 +517,9 @@
 },
 {
 "t": "x",
-"k": "Frietjes zijn niet Frans",
-"u": "Over de oorsprong ruziën Belgen en Fransen nog altijd.",
-"w": "Frietjes zijn niet Frans"
+"k": "Frietjes zijn misschien toch Frans",
+"u": "Een Belgische historicus zoekt de oorsprong in Parijs, niet in Namen.",
+"w": "Frietjes zijn misschien toch Frans"
 },
 {
 "t": "x",
@@ -529,9 +529,9 @@
 },
 {
 "t": "x",
-"k": "Warm water bevriest soms sneller",
-"u": "Dat heet het Mpemba-effect. Over de oorzaak wordt nog altijd gediscussieerd.",
-"w": "Warm water bevriest soms sneller"
+"k": "Bevriest warm water soms sneller?",
+"u": "Dat heet het Mpemba-effect. Onderzoekers twijfelen of het wel echt bestaat.",
+"w": "Bevriest warm water soms sneller?"
 },
 {
 "t": "x",
@@ -559,15 +559,15 @@
 },
 {
 "t": "planten",
-"w": "een gebedsplant 's avonds haar bladeren opvouwt?",
-"u": "Daar komt haar naam vandaan. Overdag gaan ze weer open.",
+"w": "Een Maranta vouwt 's avonds dicht",
+"u": "Net biddende handen. Overdag gaan de bladeren weer open.",
 "k": "Een Maranta vouwt 's avonds dicht"
 },
 {
 "t": "x",
-"k": "De grootste levende struik is een zwam",
-"u": "Een honingzwam in Oregon beslaat ruim negen vierkante kilometer.",
-"w": "De grootste levende struik is een zwam"
+"k": "In Oregon groeit een reuzenzwam",
+"u": "Die ene honingzwam beslaat ondergronds ruim negen vierkante kilometer.",
+"w": "In Oregon groeit een reuzenzwam"
 },
 {
 "t": "x",
@@ -637,9 +637,9 @@
 },
 {
 "t": "x",
-"k": "Je hersenen verbruiken een lampje",
-"u": "Ze werken op ongeveer twintig watt.",
-"w": "Je hersenen verbruiken een lampje"
+"k": "Je brein verbruikt als een lampje",
+"u": "Het werkt op ongeveer twintig watt.",
+"w": "Je brein verbruikt als een lampje"
 },
 {
 "t": "brugge",
@@ -697,9 +697,9 @@
 },
 {
 "t": "x",
-"k": "T. rex leefde dichter bij ons",
-"u": "Tussen hem en de stegosaurus zit meer tijd dan tussen hem en jou.",
-"w": "T. rex leefde dichter bij ons"
+"k": "T. rex zag nooit een stegosaurus",
+"u": "Tussen die twee zit zo'n 80 miljoen jaar, tussen T. rex en ons maar 66.",
+"w": "T. rex zag nooit een stegosaurus"
 },
 {
 "t": "x",
@@ -710,13 +710,13 @@
 {
 "t": "x",
 "k": "De langste oorlog kostte geen leven",
-"u": "Nederland en de Scilly-eilanden sloten pas in 1986 vrede, na 335 jaar.",
+"u": "335 jaar, tussen Nederland en de Scilly-eilanden. Of hij echt bestond, is betwist.",
 "w": "De langste oorlog kostte geen leven"
 },
 {
 "t": "bier",
-"w": "de Belgische biercultuur sinds 2016 op een UNESCO-lijst staat?",
-"u": "Ze is erkend als immaterieel cultureel erfgoed.",
+"w": "Ons bier staat op een UNESCO-lijst",
+"u": "De Belgische biercultuur is sinds 2016 erkend als immaterieel erfgoed.",
 "k": "Ons bier staat op een UNESCO-lijst"
 },
 {
@@ -734,7 +734,7 @@
 {
 "t": "x",
 "k": "Antarctica is een woestijn",
-"u": "Er valt zo weinig neerslag dat ze de grootste ter wereld is.",
+"u": "Er valt zo weinig neerslag dat het de grootste woestijn ter wereld is.",
 "w": "Antarctica is een woestijn"
 },
 {
@@ -745,9 +745,9 @@
 },
 {
 "t": "x",
-"k": "De eerste computerbug was een mot",
-"u": "In 1947 plakten ingenieurs ze met tape in hun logboek.",
-"w": "De eerste computerbug was een mot"
+"k": "Een mot legde een computer lam",
+"u": "In 1947 plakten ingenieurs ze in hun logboek. Het woord bug bestond al langer.",
+"w": "Een mot legde een computer lam"
 },
 {
 "t": "x",
@@ -775,9 +775,9 @@
 },
 {
 "t": "x",
-"k": "De geest in Aladdin was te grappig",
-"u": "Robin Williams improviseerde uren materiaal bij elkaar.",
-"w": "De geest in Aladdin was te grappig"
+"k": "Robin Williams verzon de geest mee",
+"u": "Voor Aladdin improviseerde hij urenlang grappen in de studio.",
+"w": "Robin Williams verzon de geest mee"
 },
 {
 "t": "x",
@@ -835,9 +835,9 @@
 },
 {
 "t": "x",
-"k": "Zwammen lijken meer op ons dan planten",
-"u": "Dieren en schimmels delen een jongere voorouder.",
-"w": "Zwammen lijken meer op ons dan planten"
+"k": "Zwammen zijn geen planten",
+"u": "Ze zijn nauwer verwant met dieren, en dus met jou, dan met planten.",
+"w": "Zwammen zijn geen planten"
 },
 {
 "t": "x",
@@ -919,9 +919,9 @@
 },
 {
 "t": "x",
-"k": "Een axolotl groeit zijn poot terug",
-"u": "Ook stukken van zijn hart en hersenen kan hij herstellen.",
-"w": "Een axolotl groeit zijn poot terug"
+"k": "Een axolotl krijgt zijn poot terug",
+"u": "Die groeit gewoon weer aan. Ook stukken van zijn hart en hersenen herstellen.",
+"w": "Een axolotl krijgt zijn poot terug"
 },
 {
 "t": "x",
@@ -1009,9 +1009,9 @@
 },
 {
 "t": "x",
-"k": "Psycho toonde als eerste een toilet",
-"u": "In 1960 was een doorspoelend wc'tje op het scherm gewaagd.",
-"w": "Psycho toonde als eerste een toilet"
+"k": "Psycho toonde een wc die doorspoelde",
+"u": "In 1960 was dat in een Hollywoodfilm ongezien gewaagd.",
+"w": "Psycho toonde een wc die doorspoelde"
 },
 {
 "t": "x",
@@ -1027,9 +1027,9 @@
 },
 {
 "t": "x",
-"k": "Een koala kan sporen nalaten",
-"u": "Zijn vingerafdrukken lijken verbluffend op die van ons.",
-"w": "Een koala kan sporen nalaten"
+"k": "Koala's kunnen een speurder misleiden",
+"u": "De lijntjes op hun vingertoppen lijken verbluffend op die van ons.",
+"w": "Koala's kunnen een speurder misleiden"
 },
 {
 "t": "x",
@@ -1183,9 +1183,9 @@
 },
 {
 "t": "x",
-"k": "Een luiaard houdt lang zijn adem in",
-"u": "Tot veertig minuten, langer dan de meeste dolfijnen.",
-"w": "Een luiaard houdt lang zijn adem in"
+"k": "Een luiaard kan goed zwemmen",
+"u": "In het water gaat hij sneller vooruit dan op de grond.",
+"w": "Een luiaard kan goed zwemmen"
 },
 {
 "t": "x",
@@ -1237,9 +1237,9 @@
 },
 {
 "t": "x",
-"k": "Planten voelen een rups eten",
+"k": "Planten voelen een rups knagen",
 "u": "Ze reageren op de trilling van het kauwen en maken dan bittere stoffen.",
-"w": "Planten voelen een rups eten"
+"w": "Planten voelen een rups knagen"
 },
 {
 "t": "x",
@@ -1267,15 +1267,15 @@
 },
 {
 "t": "x",
-"k": "Een stad slikt levende visjes",
-"u": "Op Krakelingen in Geraardsbergen gaat er een grondeling met wijn binnen.",
-"w": "Een stad slikt levende visjes"
+"k": "Een stad dronk ooit levende visjes",
+"u": "Op Krakelingen in Geraardsbergen, met wijn. In 2026 stopte dat, om dierenwelzijn.",
+"w": "Een stad dronk ooit levende visjes"
 },
 {
 "t": "brugge",
-"w": "het eerste gedrukte boek in het Engels uit onze streek komt?",
+"w": "Het eerste Engelse boek is van Brugge",
 "u": "William Caxton drukte het rond 1473, volgens de meeste historici in Brugge.",
-"k": "Brugge drukte een eerste Engels boek"
+"k": "Het eerste Engelse boek is van Brugge"
 },
 {
 "t": "x",
@@ -1369,9 +1369,9 @@
 },
 {
 "t": "natuur",
-"w": "sommige bamboe bijna een meter per dag kan groeien?",
-"u": "Geen enkele andere plant is zo snel.",
-"k": "Bamboe groeit tot een meter per dag"
+"w": "Bamboe groeit tot 90 cm per dag",
+"u": "Geen enkele andere landplant is zo snel.",
+"k": "Bamboe groeit tot 90 cm per dag"
 },
 {
 "t": "x",
@@ -1417,8 +1417,8 @@
 },
 {
 "t": "brugge",
-"w": "het Belfort van Brugge 366 treden telt?",
-"u": "Wie boven is, staat op ongeveer tachtig meter hoogte.",
+"w": "Het Belfort telt 366 treden",
+"u": "De toren zelf is ongeveer 83 meter hoog.",
 "k": "Het Belfort telt 366 treden"
 },
 {
@@ -1555,9 +1555,9 @@
 },
 {
 "t": "x",
-"k": "Zeeotters slapen hand in hand",
+"k": "Zeeotters slapen soms hand in hand",
 "u": "Zo drijven ze niet uit elkaar terwijl ze op hun rug dutten.",
-"w": "Zeeotters slapen hand in hand"
+"w": "Zeeotters slapen soms hand in hand"
 },
 {
 "t": "muziek",
@@ -1579,9 +1579,9 @@
 },
 {
 "t": "bier",
-"w": "een trappist binnen of vlak bij de muren van een trappistenabdij gebrouwen moet zijn?",
-"u": "De opbrengst gaat naar de abdij en naar goede doelen.",
-"k": "Trappist komt van bij een abdij"
+"w": "Niet elk abdijbier is een trappist",
+"u": "Trappist wordt bij een abdij gebrouwen, onder toezicht van de monniken.",
+"k": "Niet elk abdijbier is een trappist"
 },
 {
 "t": "x",
@@ -1603,9 +1603,9 @@
 },
 {
 "t": "brugge",
-"w": "de zwanen in Brugge volgens de legende een straf zijn?",
-"u": "Na de moord op Pieter Lanchals in 1488 moest de stad voor altijd langhalzen houden.",
-"k": "Zwanen zijn een straf voor Brugge"
+"w": "Brugge kreeg zwanen als straf",
+"u": "Zo zegt de legende, na de dood van Pieter Lanchals (langhals) in 1488.",
+"k": "Brugge kreeg zwanen als straf"
 },
 {
 "t": "x",
