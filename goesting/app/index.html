@@ -5,33 +5,43 @@
 <title>Goesting</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111413">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Goesting">
 <link rel="apple-touch-icon" sizes="180x180" href="icoon-180.png">
 <link rel="icon" type="image/png" href="icoon-512.png">
-<script>
-// Eerste bezoek: uitleg tonen. Geopend vanaf het beginscherm: meteen door naar de app.
-var APP = "https://claude.ai/artifact/RHZvvjaXHr4jA3X5wNLPvM", start = /[?&]start=1/.test(location.search), uitleg = false;
-try { uitleg = sessionStorage.getItem("uitleg") === "1"; } catch (e) {}
-if (!start) { try { sessionStorage.setItem("uitleg", "1"); location.replace("?start=1"); } catch (e) {} }
-else if (!uitleg || navigator.standalone) location.replace(APP);
-</script>
+<link rel="stylesheet" href="style.css">
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#111413;color:#f2ede4;font:17px/1.5 -apple-system,system-ui,sans-serif;padding:calc(32px + env(safe-area-inset-top)) 24px 40px;max-width:480px;margin:auto}
-img{width:104px;height:104px;border-radius:24px;display:block}h1{font-size:28px;line-height:1.2;margin:20px 0 6px}p{margin:0 0 20px;color:#c9c4ba}ol{margin:0;padding:0;list-style:none;counter-reset:n}li{counter-increment:n;border-top:1px solid #2c3230;padding:14px 0 14px 36px;position:relative}li::before{content:counter(n);position:absolute;left:0;top:14px;color:#dfa968;font-weight:600}
-a{display:block;margin-top:24px;min-height:50px;line-height:50px;text-align:center;border-radius:8px;background:#dfa968;color:#171a18;font-weight:600;text-decoration:none}
+#zet{max-width:480px;margin:auto;padding:calc(32px + env(safe-area-inset-top)) 24px 40px}#zet img{width:104px;height:104px;border-radius:24px;display:block}#zet h1{margin:20px 0 6px}#zet>p{margin:0 0 20px;color:#c9c4ba}#zet ol{margin:0;padding:0;list-style:none;counter-reset:n}#zet li{counter-increment:n;border-top:1px solid var(--hl);padding:14px 0 14px 36px;position:relative}#zet li::before{content:counter(n);position:absolute;left:0;top:14px;color:var(--amb);font-weight:600}
 </style>
 </head>
 <body>
+<div id="zet" hidden>
 <img src="icoon-180.png" alt="Icoon van Goesting">
 <h1>Zet Goesting op je beginscherm</h1>
-<p>Open deze pagina in Safari.</p>
+<p>Doe dit in Safari. Je gegevens zitten al in deze link.</p>
 <ol>
 <li>Tik op de deelknop, het vierkantje met het pijltje omhoog.</li>
 <li>Kies <b>Zet op beginscherm</b>. Zie je dat niet, scroll dan naar beneden of tik op Meer.</li>
-<li>Zie je de schakelaar <b>Open als webapp</b>? Zet die uit.</li>
-<li>Tik op <b>Voeg toe</b>. Klaar, het icoon staat op je beginscherm.</li>
+<li>Zie je de schakelaar <b>Open als webapp</b>? Laat die aan staan.</li>
+<li>Tik op <b>Voeg toe</b> en open Goesting met het nieuwe icoon.</li>
 </ol>
-<a href="https://claude.ai/artifact/RHZvvjaXHr4jA3X5wNLPvM">Open Goesting nu</a>
+<div class="kn" style="margin-top:20px"><button class="knop" id="hier">Toch in de browser bekijken</button></div>
+</div>
+<main id="app" tabindex="-1"></main>
+<nav aria-label="Hoofdmenu" id="nav"></nav>
+<div id="toast" popover="manual" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script>
+(function () {
+  function begin() { var z = document.getElementById("zet"); z.remove(); ["lokaal.js", "app.js"].reduce(function (p, f) { return p.then(function () { return import("./" + f); }); }, Promise.resolve()); }
+  if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) return begin();
+  document.getElementById("zet").hidden = false; document.getElementById("nav").hidden = true;
+  document.getElementById("hier").onclick = function () { document.getElementById("nav").hidden = false; begin(); };
+})();
+</script>
 </body>
 </html>
