@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-23",
  "calendar": [
   {
    "id": "k-wvl",
@@ -144,6 +144,78 @@
  ],
  "releases": [
   {
+   "id": "surhod",
+   "b": "Brasserie Surréaliste",
+   "n": "Hands of Desire – Pêche de Vigne & Poivre de Kampot",
+   "date": "2026-12-23",
+   "dateLabel": "nieuw",
+   "abv": "7,5%",
+   "vol": "75 cl",
+   "price": "€20,55",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Complex zuur bier, 18 maanden gerijpt op Sauvignon Blanc- en Pinot Noir-vaten, met wijngaardperzik en rode Kampot-peper.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/sour-w-fruits/7489-surrealiste-hands-of-desire--peche-de-vigne-poivre-de-kampot-sour.html",
+    "c": "BE",
+    "p": "€20,55"
+   },
+   "checked": "2026-12-23",
+   "s": "HoD"
+  },
+  {
+   "id": "surgose",
+   "b": "Brasserie Surréaliste",
+   "n": "Hands of Desire – Sauvignon BA Gose",
+   "date": "2026-12-23",
+   "dateLabel": "nieuw",
+   "abv": "5%",
+   "vol": "75 cl",
+   "price": "€15,45",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Gose die zes maanden op Sauvignon-vaten rijpte; het zilte past bij de eiktannines.",
+   "t": [
+    "zuur",
+    "ltd"
+   ],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/gose/7488-surrealiste-hands-of-desire--sauvignon-ba-gose.html",
+    "c": "BE",
+    "p": "€15,45"
+   },
+   "checked": "2026-12-23",
+   "s": "Gose"
+  },
+  {
+   "id": "fanemb",
+   "b": "Brasserie Fantôme",
+   "n": "× Yazoo Embrace the Funk",
+   "date": "2026-12-23",
+   "dateLabel": "nieuw",
+   "abv": "6%",
+   "vol": "75 cl",
+   "price": "€8,65",
+   "ut": "–",
+   "stock": "op voorraad",
+   "d": "Saison, samenwerking van Fantôme met het Amerikaanse Yazoo. Een andere nieuwe Fantôme (Little Herbie's Peace + Love) is al uitverkocht.",
+   "t": [],
+   "shop": {
+    "n": "Bières Gourmet",
+    "u": "https://www.bieresgourmet.be/en/saison/7527-fantome-yazoo-embrace-the-funk.html",
+    "c": "BE",
+    "p": "€8,65"
+   },
+   "checked": "2026-12-23",
+   "s": "Funk"
+  },
+  {
    "id": "cantnath",
    "b": "Cantillon",
    "n": "Pack Nath 2024/2025 (3 × 75 cl)",
@@ -153,7 +225,7 @@
    "vol": "3 × 75 cl",
    "price": "€54,95",
    "ut": "–",
-   "stock": "laatste 2 bij Bières Gourmet",
+   "stock": "uitverkocht bij Bières Gourmet",
    "d": "Pack met Gueuze 2024, Nath 2025 (gebotteld in 2026) en Kriek 2025. Maximaal 2 per bestelling.",
    "t": [
     "zuur",
@@ -166,7 +238,7 @@
     "p": "€54,95"
    },
    "s": "Nath",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "alvgoat",
@@ -191,7 +263,7 @@
     "p": "€5,28"
    },
    "s": "Goat",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "alvbillie",
@@ -216,7 +288,7 @@
     "p": "€5,28"
    },
    "s": "Smok",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "alvsigma",
@@ -241,7 +313,7 @@
     "p": "€4,87"
    },
    "s": "Σ",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "alvchar",
@@ -263,7 +335,7 @@
     "p": "€4,87"
    },
    "s": "Alch",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "srcbillie",
@@ -287,7 +359,7 @@
     "p": "€7,77"
    },
    "s": "Res",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "rodevo",
@@ -387,7 +459,7 @@
     "c": "BE",
     "p": "€23,25"
    },
-   "checked": "2026-12-16",
+   "checked": "2026-12-23",
    "s": "Mus"
   },
   {
@@ -413,7 +485,7 @@
     "p": "€21,17"
    },
    "keep": "volgens de shop met mooi bewaarpotentieel",
-   "checked": "2026-12-16",
+   "checked": "2026-12-23",
    "s": "Her"
   },
   {
@@ -464,7 +536,7 @@
     "p": "€28,55"
    },
    "s": "KK26",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "3fpruim",
@@ -489,7 +561,7 @@
     "p": "€28,55"
    },
    "s": "Pr",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "tilcoing",
@@ -501,7 +573,7 @@
    "vol": "75 cl",
    "price": "€18,97",
    "ut": "–",
-   "stock": "laatste 4 bij Bières Gourmet",
+   "stock": "laatste 2 bij Bières Gourmet",
    "d": "Jaarlijkse kweeperenlambiek van Tilquin: 300 g kweeperen per liter, ongefilterd en hergist op fles.",
    "t": [
     "zuur",
@@ -514,7 +586,7 @@
     "p": "€18,97"
    },
    "s": "Coi",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "gcsym",
@@ -538,7 +610,7 @@
     "p": "€9,95"
    },
    "s": "Sym",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "boeriris",
@@ -563,7 +635,7 @@
     "p": "€75,00"
    },
    "s": "Iris",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "boerarm",
@@ -588,7 +660,7 @@
     "p": "€29,95"
    },
    "s": "Arm",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "keescardhu",
@@ -1002,7 +1074,7 @@
     "p": "€27,99"
    },
    "s": "80",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "shw",
@@ -1426,11 +1498,11 @@
     "n": "Bières Gourmet",
     "u": "https://www.bieresgourmet.be/en/ba-sour-wild/7315-de-dolle-stille-nacht-reserva-2024.html",
     "c": "BE",
-    "x": "Amarone-versie uitverkocht; de gewone Reserva 2024 (33 cl) nog wel",
+    "x": "Amarone-versie uitverkocht; van de gewone Reserva 2024 (33 cl) nog 1 fles",
     "p": "€9,75 (33 cl)"
    },
    "s": "SN",
-   "checked": "2026-12-16"
+   "checked": "2026-12-23"
   },
   {
    "id": "dba",
